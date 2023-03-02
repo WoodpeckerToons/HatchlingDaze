@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_1xo6h"]
 [ext_resource type="Texture2D" uid="uid://ub5eqfpyq5rk" path="res://Sprites/LevelTiles/PlaceHolderLevel/Ladder.png" id="2_8com1"]
 [ext_resource type="Texture2D" uid="uid://ll5cd1egym6l" path="res://Sprites/LevelTiles/PlaceHolderLevel/SNES - Mario and Wario JPN - Level Objects.png" id="3_0bx7j"]
-[ext_resource type="PackedScene" uid="uid://ctme6rj8ro4g1" path="res://Scenes/Levels/block.tscn" id="4_ctbp1"]
-[ext_resource type="PackedScene" uid="uid://dswsqhu77arf4" path="res://Scenes/Levels/LadderEnd.tscn" id="5_rsof0"]
+[ext_resource type="PackedScene" uid="uid://de5tr4jnqvslo" path="res://Scenes/Levels/block.tscn" id="4_ctbp1"]
+[ext_resource type="PackedScene" uid="uid://bv7jk84g7bjh0" path="res://Scenes/Levels/LadderEnd.tscn" id="5_rsof0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h0hbn"]
 resource_name = "Ladder"
