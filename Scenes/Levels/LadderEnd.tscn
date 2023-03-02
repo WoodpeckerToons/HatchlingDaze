@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://bv7jk84g7bjh0"]
+
+[ext_resource type="Texture2D" uid="uid://ub5eqfpyq5rk" path="res://Sprites/LevelTiles/PlaceHolderLevel/Ladder.png" id="1_6c26d"]
+[ext_resource type="Script" path="res://Scripts/Levels/LadderEnd.cs" id="1_vbkmr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p06k3"]
+size = Vector2(32, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sldu"]
+size = Vector2(4, 1)
+
+[node name="LadderEnd" type="StaticBody2D"]
+script = ExtResource("1_vbkmr")
+
+[node name="Ladder" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(16, 16)
+texture = ExtResource("1_6c26d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, 0.5)
+shape = SubResource("RectangleShape2D_p06k3")
+one_way_collision = true
+
+[node name="PlayerCheck" type="Area2D" parent="."]
+
+[node name="CheckCollider" type="CollisionShape2D" parent="PlayerCheck"]
+position = Vector2(16, -0.5)
+shape = SubResource("RectangleShape2D_5sldu")
+debug_color = Color(0.968627, 0, 0.470588, 0.419608)
+
+[connection signal="body_entered" from="PlayerCheck" to="." method="_on_Area2D_body_entered"]
+[connection signal="body_exited" from="PlayerCheck" to="." method="_on_Area2D_body_exited"]
