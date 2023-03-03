@@ -1,122 +1,109 @@
-[gd_scene load_steps=13 format=3 uid="uid://cexb5lvokbooj"]
+[gd_scene load_steps=9 format=3 uid="uid://cexb5lvokbooj"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_1xo6h"]
-[ext_resource type="Texture2D" uid="uid://ub5eqfpyq5rk" path="res://Sprites/LevelTiles/PlaceHolderLevel/Ladder.png" id="2_8com1"]
-[ext_resource type="Texture2D" uid="uid://ll5cd1egym6l" path="res://Sprites/LevelTiles/PlaceHolderLevel/SNES - Mario and Wario JPN - Level Objects.png" id="3_0bx7j"]
-[ext_resource type="Texture2D" uid="uid://daxday7dpkys6" path="res://Sprites/LevelTiles/PlaceHolderLevel/SNES_-_Super_Mario_World_-_Ground_Tileset.png" id="3_5ip7t"]
 [ext_resource type="PackedScene" uid="uid://de5tr4jnqvslo" path="res://Scenes/Levels/block.tscn" id="4_ctbp1"]
+[ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_igf84"]
 [ext_resource type="PackedScene" uid="uid://bv7jk84g7bjh0" path="res://Scenes/Levels/LadderEnd.tscn" id="5_rsof0"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h0hbn"]
-resource_name = "Ladder"
-texture = ExtResource("2_8com1")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2uofa"]
+texture = ExtResource("4_igf84")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -16, 8, 16, -8.5, 14.5, -8, -16)
-
-[sub_resource type="TileSet" id="TileSet_qc8tf"]
-tile_size = Vector2i(32, 32)
-physics_layer_0/collision_layer = 2
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_h0hbn")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7uktd"]
-texture = ExtResource("3_0bx7j")
-margins = Vector2i(4, 2)
-texture_region_size = Vector2i(1, 32)
-use_texture_padding = false
-114:0/size_in_atlas = Vector2i(32, 1)
-114:0/0 = 0
-114:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-114:0/0/physics_layer_0/angular_velocity = 0.0
-114:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
-[sub_resource type="TileSet" id="TileSet_18cbp"]
-tile_size = Vector2i(32, 32)
-physics_layer_0/collision_layer = 5
-physics_layer_0/collision_mask = 5
-sources/0 = SubResource("TileSetAtlasSource_7uktd")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q6l1g"]
-texture = ExtResource("3_5ip7t")
-margins = Vector2i(0, 8)
-8:2/0 = 0
-8:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-8:2/0/physics_layer_0/angular_velocity = 0.0
-8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-10:1/0 = 0
-10:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-10:1/0/physics_layer_0/angular_velocity = 0.0
-10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 8, -4, 8, 8, -8, 8)
-11:1/0 = 0
-11:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-11:1/0/physics_layer_0/angular_velocity = 0.0
-11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4, 8, -8, 8, 8, -8, 8)
-13:1/0 = 0
-13:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-13:1/0/physics_layer_0/angular_velocity = 0.0
-14:1/0 = 0
-14:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-14:1/0/physics_layer_0/angular_velocity = 0.0
-15:1/0 = 0
-15:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-15:1/0/physics_layer_0/angular_velocity = 0.0
-16:1/0 = 0
-16:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-16:1/0/physics_layer_0/angular_velocity = 0.0
-16:2/0 = 0
-16:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-16:2/0/physics_layer_0/angular_velocity = 0.0
-15:2/0 = 0
-15:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-15:2/0/physics_layer_0/angular_velocity = 0.0
-8:1/0 = 0
-8:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-8:1/0/physics_layer_0/angular_velocity = 0.0
-8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 3.5, 8, 8, -8, 8)
-9:1/0 = 0
-9:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-9:1/0/physics_layer_0/angular_velocity = 0.0
-9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 0, 8, 8, -8, 8, -8, 3.5)
-9:2/0 = 0
-9:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-9:2/0/physics_layer_0/angular_velocity = 0.0
-9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(15.5, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, 16, 16, -16, 16, -16, 0)
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -0.5, 16, 16, -16, 16)
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, 0, 16, 16, -16, 16)
 2:2/0 = 0
 2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 2:2/0/physics_layer_0/angular_velocity = 0.0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 16, -16, 16)
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+3:3/0 = 0
+3:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:3/0/physics_layer_0/angular_velocity = 0.0
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, 16, -16, 16)
 
-[sub_resource type="TileSet" id="TileSet_s8vwq"]
+[sub_resource type="TileSet" id="TileSet_jthds"]
+tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 5
 physics_layer_0/collision_mask = 5
-sources/0 = SubResource("TileSetAtlasSource_q6l1g")
+sources/0 = SubResource("TileSetAtlasSource_2uofa")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fqd4k"]
+texture = ExtResource("4_igf84")
+texture_region_size = Vector2i(32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3, -16, 2, -16, 2, 16, -3, 16)
+
+[sub_resource type="TileSet" id="TileSet_b0m86"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_fqd4k")
 
 [node name="TestLevel" type="Node2D"]
 
-[node name="Ladder" type="TileMap" parent="."]
-tile_set = SubResource("TileSet_qc8tf")
-format = 2
-layer_0/tile_data = PackedInt32Array(655367, 0, 0, 589831, 0, 0, 524295, 0, 0, 458759, 0, 0, 393223, 0, 0)
-
-[node name="LevelTiles" type="TileMap" parent="."]
-tile_set = SubResource("TileSet_18cbp")
-format = 2
-layer_0/tile_data = PackedInt32Array(720896, 7471104, 0, 720897, 7471104, 0, 720898, 7471104, 0, 720899, 7471104, 0, 720900, 7471104, 0, 720901, 7471104, 0, 720902, 7471104, 0, 720903, 7471104, 0, 720904, 7471104, 0, 720905, 7471104, 0, 720906, 7471104, 0, 720907, 7471104, 0, 720908, 7471104, 0, 720909, 7471104, 0, 720910, 7471104, 0, 720911, 7471104, 0, 720912, 7471104, 0, 720913, 7471104, 0, 720914, 7471104, 0, 720915, 7471104, 0, 720916, 7471104, 0, 720917, 7471104, 0, 720918, 7471104, 0, 720919, 7471104, 0, 720920, 7471104, 0, 720921, 7471104, 0, 720922, 7471104, 0, 720923, 7471104, 0, 720924, 7471104, 0, 720925, 7471104, 0, 720926, 7471104, 0, 720927, 7471104, 0, 720928, 7471104, 0, 720929, 7471104, 0, 720930, 7471104, 0, 720931, 7471104, 0, 786467, 7471104, 0, 786432, 7471104, 0, 786433, 7471104, 0, 786434, 7471104, 0, 786435, 7471104, 0, 786436, 7471104, 0, 786437, 7471104, 0, 786438, 7471104, 0, 786439, 7471104, 0, 786440, 7471104, 0, 786441, 7471104, 0, 786442, 7471104, 0, 786443, 7471104, 0, 786445, 7471104, 0, 786446, 7471104, 0, 786447, 7471104, 0, 786448, 7471104, 0, 786449, 7471104, 0, 786450, 7471104, 0, 786451, 7471104, 0, 786452, 7471104, 0, 786453, 7471104, 0, 786454, 7471104, 0, 786455, 7471104, 0, 786456, 7471104, 0, 786457, 7471104, 0, 786458, 7471104, 0, 786459, 7471104, 0, 786444, 7471104, 0, 786460, 7471104, 0, 786461, 7471104, 0, 786462, 7471104, 0, 786463, 7471104, 0, 786464, 7471104, 0, 786465, 7471104, 0, 786466, 7471104, 0, 393222, 7471104, 0, 393221, 7471104, 0, 393220, 7471104, 0, 393219, 7471104, 0, 393224, 7471104, 0, 393225, 7471104, 0, 393226, 7471104, 0, 393227, 7471104, 0, 655360, 7471104, 0, 589824, 7471104, 0, 524288, 7471104, 0, 458752, 7471104, 0, 393216, 7471104, 0, 327680, 7471104, 0, 262144, 7471104, 0, 196608, 7471104, 0, 131072, 7471104, 0, 65536, 7471104, 0, 0, 7471104, 0, -65536, 7471104, 0, 655395, 7471104, 0, 589859, 7471104, 0, 524323, 7471104, 0, 458787, 7471104, 0, 393251, 7471104, 0, 327715, 7471104, 0, 262179, 7471104, 0, 196643, 7471104, 0, 131107, 7471104, 0, 65571, 7471104, 0, 35, 7471104, 0, -65501, 7471104, 0, -131072, 7471104, 0, -196608, 7471104, 0, -262144, 7471104, 0, -327680, 7471104, 0, -393216, 7471104, 0, -458752, 7471104, 0, -131037, 7471104, 0, -196573, 7471104, 0, -262109, 7471104, 0, -327645, 7471104, 0, -393181, 7471104, 0, -458718, 7471104, 0, -458719, 7471104, 0, -458720, 7471104, 0, -458721, 7471104, 0, -458722, 7471104, 0, -458723, 7471104, 0, -458724, 7471104, 0, -458725, 7471104, 0, -458726, 7471104, 0, -458727, 7471104, 0, -458728, 7471104, 0, -458729, 7471104, 0, -458730, 7471104, 0, -458731, 7471104, 0, -458732, 7471104, 0, -458733, 7471104, 0, -458734, 7471104, 0, -458735, 7471104, 0, -458736, 7471104, 0, -458737, 7471104, 0, -458738, 7471104, 0, -458739, 7471104, 0, -458740, 7471104, 0, -458741, 7471104, 0, -458742, 7471104, 0, -458743, 7471104, 0, -458744, 7471104, 0, -458745, 7471104, 0, -458746, 7471104, 0, -458747, 7471104, 0, -458748, 7471104, 0, -458749, 7471104, 0, -458750, 7471104, 0, -458751, 7471104, 0, -458717, 7471104, 0, 851967, 7471104, 0, 786431, 7471104, 0, 720895, 7471104, 0, 655359, 7471104, 0, 589823, 7471104, 0, 524287, 7471104, 0, 458751, 7471104, 0, 393215, 7471104, 0, 327679, 7471104, 0, 262143, 7471104, 0, 196607, 7471104, 0, 131071, 7471104, 0, 65535, 7471104, 0, -1, 7471104, 0, -65537, 7471104, 0, -131073, 7471104, 0, -196609, 7471104, 0, -262145, 7471104, 0, -327681, 7471104, 0, -393217, 7471104, 0, -458753, 7471104, 0, -524288, 7471104, 0, -524287, 7471104, 0, -524286, 7471104, 0, -524285, 7471104, 0, -524284, 7471104, 0, -524283, 7471104, 0, 786468, 7471104, 0, 720932, 7471104, 0, 655396, 7471104, 0, 589860, 7471104, 0, 524324, 7471104, 0, 458788, 7471104, 0, 393252, 7471104, 0, 327716, 7471104, 0, 262180, 7471104, 0, 196644, 7471104, 0, 131108, 7471104, 0, 65572, 7471104, 0, 36, 7471104, 0, -65500, 7471104, 0, -131036, 7471104, 0, -196572, 7471104, 0, -262108, 7471104, 0, -327644, 7471104, 0, -393180, 7471104, 0, -458716, 7471104, 0, -524252, 7471104, 0, -524253, 7471104, 0, -524254, 7471104, 0, -524255, 7471104, 0, -524256, 7471104, 0, -524257, 7471104, 0, -524258, 7471104, 0, -524259, 7471104, 0, -524260, 7471104, 0, -524261, 7471104, 0, -524282, 7471104, 0, -524281, 7471104, 0, -524280, 7471104, 0, -524279, 7471104, 0, -524278, 7471104, 0, -524277, 7471104, 0, -524276, 7471104, 0, -524275, 7471104, 0, -524274, 7471104, 0, -524273, 7471104, 0, -524272, 7471104, 0, -524271, 7471104, 0, -524270, 7471104, 0, -524269, 7471104, 0, -524268, 7471104, 0, -524267, 7471104, 0, -524266, 7471104, 0, -524265, 7471104, 0, -524264, 7471104, 0, -524263, 7471104, 0, -524262, 7471104, 0)
-
-[node name="Slopes" type="TileMap" parent="."]
-scale = Vector2(2, 2)
-tile_set = SubResource("TileSet_s8vwq")
-format = 2
-layer_0/tile_data = PackedInt32Array(655374, 524288, 1, 655375, 589824, 1, 655376, 655360, 1, 655377, 720896, 1, 589842, 524288, 1, 655378, 524288, 2, 589843, 589824, 1, 655379, 589824, 2, 589844, 655360, 1, 655380, 131072, 2, 589845, 720896, 1, 655381, 131072, 2, 524310, 524288, 1, 589846, 524288, 2, 655382, 131072, 2, 524311, 589824, 1, 589847, 589824, 2, 655383, 131072, 2, 524312, 655360, 1, 589848, 131072, 2, 655384, 131072, 2, 524313, 720896, 1, 589849, 131072, 2, 655385, 131072, 2, 458778, 524288, 1, 524314, 524288, 2, 589850, 131072, 2, 655386, 131072, 2, 458779, 589824, 1, 524315, 589824, 2, 589851, 131072, 2, 655387, 131072, 2, 458780, 655360, 1, 524316, 131072, 2, 589852, 131072, 2, 655388, 131072, 2, 458781, 720896, 1, 524317, 131072, 2, 589853, 131072, 2, 655389, 131072, 2)
-
 [node name="Player" parent="." instance=ExtResource("1_1xo6h")]
-position = Vector2(79, 316)
+position = Vector2(79, 326)
 
 [node name="Block" parent="." instance=ExtResource("4_ctbp1")]
 position = Vector2(160, 321)
 
 [node name="StaticBody2D" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)
+
+[node name="LevelTiles" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_jthds")
+format = 2
+layer_0/tile_data = PackedInt32Array(786431, 0, 0, 720896, 0, 0, 720897, 0, 0, 720898, 0, 0, 720899, 0, 0, 720900, 0, 0, 720901, 0, 0, 720902, 0, 0, 720903, 0, 0, 720904, 0, 0, 720905, 0, 0, 720906, 0, 0, 720907, 0, 0, 720908, 0, 0, 720909, 0, 0, 720910, 0, 0, 720911, 0, 0, 720912, 0, 0, 720913, 0, 0, 720914, 0, 0, 720915, 0, 0, 720916, 0, 0, 720917, 0, 0, 720918, 0, 0, 720919, 0, 0, 720920, 0, 0, 720921, 0, 0, 720922, 0, 0, 720923, 0, 0, 720924, 0, 0, 720925, 0, 0, 720926, 0, 0, 720927, 0, 0, 720928, 0, 0, 720929, 0, 0, 720930, 0, 0, 720931, 0, 0, 720932, 0, 0, 655396, 0, 0, 589860, 0, 0, 524324, 0, 0, 458788, 0, 0, 393252, 0, 0, 327716, 0, 0, 262180, 0, 0, 196644, 0, 0, 131108, 0, 0, 65572, 0, 0, 36, 0, 0, -65500, 0, 0, -131036, 0, 0, -196572, 0, 0, -262108, 0, 0, -327644, 0, 0, -393180, 0, 0, -458716, 0, 0, -524252, 0, 0, 655395, 0, 0, 589859, 0, 0, 524323, 0, 0, 458787, 0, 0, 393251, 0, 0, 196643, 0, 0, 131107, 0, 0, 65571, 0, 0, 35, 0, 0, 262179, 0, 0, 327715, 0, 0, -65501, 0, 0, -131037, 0, 0, -196573, 0, 0, -262109, 0, 0, -327645, 0, 0, -393181, 0, 0, -458717, 0, 0, -524253, 0, 0, 786468, 0, 0, 786467, 0, 0, 786466, 0, 0, 786465, 0, 0, 786464, 0, 0, 786463, 0, 0, 786462, 0, 0, 786461, 0, 0, 786460, 0, 0, 786459, 0, 0, 786458, 0, 0, 786457, 0, 0, 786456, 0, 0, 786455, 0, 0, 786454, 0, 0, 786453, 0, 0, 786452, 0, 0, 786451, 0, 0, 786450, 0, 0, 786449, 0, 0, 786448, 0, 0, 786447, 0, 0, 786446, 0, 0, 786445, 0, 0, 786444, 0, 0, 786443, 0, 0, 786442, 0, 0, 786441, 0, 0, 786440, 0, 0, 786439, 0, 0, 786438, 0, 0, 786437, 0, 0, 786436, 0, 0, 786435, 0, 0, 786434, 0, 0, 786433, 0, 0, 786432, 0, 0, 851967, 0, 0, 393222, 0, 0, 393221, 0, 0, 393220, 0, 0, 393219, 0, 0, 393224, 0, 0, 393225, 0, 0, 393226, 0, 0, 393227, 0, 0, 393228, 0, 0, 851966, 0, 0, 786430, 0, 0, 720894, 0, 0, 720895, 0, 0, 655359, 0, 0, 589822, 0, 0, 524286, 0, 0, 458750, 0, 0, 393214, 0, 0, 655358, 0, 0, 589823, 0, 0, 524287, 0, 0, 458751, 0, 0, 327678, 0, 0, 262142, 0, 0, 196606, 0, 0, 196607, 0, 0, 131071, 0, 0, 65535, 0, 0, -1, 0, 0, -65537, 0, 0, -131073, 0, 0, -2, 0, 0, 65534, 0, 0, 131070, 0, 0, 393215, 0, 0, 327679, 0, 0, 262143, 0, 0, -196609, 0, 0, -65538, 0, 0, -131074, 0, 0, -196610, 0, 0, -262145, 0, 0, -327681, 0, 0, -393217, 0, 0, -458753, 0, 0, -524289, 0, 0, -589825, 0, 0, -655361, 0, 0, -720897, 0, 0, -589826, 0, 0, -524290, 0, 0, -458754, 0, 0, -393218, 0, 0, -327682, 0, 0, -262146, 0, 0, -655362, 0, 0, -720898, 0, 0, -786432, 0, 0, -786431, 0, 0, -786430, 0, 0, -786429, 0, 0, -786428, 0, 0, -786427, 0, 0, -786426, 0, 0, -786425, 0, 0, -786424, 0, 0, -786423, 0, 0, -786422, 0, 0, -786421, 0, 0, -786420, 0, 0, -786419, 0, 0, -786418, 0, 0, -786417, 0, 0, -786416, 0, 0, -786415, 0, 0, -786414, 0, 0, -786413, 0, 0, -786412, 0, 0, -786411, 0, 0, -786410, 0, 0, -786409, 0, 0, -786408, 0, 0, -786407, 0, 0, -786406, 0, 0, -786405, 0, 0, -786404, 0, 0, -786403, 0, 0, -786402, 0, 0, -786401, 0, 0, -786400, 0, 0, -786399, 0, 0, -786398, 0, 0, -786397, 0, 0, -786396, 0, 0, -720860, 0, 0, -655324, 0, 0, -589788, 0, 0, -720861, 0, 0, -655325, 0, 0, -589789, 0, 0, -720862, 0, 0, -720863, 0, 0, -720864, 0, 0, -720865, 0, 0, -720866, 0, 0, -720867, 0, 0, -720868, 0, 0, -720869, 0, 0, -720870, 0, 0, -720871, 0, 0, -720872, 0, 0, -720873, 0, 0, -720874, 0, 0, -720875, 0, 0, -720876, 0, 0, -720877, 0, 0, -720878, 0, 0, -720879, 0, 0, -720880, 0, 0, -720881, 0, 0, -720882, 0, 0, -720883, 0, 0, -720884, 0, 0, -720885, 0, 0, -720886, 0, 0, -720887, 0, 0, -720888, 0, 0, -720889, 0, 0, -720890, 0, 0, -720891, 0, 0, -720892, 0, 0, -720893, 0, 0, -720896, 0, 0, -720895, 0, 0, -720894, 0, 0, 655374, 65536, 1, 655373, 131072, 1, 655375, 65536, 2, 655376, 131072, 2, 655383, 0, 1, 655384, 0, 0, 655385, 0, 2, 655389, 131072, 1, 589855, 131072, 1, 524321, 131072, 1, 655390, 65536, 1, 589856, 65536, 1, 524322, 65536, 1, 655391, 0, 0, 655392, 0, 0, 655393, 0, 0, 589857, 0, 0, 589858, 0, 0, 655394, 0, 0)
+
+[node name="Ladder" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_b0m86")
+format = 2
+layer_0/z_index = -1
+layer_0/tile_data = PackedInt32Array(655367, 131072, 0, 589831, 131072, 0, 524295, 131072, 0, 458759, 131072, 0, 393223, 131072, 0)

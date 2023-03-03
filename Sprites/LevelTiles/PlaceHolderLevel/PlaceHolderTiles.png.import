@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daxday7dpkys6"
-path="res://.godot/imported/SNES_-_Super_Mario_World_-_Ground_Tileset.png-5676e6be33ad0b66cc5118dc683d4716.ctex"
+uid="uid://b6xj5jk5uwblj"
+path="res://.godot/imported/PlaceHolderTiles.png-6b29a91115ab5b33931e71ff2bcfb75e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/LevelTiles/PlaceHolderLevel/SNES_-_Super_Mario_World_-_Ground_Tileset.png"
-dest_files=["res://.godot/imported/SNES_-_Super_Mario_World_-_Ground_Tileset.png-5676e6be33ad0b66cc5118dc683d4716.ctex"]
+source_file="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png"
+dest_files=["res://.godot/imported/PlaceHolderTiles.png-6b29a91115ab5b33931e71ff2bcfb75e.ctex"]
 
 [params]
 

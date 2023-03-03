@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://de5tr4jnqvslo"]
 
 [ext_resource type="Script" path="res://Scripts/Levels/BreakableBlock.cs" id="1_b0le7"]
-[ext_resource type="Texture2D" uid="uid://ll5cd1egym6l" path="res://Sprites/LevelTiles/PlaceHolderLevel/SNES - Mario and Wario JPN - Level Objects.png" id="2_cdjxe"]
+[ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="2_n3kf7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1fdla"]
 size = Vector2(32, 32)
@@ -12,11 +12,11 @@ size = Vector2(32, 2)
 [node name="Block" type="StaticBody2D"]
 script = ExtResource("1_b0le7")
 
-[node name="Snes-MarioAndWarioJpn-LevelObjects" type="Sprite2D" parent="."]
+[node name="BlockSprite" type="Sprite2D" parent="."]
 position = Vector2(16, 16)
-texture = ExtResource("2_cdjxe")
+texture = ExtResource("2_n3kf7")
 region_enabled = true
-region_rect = Rect2(168, 2, 32, 32)
+region_rect = Rect2(32, 0, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(16, 16)

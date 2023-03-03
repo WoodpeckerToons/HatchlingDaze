@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bv7jk84g7bjh0"]
 
-[ext_resource type="Texture2D" uid="uid://ub5eqfpyq5rk" path="res://Sprites/LevelTiles/PlaceHolderLevel/Ladder.png" id="1_6c26d"]
 [ext_resource type="Script" path="res://Scripts/Levels/LadderEnd.cs" id="1_vbkmr"]
+[ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="2_k1w5w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p06k3"]
 size = Vector2(32, 1)
@@ -15,7 +15,9 @@ script = ExtResource("1_vbkmr")
 [node name="Ladder" type="Sprite2D" parent="."]
 z_index = -1
 position = Vector2(16, 16)
-texture = ExtResource("1_6c26d")
+texture = ExtResource("2_k1w5w")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(16, 0.5)
