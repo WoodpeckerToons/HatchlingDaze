@@ -53,7 +53,7 @@ layer_0/tile_data = PackedInt32Array(720896, 7471104, 0, 720897, 7471104, 0, 720
 position = Vector2(79, 328)
 
 [node name="Block" parent="." instance=ExtResource("4_ctbp1")]
-position = Vector2(160, 321)
+position = Vector2(160, 320)
 
 [node name="StaticBody2D" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)
