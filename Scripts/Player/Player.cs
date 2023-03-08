@@ -34,6 +34,7 @@ public partial class Player : CharacterBody2D
 
     public override void _Ready()
     {
+        FloorSnapLength = 10.0f;
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
         sprite = GetNode<Sprite2D>("Sprite2D");
     }
