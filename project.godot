@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=480
+window/size/viewport_width=486
+window/size/viewport_height=304
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
@@ -66,4 +66,5 @@ Jump={
 
 [rendering]
 
+2d/snap/snap_2d_transforms_to_pixel=true
 textures/canvas_textures/default_texture_filter=0

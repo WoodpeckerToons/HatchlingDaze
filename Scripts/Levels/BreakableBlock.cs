@@ -4,9 +4,9 @@ using System;
 public partial class BreakableBlock : StaticBody2D
 {
 
-    private void GroundPoundCheck(Node body)
-    {
-        QueueFree();
-    }
+	private void GroundPoundCheck(Node body)
+	{
+		QueueFree();
+	}
 
 }
