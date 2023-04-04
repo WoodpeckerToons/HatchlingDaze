@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://djcstqig3dtkx" path="res://Sprites/Player/Bird.png" id="2_gvjkd"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdv7a"]
-size = Vector2(20, 48)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
+size = Vector2(22, 47.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s2pi6"]
 size = Vector2(2, 47.6269)
@@ -166,8 +166,8 @@ position = Vector2(29, -7)
 script = ExtResource("1_7253v")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
-position = Vector2(2, -1)
-shape = SubResource("RectangleShape2D_cdv7a")
+position = Vector2(2, -0.75)
+shape = SubResource("RectangleShape2D_qla0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -1)
