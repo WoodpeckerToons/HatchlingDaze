@@ -22,7 +22,7 @@ public partial class Player : CharacterBody2D
 
     private bool doubleJump;
     private bool onLadder;
-    private bool isSliding;
+    [Export]private bool isSliding;
     private bool ladderClimb;
 
 	private AnimationPlayer animationPlayer;
@@ -48,6 +48,14 @@ public partial class Player : CharacterBody2D
         DirectionInput(delta);
 
 
+        if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+        {
+            direction.X = 0;
+            velocity.X = 0;
+            Velocity = velocity;
+            isSliding = true;
+            return;
+        }
 
         if (isSliding)
         {
@@ -68,14 +76,12 @@ public partial class Player : CharacterBody2D
 		MoveAndSlide();
 	}
 
-    //Player on a slope if angle is not 0
     private float GetSlopeAngle()
     {
         float angle = GetFloorAngle();
         return angle;
     }
 
-    //false is Right and true is left
     private float GetSlopeDirection()
     {
         Vector2 normal = GetFloorNormal();
@@ -95,11 +101,22 @@ public partial class Player : CharacterBody2D
 
     private void Slinding(double delta)
     {
-        if (GetSlopeDirection() > 0)
+		if (groundPound || groundPoundEnd)
+		{
+            groundPound = false;
+            groundPoundEnd = false;
+            speedModifier = 1;
+            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+            GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            animationPlayer.Play("Fall");
+            velocity.X = 250 * GetSlopeDirection();
+        }
+
+        if (velocity.X > 0)
         {
             sprite.FlipH = false;
         }
-        else if (GetSlopeDirection() < 0)
+        else if (velocity.X < 0)
         {
             sprite.FlipH = true;
         }
@@ -107,7 +124,7 @@ public partial class Player : CharacterBody2D
         animationPlayer.Play("Fall");
 
 
-        velocity.X = Mathf.MoveToward(velocity.X,250 * GetSlopeDirection(),3);
+        velocity.X = Mathf.MoveToward(velocity.X,500 * GetSlopeDirection(),3 * (1+GetSlopeAngle()));
         velocity.Y += 50;
         Velocity = velocity;
         MoveAndSlide();
@@ -143,15 +160,6 @@ public partial class Player : CharacterBody2D
         if (!IsOnFloor())
         {
             velocity.Y += gravity * gravityModifier * (float)delta;
-        }
-
-        if(Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
-        {
-            direction.X = 0;
-            velocity.X = 0;
-            Velocity = velocity;
-            isSliding = true;
-            return;
         }
 
         Jump();
