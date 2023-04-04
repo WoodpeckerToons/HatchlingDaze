@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using static Godot.Image;
 
 public partial class Player : CharacterBody2D
 {
@@ -21,6 +22,7 @@ public partial class Player : CharacterBody2D
 
     private bool doubleJump;
     private bool onLadder;
+    private bool isSliding;
     private bool ladderClimb;
 
     private AnimationPlayer animationPlayer;
@@ -35,6 +37,7 @@ public partial class Player : CharacterBody2D
     public override void _Ready()
     {
         FloorSnapLength = 10.0f;
+        FloorConstantSpeed = true;
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
         sprite = GetNode<Sprite2D>("Sprite2D");
     }
@@ -43,9 +46,17 @@ public partial class Player : CharacterBody2D
     {
         velocity = Velocity;
         DirectionInput(delta);
+
+
+
+        if (isSliding)
+        {
+            Slinding(delta);
+            return;
+        }
         if (!groundPound)
         {
-            Movment(delta);
+            Movement(delta);
             Animations();
             GroundPoundStart();
         }
@@ -55,6 +66,21 @@ public partial class Player : CharacterBody2D
             animationPlayer.Play("GroundPoundEnd");
         }
         MoveAndSlide();
+    }
+
+    //Player on a slope if angle is not 0
+    private float GetSlopeAngle()
+    {
+        float angle = GetFloorAngle();
+        return angle;
+    }
+
+    //false is Right and true is left
+    private float GetSlopeDirection()
+    {
+        Vector2 normal = GetFloorNormal();
+
+        return normal.X;
     }
 
     private void GroundPoundStart()
@@ -67,19 +93,35 @@ public partial class Player : CharacterBody2D
         }
     }
 
+    private void Slinding(double delta)
+    {
+        if (GetSlopeDirection() > 0)
+        {
+            sprite.FlipH = false;
+        }
+        else if (GetSlopeDirection() < 0)
+        {
+            sprite.FlipH = true;
+        }
+
+        animationPlayer.Play("Fall");
+
+
+        velocity.X = Mathf.MoveToward(velocity.X,250 * GetSlopeDirection(),3);
+        velocity.Y += 50;
+        Velocity = velocity;
+        MoveAndSlide();
+        if (!Input.IsActionPressed(INPUT_DOWN) && isSliding)
+        {
+            isSliding = false;
+        }
+    }
+
     private void DirectionInput(double delta)
     {
         Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
         direction.Y = input.Y;
-
-        /*if (input.X > 0)
-        {
-            sprite.FlipH = false;
-        }
-        else if (input.X < 0)
-        {
-            sprite.FlipH = true;
-        }*/
+        if (isSliding) return;
 
         float stopSpeedModifier = 4f;
         if (input.X > 0)
@@ -96,11 +138,20 @@ public partial class Player : CharacterBody2D
         }
     }
 
-    private void Movment(double delta)
+    private void Movement(double delta)
     {
         if (!IsOnFloor())
         {
             velocity.Y += gravity * gravityModifier * (float)delta;
+        }
+
+        if(Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+        {
+            direction.X = 0;
+            velocity.X = 0;
+            Velocity = velocity;
+            isSliding = true;
+            return;
         }
 
         Jump();
@@ -179,7 +230,6 @@ public partial class Player : CharacterBody2D
 
     private void Animations()
     {
-
 
         if (direction.X > 0)
         {

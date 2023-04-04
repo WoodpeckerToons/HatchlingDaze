@@ -3,14 +3,14 @@ using System;
 
 public partial class LadderEnd : StaticBody2D
 {
-    Node player = null;
+    [Export] Node player;
     float posCorrectionX;
 
     public override void _Ready()
     {
+        player = null;
         Vector2 tilepos = GetTree().CurrentScene.GetNode<TileMap>("Ladder").LocalToMap(Position) * GetTree().CurrentScene.GetNode<TileMap>("Ladder").TileSet.TileSize;
         posCorrectionX = tilepos.X + 16;
-        //GetTree().CurrentScene.GetNode<TileMap>("Ladder").LocalToMap(Position).x * GetTree().CurrentScene.GetNode<TileMap>("Ladder").CellSize.x;
     }
 
     public override void _PhysicsProcess(Double delta)
@@ -34,6 +34,10 @@ public partial class LadderEnd : StaticBody2D
 
     private void _on_Area2D_body_entered(Node other)
     {
+        if(other.Name != "Player")
+        {
+            return;
+        }
         player = other;
     }
 

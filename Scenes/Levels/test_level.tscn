@@ -34,7 +34,7 @@ texture_region_size = Vector2i(32, 32)
 2:1/0 = 0
 2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 2:1/0/physics_layer_0/angular_velocity = 0.0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -0.5, 16, 16, -16, 16)
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 0, 16, 16, -16, 16)
 3:1/0 = 0
 3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 3:1/0/physics_layer_0/angular_velocity = 0.0
@@ -94,7 +94,7 @@ position = Vector2(79, 326)
 [node name="Block" parent="." instance=ExtResource("4_ctbp1")]
 position = Vector2(160, 321)
 
-[node name="StaticBody2D" parent="." instance=ExtResource("5_rsof0")]
+[node name="LadderEnd" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)
 
 [node name="LevelTiles" type="TileMap" parent="."]

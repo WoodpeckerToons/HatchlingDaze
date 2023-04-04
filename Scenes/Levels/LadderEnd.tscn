@@ -25,6 +25,7 @@ shape = SubResource("RectangleShape2D_p06k3")
 one_way_collision = true
 
 [node name="PlayerCheck" type="Area2D" parent="."]
+collision_layer = 0
 
 [node name="CheckCollider" type="CollisionShape2D" parent="PlayerCheck"]
 position = Vector2(16, -0.5)
