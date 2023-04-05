@@ -20,10 +20,10 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 
-    private bool doubleJump;
-    private bool onLadder;
-    [Export]private bool isSliding;
-    private bool ladderClimb;
+	private bool doubleJump;
+	private bool onLadder;
+	[Export]private bool isSliding;
+	private bool ladderClimb;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -34,40 +34,40 @@ public partial class Player : CharacterBody2D
 
 	private float ladderPosX;
 
-    public override void _Ready()
-    {
-        FloorSnapLength = 10.0f;
-        FloorConstantSpeed = true;
-        animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
-        sprite = GetNode<Sprite2D>("Sprite2D");
-    }
+	public override void _Ready()
+	{
+		FloorSnapLength = 10.0f;
+		FloorConstantSpeed = true;
+		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+		sprite = GetNode<Sprite2D>("Sprite2D");
+	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        velocity = Velocity;
-        DirectionInput(delta);
+	public override void _PhysicsProcess(double delta)
+	{
+		velocity = Velocity;
+		DirectionInput(delta);
 
 
-        if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
-        {
-            direction.X = 0;
-            velocity.X = 0;
-            Velocity = velocity;
-            isSliding = true;
-            return;
-        }
+		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+		{
+			direction.X = 0;
+			velocity.X = 0;
+			Velocity = velocity;
+			isSliding = true;
+			return;
+		}
 
-        if (isSliding)
-        {
-            Slinding(delta);
-            return;
-        }
-        if (!groundPound)
-        {
-            Movement(delta);
-            Animations();
-            GroundPoundStart();
-        }
+		if (isSliding)
+		{
+			Slinding(delta);
+			return;
+		}
+		if (!groundPound)
+		{
+			Movement(delta);
+			Animations();
+			GroundPoundStart();
+		}
 
 		if (IsOnFloor() && groundPound)
 		{
@@ -76,69 +76,69 @@ public partial class Player : CharacterBody2D
 		MoveAndSlide();
 	}
 
-    private float GetSlopeAngle()
-    {
-        float angle = GetFloorAngle();
-        return angle;
-    }
+	private float GetSlopeAngle()
+	{
+		float angle = GetFloorAngle();
+		return angle;
+	}
 
-    private float GetSlopeDirection()
-    {
-        Vector2 normal = GetFloorNormal();
+	private float GetSlopeDirection()
+	{
+		Vector2 normal = GetFloorNormal();
 
-        return normal.X;
-    }
+		return normal.X;
+	}
 
-    private void GroundPoundStart()
-    {
-        if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor())
-        {
-            groundPound = true;
-            Velocity = Vector2.Zero;
-            animationPlayer.Play("GroundPound");
-        }
-    }
+	private void GroundPoundStart()
+	{
+		if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor())
+		{
+			groundPound = true;
+			Velocity = Vector2.Zero;
+			animationPlayer.Play("GroundPound");
+		}
+	}
 
-    private void Slinding(double delta)
-    {
+	private void Slinding(double delta)
+	{
 		if (groundPound || groundPoundEnd)
 		{
-            groundPound = false;
-            groundPoundEnd = false;
-            speedModifier = 1;
-            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-            GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            animationPlayer.Play("Fall");
-            velocity.X = 250 * GetSlopeDirection();
-        }
+			groundPound = false;
+			groundPoundEnd = false;
+			speedModifier = 1;
+			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+			GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			animationPlayer.Play("Fall");
+			velocity.X = 250 * GetSlopeDirection();
+		}
 
-        if (velocity.X > 0)
-        {
-            sprite.FlipH = false;
-        }
-        else if (velocity.X < 0)
-        {
-            sprite.FlipH = true;
-        }
+		if (velocity.X > 0)
+		{
+			sprite.FlipH = false;
+		}
+		else if (velocity.X < 0)
+		{
+			sprite.FlipH = true;
+		}
 
-        animationPlayer.Play("Fall");
+		animationPlayer.Play("Fall");
 
 
-        velocity.X = Mathf.MoveToward(velocity.X,500 * GetSlopeDirection(),3 * (1+GetSlopeAngle()));
-        velocity.Y += 50;
-        Velocity = velocity;
-        MoveAndSlide();
-        if (!Input.IsActionPressed(INPUT_DOWN) && isSliding)
-        {
-            isSliding = false;
-        }
-    }
+		velocity.X = Mathf.MoveToward(velocity.X,500 * GetSlopeDirection(),3 * (1+GetSlopeAngle()));
+		velocity.Y += 50;
+		Velocity = velocity;
+		MoveAndSlide();
+		if (!Input.IsActionPressed(INPUT_DOWN) && isSliding)
+		{
+			isSliding = false;
+		}
+	}
 
-    private void DirectionInput(double delta)
-    {
-        Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
-        direction.Y = input.Y;
-        if (isSliding) return;
+	private void DirectionInput(double delta)
+	{
+		Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
+		direction.Y = input.Y;
+		if (isSliding) return;
 
 		float stopSpeedModifier = 4f;
 		if (input.X > 0)
@@ -155,14 +155,14 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-    private void Movement(double delta)
-    {
-        if (!IsOnFloor())
-        {
-            velocity.Y += gravity * gravityModifier * (float)delta;
-        }
+	private void Movement(double delta)
+	{
+		if (!IsOnFloor())
+		{
+			velocity.Y += gravity * gravityModifier * (float)delta;
+		}
 
-        Jump();
+		Jump();
 
 		if (direction != Vector2.Zero)
 		{
@@ -239,14 +239,14 @@ public partial class Player : CharacterBody2D
 	private void Animations()
 	{
 
-        if (direction.X > 0)
-        {
-            sprite.FlipH = false;
-        }
-        else if (direction.X < 0)
-        {
-            sprite.FlipH = true;
-        }
+		if (direction.X > 0)
+		{
+			sprite.FlipH = false;
+		}
+		else if (direction.X < 0)
+		{
+			sprite.FlipH = true;
+		}
 
 		if (IsOnFloor())
 		{
