@@ -17,10 +17,12 @@ config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=486
-window/size/viewport_height=304
+window/size/viewport_width=972
+window/size/viewport_height=608
+window/size/resizable=false
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+window/stretch/scale=2.0
 
 [dotnet]
 
