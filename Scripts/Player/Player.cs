@@ -48,7 +48,7 @@ public partial class Player : CharacterBody2D
 		DirectionInput(delta);
 
 
-		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+		if (IsOnFloor() && Input.IsActionJustPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
 		{
 			direction.X = 0;
 			velocity.X = 0;
@@ -71,6 +71,11 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor() && groundPound)
 		{
+			if(GetSlopeAngle() != 0)
+			{
+				isSliding = true;
+				return;
+			}
 			animationPlayer.Play("GroundPoundEnd");
 		}
 		MoveAndSlide();
@@ -101,7 +106,14 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
-		if (groundPound || groundPoundEnd)
+        if (Input.IsActionPressed(INPUT_JUMP) && isSliding)
+        {
+            Jump();
+            MoveAndSlide();
+            isSliding = false;
+        }
+
+        if (groundPound || groundPoundEnd)
 		{
             groundPound = false;
             groundPoundEnd = false;
@@ -127,7 +139,8 @@ public partial class Player : CharacterBody2D
 		velocity.Y += 50;
 		Velocity = velocity;
 		MoveAndSlide();
-		if (!Input.IsActionPressed(INPUT_DOWN) && isSliding)
+
+		if ((Input.IsActionPressed(INPUT_LEFT) || Input.IsActionPressed(INPUT_RIGHT) || Velocity.X == 0) && isSliding)
 		{
 			isSliding = false;
 		}
