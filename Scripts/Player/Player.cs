@@ -12,8 +12,8 @@ public partial class Player : CharacterBody2D
 	private Vector2 velocity;
 	[Export]private Vector2 direction;
 
-	public const float Speed = 200f;
-	[Export] private float speedModifier = 1f;
+	public float Speed = 200f;
+	[Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
 	[Export] public float gravityModifier = 1f;
@@ -105,7 +105,6 @@ public partial class Player : CharacterBody2D
 		{
             groundPound = false;
             groundPoundEnd = false;
-            speedModifier = 1;
             GetNode<CharacterBody2D>(".").CollisionLayer = 1;
             GetNode<CharacterBody2D>(".").CollisionMask = 1;
             animationPlayer.Play("Fall");
@@ -166,11 +165,15 @@ public partial class Player : CharacterBody2D
 
 		if (direction != Vector2.Zero)
 		{
-			velocity.X = direction.X * Speed * speedModifier;
+			velocity.X = direction.X * Speed;
 		}
 		else
 		{
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+		}
+		if(GetSlopeAngle() > 0.7f)
+		{
+			velocity.X += speedSlopeModifier * GetSlopeDirection();
 		}
 
 		LadderMovment();
@@ -221,7 +224,7 @@ public partial class Player : CharacterBody2D
 
 		if(direction.Y != 0)
 		{
-			velocity.Y = direction.Y * Speed * speedModifier;
+			velocity.Y = direction.Y * Speed;
 		}
 		else if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
@@ -302,7 +305,6 @@ public partial class Player : CharacterBody2D
 		if (!Input.IsActionPressed(INPUT_DOWN))
 		{
 			groundPound = false;
-			speedModifier = 1;
 		}
 		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
