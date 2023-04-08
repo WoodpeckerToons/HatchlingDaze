@@ -22,14 +22,18 @@ public partial class Player : CharacterBody2D
 
 	private bool doubleJump;
 	private bool onLadder;
-	[Export]private bool isSliding;
-	private bool ladderClimb;
+    private bool ladderClimb;
+
+    [Export]private bool isSliding;
+    private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
+
 	private bool groundPoundHit;
 	private bool groundPound;
 	private bool groundPoundEnd;
+
 	private float maxFallSpeed = 600;
 
 	private float ladderPosX;
@@ -111,6 +115,7 @@ public partial class Player : CharacterBody2D
             Jump();
             MoveAndSlide();
             isSliding = false;
+            keepMomentum = true;
         }
 
         if (groundPound || groundPoundEnd)
@@ -120,7 +125,7 @@ public partial class Player : CharacterBody2D
             GetNode<CharacterBody2D>(".").CollisionLayer = 1;
             GetNode<CharacterBody2D>(".").CollisionMask = 1;
             animationPlayer.Play("Fall");
-            velocity.X = 250 * GetSlopeDirection();
+            velocity.X = 400 * GetSlopeDirection();
         }
 
 		if (velocity.X > 0)
@@ -153,6 +158,7 @@ public partial class Player : CharacterBody2D
 		if (isSliding) return;
 
 		float stopSpeedModifier = 4f;
+
 		if (input.X > 0)
 		{
 			direction.X = Mathf.MoveToward(direction.X, 1, (float)delta * stopSpeedModifier);
@@ -176,11 +182,11 @@ public partial class Player : CharacterBody2D
 
 		Jump();
 
-		if (direction != Vector2.Zero)
+		if (direction.X != 0)
 		{
 			velocity.X = direction.X * Speed;
 		}
-		else
+		else if (!keepMomentum)
 		{
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
 		}
@@ -199,6 +205,10 @@ public partial class Player : CharacterBody2D
 		if (IsOnFloor())
 		{
 			doubleJump = true;
+			if (keepMomentum)
+			{
+				keepMomentum = false;
+			}
 		}
 
 		if (Input.IsActionJustPressed(INPUT_JUMP))
@@ -224,6 +234,10 @@ public partial class Player : CharacterBody2D
 
 		if(direction.Y != 0)
 		{
+			if(direction.Y > 0 && IsOnFloor())
+			{
+				return;
+			}
 			ladderClimb = true;
 			Position = new Vector2(ladderPosX, Position.Y);
 		}
@@ -233,6 +247,13 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		if (IsOnFloor())
+		{
+			ladderClimb = false;
+		}
+
+		direction.X = 0;
+		velocity.X = 0;
 		gravityModifier = 0f;
 
 		if(direction.Y != 0)
