@@ -165,7 +165,7 @@ position = Vector2(2, -0.75)
 shape = SubResource("RectangleShape2D_qla0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -9)
+position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
 hframes = 3
 vframes = 3
