@@ -22,10 +22,10 @@ public partial class Player : CharacterBody2D
 
 	private bool doubleJump;
 	private bool onLadder;
-    private bool ladderClimb;
+	private bool ladderClimb;
 
-    [Export]private bool isSliding;
-    private bool keepMomentum;
+	[Export]private bool isSliding;
+	private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -110,23 +110,23 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
-        if (Input.IsActionPressed(INPUT_JUMP) && isSliding)
-        {
-            Jump();
-            MoveAndSlide();
-            isSliding = false;
-            keepMomentum = true;
-        }
-
-        if (groundPound || groundPoundEnd)
+		if (Input.IsActionPressed(INPUT_JUMP) && isSliding)
 		{
-            groundPound = false;
-            groundPoundEnd = false;
-            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-            GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            animationPlayer.Play("Fall");
-            velocity.X = 400 * GetSlopeDirection();
-        }
+			Jump();
+			MoveAndSlide();
+			isSliding = false;
+			keepMomentum = true;
+		}
+
+		if (groundPound || groundPoundEnd)
+		{
+			groundPound = false;
+			groundPoundEnd = false;
+			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+			GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			animationPlayer.Play("Fall");
+			velocity.X = 400 * GetSlopeDirection();
+		}
 
 		if (velocity.X > 0)
 		{

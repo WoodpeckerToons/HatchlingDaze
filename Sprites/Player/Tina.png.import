@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djcstqig3dtkx"
-path="res://.godot/imported/Bird.png-f064e55376c150a783508298934124fd.ctex"
+uid="uid://dg3g7oo5vn3dw"
+path="res://.godot/imported/Tina.png-8bd6cf104d580fdde5c8becd2c360269.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Player/Bird.png"
-dest_files=["res://.godot/imported/Bird.png-f064e55376c150a783508298934124fd.ctex"]
+source_file="res://Sprites/Player/Tina.png"
+dest_files=["res://.godot/imported/Tina.png-8bd6cf104d580fdde5c8becd2c360269.ctex"]
 
 [params]
 

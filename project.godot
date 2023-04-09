@@ -23,6 +23,7 @@ window/size/resizable=false
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale=2.0
+window/snap/snap_2d_transforms_to_pixel=false
 
 [dotnet]
 

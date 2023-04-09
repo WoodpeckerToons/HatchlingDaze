@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
-[ext_resource type="Texture2D" uid="uid://djcstqig3dtkx" path="res://Sprites/Player/Bird.png" id="2_gvjkd"]
+[ext_resource type="Texture2D" uid="uid://dg3g7oo5vn3dw" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
@@ -23,7 +23,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(76, 76, 37, 46)]
+"values": [Rect2(16, 140, 37, 46)]
 }
 
 [sub_resource type="Animation" id="Animation_ldpwh"]
@@ -39,7 +39,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(76, 76, 37, 46)]
+"values": [Rect2(16, 140, 37, 46)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -69,7 +69,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(139, 76, 37, 51)]
+"values": [Rect2(80, 141, 37, 50)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -99,7 +99,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(16, 14, 29.1836, 50)]
+"values": [Rect2(16, 14, 30, 50)]
 }
 
 [sub_resource type="Animation" id="Animation_yg5t2"]
@@ -115,7 +115,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(16, 73, 32, 53)]
+"values": [Rect2(144, 73, 32, 53)]
 }
 
 [sub_resource type="Animation" id="Animation_arsxk"]
@@ -144,10 +144,10 @@ tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.2001),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Rect2(80, 13, 35, 51), Rect2(140, 13, 39, 48)]
+"values": [Rect2(80, 13, 35, 51), Rect2(80, 13, 35, 51)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_msq6s"]
@@ -171,7 +171,7 @@ shape = SubResource("RectangleShape2D_qla0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -1)
-texture = ExtResource("2_gvjkd")
+texture = ExtResource("2_66kmj")
 region_enabled = true
 region_rect = Rect2(16, 14, 30, 50.2954)
 
