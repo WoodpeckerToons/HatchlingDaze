@@ -256,10 +256,13 @@ public partial class Player : CharacterBody2D
 		velocity.X = 0;
 		gravityModifier = 0f;
 
-		if(direction.Y != 0)
+		if(direction.Y > 0)
 		{
 			velocity.Y = direction.Y * Speed;
-		}
+		}else if(direction.Y < 0)
+		{
+            velocity.Y = direction.Y * (Speed/2);
+        }
 		else if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
 			ladderClimb = false;
