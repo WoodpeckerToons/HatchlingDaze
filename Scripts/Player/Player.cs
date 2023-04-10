@@ -20,9 +20,9 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 
-	private bool doubleJump;
-	private bool onLadder;
-	private bool ladderClimb;
+    [Export] private bool doubleJump;
+	[Export]private bool onLadder;
+    [Export] private bool ladderClimb;
 
 	[Export]private bool isSliding;
 	private bool keepMomentum;
@@ -110,7 +110,7 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
-		if (Input.IsActionPressed(INPUT_JUMP) && isSliding)
+		if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
 		{
 			Jump();
 			MoveAndSlide();
@@ -247,32 +247,35 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if (IsOnFloor())
-		{
-			ladderClimb = false;
-		}
-
 		direction.X = 0;
 		velocity.X = 0;
 		gravityModifier = 0f;
 
-		if(direction.Y > 0)
+        if (IsOnFloor())
+        {
+            ladderClimb = false;
+            gravityModifier = 1f;
+        }
+
+        if (direction.Y > 0)
 		{
 			velocity.Y = direction.Y * Speed;
 		}else if(direction.Y < 0)
 		{
             velocity.Y = direction.Y * (Speed/2);
         }
-		else if (Input.IsActionJustPressed(INPUT_JUMP))
+        else
+        {
+            velocity.Y = 0;
+        }
+
+        if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
 			ladderClimb = false;
 			gravityModifier = 1;
 			velocity.Y = JumpVelocity;
 		}
-		else
-		{
-			velocity.Y = 0;
-		}
+
 
 	}
 
