@@ -20,9 +20,9 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 
-    [Export] private bool doubleJump;
+	[Export] private bool doubleJump;
 	[Export]private bool onLadder;
-    [Export] private bool ladderClimb;
+	[Export] private bool ladderClimb;
 
 	[Export]private bool isSliding;
 	private bool keepMomentum;
@@ -251,25 +251,25 @@ public partial class Player : CharacterBody2D
 		velocity.X = 0;
 		gravityModifier = 0f;
 
-        if (IsOnFloor())
-        {
-            ladderClimb = false;
-            gravityModifier = 1f;
-        }
+		if (IsOnFloor())
+		{
+			ladderClimb = false;
+			gravityModifier = 1f;
+		}
 
-        if (direction.Y > 0)
+		if (direction.Y > 0)
 		{
 			velocity.Y = direction.Y * Speed;
 		}else if(direction.Y < 0)
 		{
-            velocity.Y = direction.Y * (Speed/2);
-        }
-        else
-        {
-            velocity.Y = 0;
-        }
+			velocity.Y = direction.Y * (Speed/2);
+		}
+		else
+		{
+			velocity.Y = 0;
+		}
 
-        if (Input.IsActionJustPressed(INPUT_JUMP))
+		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
 			ladderClimb = false;
 			gravityModifier = 1;
