@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
-[ext_resource type="Texture2D" uid="uid://dda67usfogcvs" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
+[ext_resource type="Texture2D" uid="uid://dxl4kh6x5dsmg" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
