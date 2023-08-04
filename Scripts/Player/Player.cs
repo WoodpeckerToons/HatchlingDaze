@@ -143,7 +143,7 @@ public partial class Player : CharacterBody2D
         }
 		else if (GetSlopeAngle() == 0)
 		{
-            animationPlayer.Play("Fall");
+            animationPlayer.Play("Slide_Flat");
         }
 		else if(GetSlopeAngle() > 0.6)
 		{

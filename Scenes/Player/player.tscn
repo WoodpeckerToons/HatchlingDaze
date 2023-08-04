@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=17 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -157,21 +157,6 @@ tracks/0/keys = {
 "values": [1, 2, 3, 4]
 }
 
-[sub_resource type="Animation" id="Animation_2lj63"]
-resource_name = "Slope_Low"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2i(2, 2)]
-}
-
 [sub_resource type="Animation" id="Animation_an0i1"]
 resource_name = "Slope_High"
 tracks/0/type = "value"
@@ -187,6 +172,36 @@ tracks/0/keys = {
 "values": [Vector2i(0, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_2lj63"]
+resource_name = "Slope_Low"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_pyeok"]
+resource_name = "Slide_Flat"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Fall": SubResource("Animation_bf62a"),
@@ -196,6 +211,7 @@ _data = {
 "Jump": SubResource("Animation_167bu"),
 "RESET": SubResource("Animation_tnrpk"),
 "Run": SubResource("Animation_j6sje"),
+"Slide_Flat": SubResource("Animation_pyeok"),
 "Slope_High": SubResource("Animation_an0i1"),
 "Slope_Low": SubResource("Animation_2lj63")
 }
