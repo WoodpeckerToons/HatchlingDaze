@@ -1,7 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=16 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
-[ext_resource type="Texture2D" uid="uid://dxl4kh6x5dsmg" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
+[ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
@@ -127,6 +127,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame_coords")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(2, 2)]
+}
 
 [sub_resource type="Animation" id="Animation_j6sje"]
 resource_name = "Run"
@@ -145,6 +157,36 @@ tracks/0/keys = {
 "values": [1, 2, 3, 4]
 }
 
+[sub_resource type="Animation" id="Animation_2lj63"]
+resource_name = "Slope_Low"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_an0i1"]
+resource_name = "Slope_High"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 3)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Fall": SubResource("Animation_bf62a"),
@@ -153,7 +195,9 @@ _data = {
 "Idle": SubResource("Animation_j588y"),
 "Jump": SubResource("Animation_167bu"),
 "RESET": SubResource("Animation_tnrpk"),
-"Run": SubResource("Animation_j6sje")
+"Run": SubResource("Animation_j6sje"),
+"Slope_High": SubResource("Animation_an0i1"),
+"Slope_Low": SubResource("Animation_2lj63")
 }
 
 [node name="Player" type="CharacterBody2D"]
@@ -168,8 +212,8 @@ shape = SubResource("RectangleShape2D_qla0o")
 position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
 hframes = 3
-vframes = 3
-frame = 1
+vframes = 4
+frame = 8
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
