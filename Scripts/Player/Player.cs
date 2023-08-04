@@ -137,11 +137,15 @@ public partial class Player : CharacterBody2D
 			sprite.FlipH = true;
 		}
 
-		if(GetSlopeAngle() < 0.6)
+        if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
 		{
             animationPlayer.Play("Slope_Low");
         }
-		else
+		else if (GetSlopeAngle() == 0)
+		{
+            animationPlayer.Play("Fall");
+        }
+		else if(GetSlopeAngle() > 0.6)
 		{
             animationPlayer.Play("Slope_High");
         }
