@@ -148,51 +148,51 @@ public partial class Player : CharacterBody2D
 		}
 		else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0)
 		{
-            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-            {
-                animationPlayer.Play("Slope_Low");
-            }
-            else if (GetSlopeAngle() == 0)
-            {
-                animationPlayer.Play("Slide_Flat");
-            }
-            else if (GetSlopeAngle() > 0.6)
-            {
-                animationPlayer.Play("Slope_High");
-            }
-        }
+			if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+			{
+				animationPlayer.Play("Slope_Low");
+			}
+			else if (GetSlopeAngle() == 0)
+			{
+				animationPlayer.Play("Slide_Flat");
+			}
+			else if (GetSlopeAngle() > 0.6)
+			{
+				animationPlayer.Play("Slope_High");
+			}
+		}
 		else
 		{
 			if(!sprite.FlipH && velocity.X < 0 && GetSlopeDirection() < 0 || sprite.FlipH && velocity.X > 0 && GetSlopeDirection() > 0)
 			{
-                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-                {
-                    animationPlayer.Play("Slope_Back_Low");
-                }
-                else if (GetSlopeAngle() == 0)
-                {
-                    animationPlayer.Play("Slide_Flat");
-                }
-                else if (GetSlopeAngle() > 0.6)
-                {
-                    animationPlayer.Play("Slope_Back_High");
-                }
-            }
+				if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+				{
+					animationPlayer.Play("Slope_Back_Low");
+				}
+				else if (GetSlopeAngle() == 0)
+				{
+					animationPlayer.Play("Slide_Flat");
+				}
+				else if (GetSlopeAngle() > 0.6)
+				{
+					animationPlayer.Play("Slope_Back_High");
+				}
+			}
 			else
 			{
-                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-                {
-                    animationPlayer.Play("Slope_Low_Up");
-                }
-                else if (GetSlopeAngle() == 0)
-                {
-                    animationPlayer.Play("Slide_Flat");
-                }
-                else if (GetSlopeAngle() > 0.6)
-                {
-                    animationPlayer.Play("Slope_High_Up");
-                }
-            }
+				if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+				{
+					animationPlayer.Play("Slope_Low_Up");
+				}
+				else if (GetSlopeAngle() == 0)
+				{
+					animationPlayer.Play("Slide_Flat");
+				}
+				else if (GetSlopeAngle() > 0.6)
+				{
+					animationPlayer.Play("Slope_High_Up");
+				}
+			}
 
 		}
 
