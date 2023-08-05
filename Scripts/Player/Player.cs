@@ -129,7 +129,7 @@ public partial class Player : CharacterBody2D
 		}
 
 
-		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
+		GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
 		if(GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
 		{
@@ -146,7 +146,7 @@ public partial class Player : CharacterBody2D
 				animationPlayer.Play("Slope_High");
 			}
 		}
-		else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0)
+		else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X > 0)
 		{
 			if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
 			{
