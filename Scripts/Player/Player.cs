@@ -137,18 +137,18 @@ public partial class Player : CharacterBody2D
 			sprite.FlipH = true;
 		}
 
-        if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+		if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
 		{
-            animationPlayer.Play("Slope_Low");
-        }
+			animationPlayer.Play("Slope_Low");
+		}
 		else if (GetSlopeAngle() == 0)
 		{
-            animationPlayer.Play("Slide_Flat");
-        }
+			animationPlayer.Play("Slide_Flat");
+		}
 		else if(GetSlopeAngle() > 0.6)
 		{
-            animationPlayer.Play("Slope_High");
-        }
+			animationPlayer.Play("Slope_High");
+		}
 		
 
 
