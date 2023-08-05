@@ -110,7 +110,7 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
-		if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
+        if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
 		{
 			Jump();
 			MoveAndSlide();
@@ -128,27 +128,47 @@ public partial class Player : CharacterBody2D
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
-		if (velocity.X > 0)
-		{
-			sprite.FlipH = false;
-		}
-		else if (velocity.X < 0)
-		{
-			sprite.FlipH = true;
-		}
+        /*if (velocity.X > 0)
+        {
+            sprite.FlipH = false;
+        }
+        else if (velocity.X < 0)
+        {
+            sprite.FlipH = true;
+        }*/
 
-		if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+
+		if(GetSlopeDirection() > 0 && !sprite.FlipH || GetSlopeDirection() < 0 && sprite.FlipH)
 		{
-			animationPlayer.Play("Slope_Low");
+            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+            {
+                animationPlayer.Play("Slope_Low");
+            }
+            else if (GetSlopeAngle() == 0)
+            {
+                animationPlayer.Play("Slide_Flat");
+            }
+            else if (GetSlopeAngle() > 0.6)
+            {
+                animationPlayer.Play("Slope_High");
+            }
 		}
-		else if (GetSlopeAngle() == 0)
+		else
 		{
-			animationPlayer.Play("Slide_Flat");
-		}
-		else if(GetSlopeAngle() > 0.6)
-		{
-			animationPlayer.Play("Slope_High");
-		}
+            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+            {
+                animationPlayer.Play("Slope_Back_Low");
+            }
+            else if (GetSlopeAngle() == 0)
+            {
+                animationPlayer.Play("Slide_Flat");
+            }
+            else if (GetSlopeAngle() > 0.6)
+            {
+                animationPlayer.Play("Slope_Back_High");
+            }
+        }
+
 		
 
 
