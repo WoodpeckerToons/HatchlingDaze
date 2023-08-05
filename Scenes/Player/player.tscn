@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=21 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -184,7 +184,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(2, 3)]
+"values": [Vector2i(1, 4)]
 }
 
 [sub_resource type="Animation" id="Animation_qt8wj"]
@@ -199,7 +199,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(1, 3)]
+"values": [Vector2i(2, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_an0i1"]
@@ -232,6 +232,36 @@ tracks/0/keys = {
 "values": [Vector2i(2, 2)]
 }
 
+[sub_resource type="Animation" id="Animation_xfny1"]
+resource_name = "Slope_Low_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(1, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_6bg5m"]
+resource_name = "Slope_High_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 4)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Fall": SubResource("Animation_bf62a"),
@@ -245,7 +275,9 @@ _data = {
 "Slope_Back_High": SubResource("Animation_os7of"),
 "Slope_Back_Low": SubResource("Animation_qt8wj"),
 "Slope_High": SubResource("Animation_an0i1"),
-"Slope_Low": SubResource("Animation_2lj63")
+"Slope_High_Up": SubResource("Animation_6bg5m"),
+"Slope_Low": SubResource("Animation_2lj63"),
+"Slope_Low_Up": SubResource("Animation_xfny1")
 }
 
 [node name="Player" type="CharacterBody2D"]
@@ -260,7 +292,7 @@ shape = SubResource("RectangleShape2D_qla0o")
 position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
 hframes = 3
-vframes = 4
+vframes = 5
 frame = 8
 
 [node name="LadderCheck" type="Area2D" parent="."]
