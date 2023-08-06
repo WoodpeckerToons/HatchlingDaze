@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgundj2iamhs2"]
+
+[ext_resource type="Texture2D" uid="uid://ca4u6on4q16so" path="res://Sprites/Enemy/PlaceHolderEnemy.png" id="1_6cuju"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kefa"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1kefa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-12, -39)
+texture = ExtResource("1_6cuju")
+hframes = 2
+vframes = 2

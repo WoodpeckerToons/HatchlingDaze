@@ -67,7 +67,7 @@ public partial class Player : CharacterBody2D
             GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.35f, 1f);
             return;
 		}
-		else
+		else if(!isSliding && !groundPound)
         {
             GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.7f, 1f);
         }
@@ -108,7 +108,8 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor())
 		{
 			groundPound = true;
-			Velocity = Vector2.Zero;
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
+            Velocity = Vector2.Zero;
 			animationPlayer.Play("GroundPound");
 		}
 	}
