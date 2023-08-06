@@ -65,7 +65,6 @@ public partial class Player : CharacterBody2D
 		if (isSliding)
 		{
 			Slinding(delta);
-            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.2f, 1f);
             return;
 		}
 		else if(!isSliding && !groundPound)
@@ -135,11 +134,11 @@ public partial class Player : CharacterBody2D
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
+        GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
 
+        //GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
-		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
-
-		if(GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
+        if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
 		{
 			if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
 			{
