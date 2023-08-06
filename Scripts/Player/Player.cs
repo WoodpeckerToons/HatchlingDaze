@@ -64,8 +64,13 @@ public partial class Player : CharacterBody2D
 		if (isSliding)
 		{
 			Slinding(delta);
-			return;
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.35f, 1f);
+            return;
 		}
+		else
+        {
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.7f, 1f);
+        }
 		if (!groundPound)
 		{
 			Movement(delta);
@@ -129,7 +134,8 @@ public partial class Player : CharacterBody2D
 		}
 
 
-		GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
+
+		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
 		if(GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
 		{
