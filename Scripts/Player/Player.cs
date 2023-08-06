@@ -143,43 +143,13 @@ public partial class Player : CharacterBody2D
 		Velocity = velocity;
 		MoveAndSlide();
 
-        if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
-        {
-            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-            {
-                animationPlayer.Play("Slope_Low");
-            }
-            else if (GetSlopeAngle() == 0)
-            {
-                animationPlayer.Play("Slide_Flat");
-            }
-            else if (GetSlopeAngle() > 0.6)
-            {
-                animationPlayer.Play("Slope_High");
-            }
-        }
-        else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X > 0)
-        {
-            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-            {
-                animationPlayer.Play("Slope_Low");
-            }
-            else if (GetSlopeAngle() == 0)
-            {
-                animationPlayer.Play("Slide_Flat");
-            }
-            else if (GetSlopeAngle() > 0.6)
-            {
-                animationPlayer.Play("Slope_High");
-            }
-        }
-        else
-        {
-            if (!sprite.FlipH && velocity.X < 0 && GetSlopeDirection() < 0 || sprite.FlipH && velocity.X > 0 && GetSlopeDirection() > 0)
+		if (IsOnFloor())
+		{
+            if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
             {
                 if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
                 {
-                    animationPlayer.Play("Slope_Back_Low");
+                    animationPlayer.Play("Slope_Low");
                 }
                 else if (GetSlopeAngle() == 0)
                 {
@@ -187,25 +157,58 @@ public partial class Player : CharacterBody2D
                 }
                 else if (GetSlopeAngle() > 0.6)
                 {
-                    animationPlayer.Play("Slope_Back_High");
+                    animationPlayer.Play("Slope_High");
+                }
+            }
+            else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X > 0)
+            {
+                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                {
+                    animationPlayer.Play("Slope_Low");
+                }
+                else if (GetSlopeAngle() == 0)
+                {
+                    animationPlayer.Play("Slide_Flat");
+                }
+                else if (GetSlopeAngle() > 0.6)
+                {
+                    animationPlayer.Play("Slope_High");
                 }
             }
             else
             {
-                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                if (!sprite.FlipH && velocity.X < 0 && GetSlopeDirection() < 0 || sprite.FlipH && velocity.X > 0 && GetSlopeDirection() > 0)
                 {
-                    animationPlayer.Play("Slope_Low_Up");
+                    if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                    {
+                        animationPlayer.Play("Slope_Back_Low");
+                    }
+                    else if (GetSlopeAngle() == 0)
+                    {
+                        animationPlayer.Play("Slide_Flat");
+                    }
+                    else if (GetSlopeAngle() > 0.6)
+                    {
+                        animationPlayer.Play("Slope_Back_High");
+                    }
                 }
-                else if (GetSlopeAngle() == 0)
+                else
                 {
-                    animationPlayer.Play("Slide_Flat");
+                    if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                    {
+                        animationPlayer.Play("Slope_Low_Up");
+                    }
+                    else if (GetSlopeAngle() == 0)
+                    {
+                        animationPlayer.Play("Slide_Flat");
+                    }
+                    else if (GetSlopeAngle() > 0.6)
+                    {
+                        animationPlayer.Play("Slope_High_Up");
+                    }
                 }
-                else if (GetSlopeAngle() > 0.6)
-                {
-                    animationPlayer.Play("Slope_High_Up");
-                }
-            }
 
+            }
         }
 
         if ((Input.IsActionPressed(INPUT_LEFT) || Input.IsActionPressed(INPUT_RIGHT) || Velocity.X == 0) && isSliding)
@@ -408,14 +411,23 @@ public partial class Player : CharacterBody2D
 		if (!Input.IsActionPressed(INPUT_DOWN))
 		{
 			groundPound = false;
-		}
-		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+            groundPoundEnd = false;
+        }
+        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
 
 	private void DustParticules()
 	{
-		PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
+        if (!groundPoundEnd)
+        {
+            groundPoundEnd = true;
+		}
+		else
+		{
+			return;
+		}
+        PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
 		Node newDustParticules = (Node)dustParticules.Instantiate();
         GetTree().Root.GetChild(0).AddChild(newDustParticules);
 
