@@ -378,7 +378,10 @@ public partial class Player : CharacterBody2D
 			if (Velocity.Y >=0.1f)
 			{
 				animationPlayer.Play("Fall");
-			}
+			}else if (Velocity.Y <= 0.1f)
+			{
+                animationPlayer.Play("Jump");
+            }
 		}
 	}
 
