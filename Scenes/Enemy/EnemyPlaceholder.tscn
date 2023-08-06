@@ -1,12 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://dgundj2iamhs2"]
+[gd_scene load_steps=5 format=3 uid="uid://dgundj2iamhs2"]
 
 [ext_resource type="Texture2D" uid="uid://ca4u6on4q16so" path="res://Sprites/Enemy/PlaceHolderEnemy.png" id="1_6cuju"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kefa"]
+size = Vector2(20, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1si5y"]
+size = Vector2(20, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vx48u"]
+size = Vector2(27, 40)
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10.5)
 shape = SubResource("RectangleShape2D_1kefa")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -14,3 +22,16 @@ position = Vector2(-12, -39)
 texture = ExtResource("1_6cuju")
 hframes = 2
 vframes = 2
+frame = 1
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+
+[node name="Handle" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(-20, -2)
+shape = SubResource("RectangleShape2D_1si5y")
+debug_color = Color(0.917647, 0.27451, 0.215686, 0.419608)
+
+[node name="Hammer" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(-40.5, -8)
+shape = SubResource("RectangleShape2D_vx48u")
+debug_color = Color(0.882353, 0, 0.192157, 0.419608)

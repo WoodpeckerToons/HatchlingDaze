@@ -21,10 +21,11 @@ public partial class Player : CharacterBody2D
 	[Export] public float doubleJumpVelocity = -250f;
 
 	[Export] private bool doubleJump;
-	[Export]private bool onLadder;
+	[Export] private bool onLadder;
 	[Export] private bool ladderClimb;
+    [Export] private bool isSliding;
 
-	[Export]private bool isSliding;
+
 	private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
@@ -46,7 +47,7 @@ public partial class Player : CharacterBody2D
 		sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
-	public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta)
 	{
 		velocity = Velocity;
 		DirectionInput(delta);
@@ -64,7 +65,7 @@ public partial class Player : CharacterBody2D
 		if (isSliding)
 		{
 			Slinding(delta);
-            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.35f, 1f);
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.2f, 1f);
             return;
 		}
 		else if(!isSliding && !groundPound)
