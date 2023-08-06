@@ -138,80 +138,77 @@ public partial class Player : CharacterBody2D
 
         //GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
-        if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
-		{
-			if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-			{
-				animationPlayer.Play("Slope_Low");
-			}
-			else if (GetSlopeAngle() == 0)
-			{
-				animationPlayer.Play("Slide_Flat");
-			}
-			else if (GetSlopeAngle() > 0.6)
-			{
-				animationPlayer.Play("Slope_High");
-			}
-		}
-		else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X > 0)
-		{
-			if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-			{
-				animationPlayer.Play("Slope_Low");
-			}
-			else if (GetSlopeAngle() == 0)
-			{
-				animationPlayer.Play("Slide_Flat");
-			}
-			else if (GetSlopeAngle() > 0.6)
-			{
-				animationPlayer.Play("Slope_High");
-			}
-		}
-		else
-		{
-			if(!sprite.FlipH && velocity.X < 0 && GetSlopeDirection() < 0 || sprite.FlipH && velocity.X > 0 && GetSlopeDirection() > 0)
-			{
-				if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-				{
-					animationPlayer.Play("Slope_Back_Low");
-				}
-				else if (GetSlopeAngle() == 0)
-				{
-					animationPlayer.Play("Slide_Flat");
-				}
-				else if (GetSlopeAngle() > 0.6)
-				{
-					animationPlayer.Play("Slope_Back_High");
-				}
-			}
-			else
-			{
-				if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
-				{
-					animationPlayer.Play("Slope_Low_Up");
-				}
-				else if (GetSlopeAngle() == 0)
-				{
-					animationPlayer.Play("Slide_Flat");
-				}
-				else if (GetSlopeAngle() > 0.6)
-				{
-					animationPlayer.Play("Slope_High_Up");
-				}
-			}
-
-		}
-
-		
-
-
 		velocity.X = Mathf.MoveToward(velocity.X,500 * GetSlopeDirection(),3 * (1+GetSlopeAngle()));
 		velocity.Y += 50;
 		Velocity = velocity;
 		MoveAndSlide();
 
-		if ((Input.IsActionPressed(INPUT_LEFT) || Input.IsActionPressed(INPUT_RIGHT) || Velocity.X == 0) && isSliding)
+        if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X > 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X < 0)
+        {
+            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+            {
+                animationPlayer.Play("Slope_Low");
+            }
+            else if (GetSlopeAngle() == 0)
+            {
+                animationPlayer.Play("Slide_Flat");
+            }
+            else if (GetSlopeAngle() > 0.6)
+            {
+                animationPlayer.Play("Slope_High");
+            }
+        }
+        else if (GetSlopeDirection() > 0 && !sprite.FlipH && velocity.X < 0 || GetSlopeDirection() < 0 && sprite.FlipH && velocity.X > 0)
+        {
+            if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+            {
+                animationPlayer.Play("Slope_Low");
+            }
+            else if (GetSlopeAngle() == 0)
+            {
+                animationPlayer.Play("Slide_Flat");
+            }
+            else if (GetSlopeAngle() > 0.6)
+            {
+                animationPlayer.Play("Slope_High");
+            }
+        }
+        else
+        {
+            if (!sprite.FlipH && velocity.X < 0 && GetSlopeDirection() < 0 || sprite.FlipH && velocity.X > 0 && GetSlopeDirection() > 0)
+            {
+                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                {
+                    animationPlayer.Play("Slope_Back_Low");
+                }
+                else if (GetSlopeAngle() == 0)
+                {
+                    animationPlayer.Play("Slide_Flat");
+                }
+                else if (GetSlopeAngle() > 0.6)
+                {
+                    animationPlayer.Play("Slope_Back_High");
+                }
+            }
+            else
+            {
+                if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
+                {
+                    animationPlayer.Play("Slope_Low_Up");
+                }
+                else if (GetSlopeAngle() == 0)
+                {
+                    animationPlayer.Play("Slide_Flat");
+                }
+                else if (GetSlopeAngle() > 0.6)
+                {
+                    animationPlayer.Play("Slope_High_Up");
+                }
+            }
+
+        }
+
+        if ((Input.IsActionPressed(INPUT_LEFT) || Input.IsActionPressed(INPUT_RIGHT) || Velocity.X == 0) && isSliding)
 		{
 			isSliding = false;
 		}
