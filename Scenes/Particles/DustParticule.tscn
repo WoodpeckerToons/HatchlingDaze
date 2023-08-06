@@ -80,6 +80,7 @@ _data = {
 
 [node name="DustParticule" type="Node2D"]
 script = ExtResource("1_m8jdt")
+posoffset = 8.0
 
 [node name="Dust" type="Sprite2D" parent="."]
 position = Vector2(4, 0)
