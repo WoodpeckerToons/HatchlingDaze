@@ -415,9 +415,10 @@ public partial class Player : CharacterBody2D
 
 	private void DustParticules()
 	{
-		PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scene/DustParticule.tscn");
+		PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
 		Node newDustParticules = (Node)dustParticules.Instantiate();
-		AddChild(newDustParticules);
+        GetTree().Root.GetChild(0).AddChild(newDustParticules);
+
 		if (groundPoundHit)
 		{
 			groundPoundHit = false;
