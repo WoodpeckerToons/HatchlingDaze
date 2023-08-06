@@ -70,7 +70,7 @@ public partial class Player : CharacterBody2D
 		}
 		else if(!isSliding && !groundPound)
         {
-            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.7f, 1f);
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
         }
 		if (!groundPound)
 		{
