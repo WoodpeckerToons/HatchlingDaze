@@ -336,7 +336,7 @@ script = ExtResource("3_026jt")
 
 [node name="SlideDustParticles" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_guhad")
-position = Vector2(0, 23)
+position = Vector2(-10, 23)
 emitting = false
 amount = 10
 process_material = SubResource("ParticleProcessMaterial_m34nh")
