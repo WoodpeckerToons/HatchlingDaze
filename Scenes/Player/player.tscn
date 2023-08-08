@@ -1,8 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=24 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
+[ext_resource type="Texture2D" uid="uid://cn371je8doxu4" path="res://Sprites/Particles/Slide_Dust.png" id="4_luqvh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(14, 47.5)
@@ -283,6 +284,20 @@ _data = {
 "Slope_Low_Up": SubResource("Animation_xfny1")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_guhad"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m34nh"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -52, 0)
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
@@ -318,6 +333,14 @@ offset = Vector2(0, -32)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 script = ExtResource("3_026jt")
+
+[node name="SlideDustParticles" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_guhad")
+position = Vector2(0, 23)
+emitting = false
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_m34nh")
+texture = ExtResource("4_luqvh")
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]

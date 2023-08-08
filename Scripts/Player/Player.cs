@@ -52,6 +52,7 @@ public partial class Player : CharacterBody2D
 		velocity = Velocity;
 		DirectionInput(delta);
 
+		GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
 
 		if (IsOnFloor() && Input.IsActionJustPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
 		{
