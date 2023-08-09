@@ -12,12 +12,12 @@ public partial class DustParticule : Node2D
 		playerpos = player.Position;
 		playerpos.Y += 16;
 
-        if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
-        {
-            playerpos.X -= posoffset;
-        }
+		if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
+		{
+			playerpos.X -= posoffset;
+		}
 
-        Position = playerpos;
+		Position = playerpos;
 
 		GetNode<AnimationPlayer>("AnimationPlayer").Play("Dust");
 	}
