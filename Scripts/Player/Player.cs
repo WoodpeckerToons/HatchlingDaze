@@ -435,7 +435,7 @@ public partial class Player : CharacterBody2D
 
 	private void LadderMovment()
 	{
-		if (!onLadder || groundPound)
+		if (!onLadder || groundPound || keepMomentum || isSliding)
 		{
 			return;
 		}
