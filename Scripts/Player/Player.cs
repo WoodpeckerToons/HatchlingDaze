@@ -12,7 +12,7 @@ public partial class Player : CharacterBody2D
 	private Vector2 velocity;
 	[Export]private Vector2 direction;
 
-	public float Speed = 200f;
+	public float maxSpeed = 250f;
 	[Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
@@ -309,7 +309,7 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if ((Input.IsActionPressed(INPUT_LEFT) || Input.IsActionPressed(INPUT_RIGHT) || Velocity.X == 0) && isSliding)
+		if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0) && isSliding)
 		{
 			isSliding = false;
 		}
@@ -349,7 +349,7 @@ public partial class Player : CharacterBody2D
 
 		if (direction.X != 0)
 		{
-            if (direction.X > 0 && velocity.X < 250)
+            if (direction.X > 0 && velocity.X < maxSpeed)
             {
 				if(velocity.X < -75 && IsOnFloor())
 				{
@@ -357,7 +357,7 @@ public partial class Player : CharacterBody2D
                 }
 				velocity.X += 10f;
             }
-            else if (direction.X < 0 && velocity.X > -250)
+            else if (direction.X < 0 && velocity.X > -maxSpeed)
             {
                 if (velocity.X > 75 && IsOnFloor())
                 {
@@ -443,10 +443,10 @@ public partial class Player : CharacterBody2D
 
 		if (direction.Y > 0)
 		{
-			velocity.Y = direction.Y * Speed;
+			velocity.Y = direction.Y * maxSpeed;
 		}else if(direction.Y < 0)
 		{
-			velocity.Y = direction.Y * (Speed/2);
+			velocity.Y = direction.Y * (maxSpeed / 2);
 		}
 		else
 		{
