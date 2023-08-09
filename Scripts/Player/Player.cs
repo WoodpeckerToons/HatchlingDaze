@@ -26,7 +26,7 @@ public partial class Player : CharacterBody2D
 	[Export] private bool isSliding;
 
 
-	private bool keepMomentum;
+	[Export] private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -38,12 +38,14 @@ public partial class Player : CharacterBody2D
 	private float maxFallSpeed = 600;
 
 	private float ladderPosX;
+    private bool canGroundPound;
 
-	public override void _Ready()
+    public override void _Ready()
 	{
 		FloorSnapLength = 10.0f;
 		FloorConstantSpeed = true;
-		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+        canGroundPound = true;
+        animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
@@ -68,7 +70,7 @@ public partial class Player : CharacterBody2D
 			Slinding(delta);
 			return;
 		}
-		else if(!isSliding && !groundPound)
+		else if(!keepMomentum && !groundPound)
 		{
 			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
 		}
@@ -77,6 +79,11 @@ public partial class Player : CharacterBody2D
 			Movement(delta);
 			Animations();
 			GroundPoundStart();
+		}
+
+		if(keepMomentum && direction.Y <= 0)
+		{
+			canGroundPound = true;
 		}
 
 		if (IsOnFloor() && groundPound)
@@ -106,7 +113,7 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundStart()
 	{
-		if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor())
+		if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound)
 		{
 			groundPound = true;
 			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
@@ -123,7 +130,7 @@ public partial class Player : CharacterBody2D
 			MoveAndSlide();
 			isSliding = false;
 			keepMomentum = true;
-		}
+        }
 
 		if (groundPound || groundPoundEnd)
 		{
@@ -135,7 +142,9 @@ public partial class Player : CharacterBody2D
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
-		GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
+		canGroundPound = false;
+
+        GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
 
 		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
@@ -309,10 +318,12 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0) && isSliding)
+		if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0) && (isSliding && GetSlopeAngle() == 0))
 		{
 			isSliding = false;
-		}
+            canGroundPound = true;
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
+        }
 	}
 
 	private void DirectionInput(double delta)
@@ -340,6 +351,11 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
+		if(Input.IsActionPressed(INPUT_DOWN) && keepMomentum && IsOnFloor())
+		{
+			isSliding = true;
+		}
+
 		if (!IsOnFloor())
 		{
 			velocity.Y += gravity * gravityModifier * (float)delta;
@@ -389,7 +405,7 @@ public partial class Player : CharacterBody2D
 		if (IsOnFloor())
 		{
 			doubleJump = true;
-			if (keepMomentum)
+			if (keepMomentum && velocity.Y <=0)
 			{
 				keepMomentum = false;
 			}
@@ -403,7 +419,8 @@ public partial class Player : CharacterBody2D
 			}
 			if (!IsOnFloor() && doubleJump)
 			{
-				velocity.Y = doubleJumpVelocity;
+                keepMomentum = false;
+                velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
 			}
 		}
@@ -493,13 +510,21 @@ public partial class Player : CharacterBody2D
 		}
 		else
 		{
-			if (Velocity.Y >=0.1f)
+			if (keepMomentum && direction.Y > 0)
 			{
-				animationPlayer.Play("Fall");
-			}else if (Velocity.Y <= 0.1f)
+                animationPlayer.Play("Slide_Flat");
+            }
+			else
 			{
-				animationPlayer.Play("Jump");
-			}
+                if (Velocity.Y >= 0.1f)
+                {
+                    animationPlayer.Play("Fall");
+                }
+                else if (Velocity.Y <= 0.1f)
+                {
+                    animationPlayer.Play("Jump");
+                }
+            }
 		}
 	}
 
