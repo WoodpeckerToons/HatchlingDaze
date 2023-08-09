@@ -39,6 +39,7 @@ public partial class Player : CharacterBody2D
 
 	private float ladderPosX;
     private bool canGroundPound;
+    private bool sitting;
 
     public override void _Ready()
 	{
@@ -81,7 +82,13 @@ public partial class Player : CharacterBody2D
 			GroundPoundStart();
 		}
 
-		if(keepMomentum && direction.Y <= 0)
+        if (groundPoundEnd && direction.Y <= 0)
+        {
+            groundPound = false;
+            groundPoundEnd = false;
+        }
+
+        if (keepMomentum && direction.Y <= 0)
 		{
 			canGroundPound = true;
 		}
@@ -113,8 +120,8 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundStart()
 	{
-		if (Input.IsActionPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound)
-		{
+		if (Input.IsActionJustPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound) // && velocity.Y > 0
+        {
 			groundPound = true;
 			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
 			Velocity = Vector2.Zero;
@@ -499,6 +506,7 @@ public partial class Player : CharacterBody2D
 			sprite.FlipH = true;
 		}
 
+
 		if (IsOnFloor())
 		{
 			if(direction.X != 0)
@@ -514,12 +522,26 @@ public partial class Player : CharacterBody2D
 			{
 				animationPlayer.Play("Jump");
 			}
+
+
+			if (direction.Y > 0)
+			{
+                animationPlayer.Play("Slide_Flat");
+				sitting = true;
+			}
+			else
+			{
+				sitting = false;
+			}
 		}
 		else
 		{
 			if (keepMomentum && direction.Y > 0)
 			{
                 animationPlayer.Play("Fall");
+            }else if (sitting)
+			{
+				animationPlayer.Play("Fall");
             }
 			else
 			{
@@ -566,6 +588,10 @@ public partial class Player : CharacterBody2D
 			groundPound = false;
 			groundPoundEnd = false;
 		}
+		else
+		{
+            groundPoundEnd = true;
+        }
 		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
@@ -574,7 +600,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (!groundPoundEnd)
 		{
-			groundPoundEnd = true;
+			//groundPoundEnd = true;
 		}
 		else
 		{
