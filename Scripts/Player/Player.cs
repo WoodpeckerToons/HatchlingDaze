@@ -519,7 +519,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (keepMomentum && direction.Y > 0)
 			{
-                animationPlayer.Play("Slide_Flat");
+                animationPlayer.Play("Fall");
             }
 			else
 			{
