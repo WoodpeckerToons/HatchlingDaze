@@ -57,7 +57,7 @@ public partial class Player : CharacterBody2D
 
 		GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
 
-		if (IsOnFloor() && Input.IsActionJustPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
 		{
 			direction.X = 0;
 			velocity.X = 0;
@@ -391,15 +391,20 @@ public partial class Player : CharacterBody2D
                 }
                 velocity.X -= 10f;
             }
+
             //velocity.X = direction.X * Speed;
         }else if (direction.X == 0 && !keepMomentum)
 		{
-            velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+			if (sitting)
+			{
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (500 * 1 + Velocity.X));
+            }
+			else
+			{
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+            }
         }
-		else if (!keepMomentum)
-		{
-			//velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-		}
+
 		if(GetSlopeAngle() > 0.7f && direction.X == 0)
         {
 			velocity.X += speedSlopeModifier * GetSlopeDirection();
@@ -523,12 +528,14 @@ public partial class Player : CharacterBody2D
 				animationPlayer.Play("Jump");
 			}
 
-
-			if (direction.Y > 0 && direction.X == 0)
+			if (direction.Y > 0)
 			{
-                animationPlayer.Play("Slide_Flat");
 				sitting = true;
-			}
+				if(direction.X == 0)
+				{
+                    animationPlayer.Play("Slide_Flat");
+                }
+            }
 			else
 			{
 				sitting = false;
