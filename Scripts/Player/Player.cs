@@ -9,7 +9,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_UP = "Up";
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
-	private Vector2 velocity;
+    [Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
 	public float maxSpeed = 250f;
@@ -56,6 +56,18 @@ public partial class Player : CharacterBody2D
 		DirectionInput(delta);
 
 		GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
+		if(sitting && velocity.X != 0 && direction.X ==0)
+		{
+            if (sprite.FlipH)
+            {
+                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
+            }
+            else
+            {
+                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
+            }
+            GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
+        }
 
 		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
 		{
@@ -397,7 +409,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (sitting)
 			{
-                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (500 * 1 + Velocity.X));
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (500));
             }
 			else
 			{
