@@ -319,21 +319,22 @@ public partial class Player : CharacterBody2D
 	{
 		Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
 		direction.Y = input.Y;
+		direction.X = input.X;
 		if (isSliding) return;
 
-		float stopSpeedModifier = 4f;
+		//float stopSpeedModifier = 4f;
 
 		if (input.X > 0)
 		{
-			direction.X = Mathf.MoveToward(direction.X, 1, (float)delta * stopSpeedModifier);
+			//direction.X = Mathf.MoveToward(direction.X, 1, (float)delta * stopSpeedModifier);
 		}
 		else if (input.X < 0)
 		{
-			direction.X = Mathf.MoveToward(direction.X, -1, (float)delta * stopSpeedModifier);
+			//direction.X = Mathf.MoveToward(direction.X, -1, (float)delta * stopSpeedModifier);
 		}
 		else
 		{
-			direction.X = Mathf.MoveToward(direction.X, 0, (float)delta * 10);
+			//direction.X = Mathf.MoveToward(direction.X, 0, (float)delta * 10);
 		}
 	}
 
@@ -348,14 +349,33 @@ public partial class Player : CharacterBody2D
 
 		if (direction.X != 0)
 		{
-			velocity.X = direction.X * Speed;
-		}
+            if (direction.X > 0 && velocity.X < 250)
+            {
+				if(velocity.X < -75 && IsOnFloor())
+				{
+					velocity.X = -74;
+                }
+				velocity.X += 10f;
+            }
+            else if (direction.X < 0 && velocity.X > -250)
+            {
+                if (velocity.X > 75 && IsOnFloor())
+                {
+                    velocity.X = 74;
+                }
+                velocity.X -= 10f;
+            }
+            //velocity.X = direction.X * Speed;
+        }else if (direction.X == 0 && !keepMomentum)
+		{
+            velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+        }
 		else if (!keepMomentum)
 		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+			//velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
 		}
-		if(GetSlopeAngle() > 0.7f)
-		{
+		if(GetSlopeAngle() > 0.7f && direction.X == 0)
+        {
 			velocity.X += speedSlopeModifier * GetSlopeDirection();
 		}
 
