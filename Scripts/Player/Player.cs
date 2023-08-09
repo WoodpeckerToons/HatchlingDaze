@@ -318,11 +318,14 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0) && (isSliding && GetSlopeAngle() == 0))
+		if (isSliding)
 		{
-			isSliding = false;
-            canGroundPound = true;
-            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
+            if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
+            {
+                isSliding = false;
+                canGroundPound = true;
+                GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
+            }
         }
 	}
 
@@ -419,7 +422,11 @@ public partial class Player : CharacterBody2D
 			}
 			if (!IsOnFloor() && doubleJump)
 			{
-                keepMomentum = false;
+				if(direction.Y <= 0)
+				{
+					keepMomentum = false;
+				}
+
                 velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
 			}
