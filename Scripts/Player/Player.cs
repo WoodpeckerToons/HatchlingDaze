@@ -524,7 +524,7 @@ public partial class Player : CharacterBody2D
 			}
 
 
-			if (direction.Y > 0)
+			if (direction.Y > 0 && direction.X == 0)
 			{
                 animationPlayer.Play("Slide_Flat");
 				sitting = true;
