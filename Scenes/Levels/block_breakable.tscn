@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://cx6b1qbl84y4q"]
+
+[ext_resource type="Script" path="res://Scripts/Levels/BreakableBlock.cs" id="1_2v5u2"]
+[ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="1_o56vs"]
+[ext_resource type="AudioStream" uid="uid://cnfu8yy38eve1" path="res://SoundEffects/bam.wav" id="2_m8u2p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ym3h3"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tljsf"]
+size = Vector2(32, 2)
+
+[node name="BlockBreakable" type="Node2D"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="Block" type="StaticBody2D" parent="." node_paths=PackedStringArray("audioPlayer")]
+script = ExtResource("1_2v5u2")
+breakingSound = ExtResource("2_m8u2p")
+audioPlayer = NodePath("../AudioStreamPlayer")
+
+[node name="BlockSprite" type="Sprite2D" parent="Block"]
+position = Vector2(16, 16)
+texture = ExtResource("1_o56vs")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block"]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_ym3h3")
+
+[node name="GroundPoundCheck" type="Area2D" parent="Block"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CheckCollider" type="CollisionShape2D" parent="Block/GroundPoundCheck"]
+position = Vector2(16, -1)
+shape = SubResource("RectangleShape2D_tljsf")
+debug_color = Color(0.909804, 0.0392157, 0.721569, 0.419608)
+
+[connection signal="body_entered" from="Block/GroundPoundCheck" to="Block" method="GroundPoundCheck"]

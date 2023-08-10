@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=30 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
 [ext_resource type="AudioStream" uid="uid://cbg45fwphdu2w" path="res://SoundEffects/crinkle.wav" id="4_07j71"]
 [ext_resource type="Texture2D" uid="uid://cn371je8doxu4" path="res://Sprites/Particles/Slide_Dust.png" id="4_luqvh"]
+[ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="5_3i2lq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(14, 47.5)
@@ -342,6 +343,7 @@ jumpSound = ExtResource("2_r1wjm")
 doubleJumpSound = ExtResource("3_04bu5")
 groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
+slidingSound = ExtResource("5_3i2lq")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
 position = Vector2(-0.500001, -0.75)

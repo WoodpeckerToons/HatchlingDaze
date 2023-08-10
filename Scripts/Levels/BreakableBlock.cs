@@ -3,10 +3,20 @@ using System;
 
 public partial class BreakableBlock : StaticBody2D
 {
+    [Export] AudioStream breakingSound;
+    [Export] AudioStreamPlayer audioPlayer;
 
-	private void GroundPoundCheck(Node body)
+
+    private void GroundPoundCheck(Node other)
 	{
-		QueueFree();
+        if (!Input.IsActionPressed("Down"))
+        {
+            other.Set("groundPoundCancel", true);
+        }
+        other.Set("groundPoundHit", true);
+        audioPlayer.Stream = breakingSound;
+        audioPlayer.Play();
+        QueueFree();
 	}
 
 }

@@ -43,6 +43,8 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundHit;
 	private bool groundPound;
 	private bool groundPoundEnd;
+	private bool groundPoundCancel;
+
 
 	private float maxFallSpeed = 600;
 
@@ -129,6 +131,10 @@ public partial class Player : CharacterBody2D
 			direction.X = 0;
 			velocity.X = 0;
 			Velocity = velocity;
+			if (!isSliding)
+			{
+				PlaySound(slidingSound);
+			}
 			isSliding = true;
 			return;
 		}
@@ -261,6 +267,7 @@ public partial class Player : CharacterBody2D
 			Jump();
 			MoveAndSlide();
 			isSliding = false;
+			audioPlayer.Stop();
 			keepMomentum = true;
 		}
 
@@ -462,7 +469,12 @@ public partial class Player : CharacterBody2D
 		{
 			if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
 			{
+				if(Velocity.X == 0)
+				{
+					sitting = true;
+				}
 				isSliding = false;
+                audioPlayer.Stop();
                 keepMomentum = false;
                 canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
