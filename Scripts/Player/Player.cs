@@ -97,7 +97,7 @@ public partial class Player : CharacterBody2D
 
         if (guarding) return;
 
-		if(sitting && velocity.X != 0 && direction.X ==0)
+		if(sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
 			if (sprite.FlipH)
 			{
@@ -137,7 +137,6 @@ public partial class Player : CharacterBody2D
 
 		if (groundPoundEnd && direction.Y <= 0)
 		{
-			groundPound = false;
 			groundPoundEnd = false;
 		}
 
@@ -707,29 +706,20 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundEnd()
 	{
-		if (!Input.IsActionPressed(INPUT_DOWN))
-		{
-			groundPound = false;
-			groundPoundEnd = false;
-		}
-		else
-		{
-			groundPoundEnd = true;
-		}
-		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+
+		groundPoundEnd = true;
+        groundPound = false;
+        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
 
 	private void DustParticules()
 	{
-		if (!groundPoundEnd)
+		if (groundPoundEnd)
 		{
-			//groundPoundEnd = true;
-		}
-		else
-		{
-			return;
-		}
+            return;
+        }
+
 		PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
 		Node newDustParticules = (Node)dustParticules.Instantiate();
 		GetTree().Root.GetChild(0).AddChild(newDustParticules);
