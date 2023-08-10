@@ -263,7 +263,15 @@ public partial class Player : CharacterBody2D
 
 		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
-		velocity.X = Mathf.MoveToward(velocity.X,500 * GetSlopeDirection(),3 * (1+GetSlopeAngle()));
+		if (IsOnFloor())
+		{
+            velocity.X = Mathf.MoveToward(velocity.X, 500 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+        }
+		else
+		{
+			velocity.X = Velocity.X;
+        }
+
 		velocity.Y += 50;
 		Velocity = velocity;
 		MoveAndSlide();
@@ -438,7 +446,8 @@ public partial class Player : CharacterBody2D
 			if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
 			{
 				isSliding = false;
-				canGroundPound = true;
+                keepMomentum = false;
+                canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
 			}
 		}
@@ -544,7 +553,7 @@ public partial class Player : CharacterBody2D
 			{
 				if(direction.Y <= 0)
 				{
-					keepMomentum = false;
+					//keepMomentum = false;
 				}
 
 				velocity.Y = doubleJumpVelocity;
