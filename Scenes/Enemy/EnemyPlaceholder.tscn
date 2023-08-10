@@ -11,6 +11,8 @@ size = Vector2(37, 32)
 
 [sub_resource type="Animation" id="Animation_y71j2"]
 resource_name = "Attack"
+length = 1.4
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -18,7 +20,7 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.6, 0.7),
+"times": PackedFloat32Array(0, 0.7, 1, 1.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [Vector2i(0, 0), Vector2i(1, 1), Vector2i(1, 0), Vector2i(0, 1)]
@@ -30,7 +32,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.6, 1),
+"times": PackedFloat32Array(1, 1.4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -38,6 +40,20 @@ tracks/1/keys = {
 }, {
 "args": [],
 "method": &"DisableHitbox"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Attack"
 }]
 }
 
@@ -96,6 +112,7 @@ vframes = 2
 frame = 1
 
 [node name="AttackHitbox" type="Area2D" parent="."]
+collision_mask = 5
 monitorable = false
 
 [node name="Hammer" type="CollisionShape2D" parent="AttackHitbox"]
@@ -109,6 +126,7 @@ libraries = {
 }
 
 [node name="PlayerDetect" type="Area2D" parent="."]
+collision_mask = 5
 
 [node name="PlayerDetectColl" type="CollisionShape2D" parent="PlayerDetect"]
 position = Vector2(1, -30)

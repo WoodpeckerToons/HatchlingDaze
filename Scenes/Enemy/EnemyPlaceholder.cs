@@ -3,6 +3,7 @@ using System;
 
 public partial class EnemyPlaceholder : CharacterBody2D
 {
+    private Node player;
 
     public override void _Ready()
     {
@@ -13,6 +14,10 @@ public partial class EnemyPlaceholder : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
 	{
+        if(player != null)
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Attack");
+        }
 
 	}
 
@@ -21,7 +26,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
     {
         if(other.Name == "Player")
         {
-            GetNode<AnimationPlayer>("AnimationPlayer").Play("Attack");
+            player = other;
         }
     }
 
@@ -29,7 +34,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
     {
         if (other.Name == "Player")
         {
-
+            player = null;
         }
     }
 
@@ -37,7 +42,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
     {
         if (other.Name == "Player")
         {
-            GD.Print("HIT!!");
+            other.Call("Hit");
         }
     }
 
@@ -51,5 +56,19 @@ public partial class EnemyPlaceholder : CharacterBody2D
     private void EnableHitbox()
     {
         GetNode<Area2D>("AttackHitbox").Monitoring = true;
+    }
+
+    private void Attack()
+    {
+        if (player == null) return;
+
+        if (player.GetNode<CharacterBody2D>(".").Position.X > Position.X)
+        {
+            Scale = new Vector2(-1, 1);
+        }
+        else if(player.GetNode<CharacterBody2D>(".").Position.X < Position.X)
+        {
+            Scale = new Vector2(1, 1);
+        }
     }
 }

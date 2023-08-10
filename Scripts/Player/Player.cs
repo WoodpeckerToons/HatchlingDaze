@@ -87,6 +87,8 @@ public partial class Player : CharacterBody2D
 		else if(!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
 		{
             guarding = false;
+            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+            GetNode<CharacterBody2D>(".").CollisionMask = 1;
             if (guardingTime < 3)
             {
                 guardingTime += (float)delta;
@@ -161,12 +163,14 @@ public partial class Player : CharacterBody2D
 	{
 		if(guardingTime > 0)
 		{
-			if(isRolling)
+            GetNode<CharacterBody2D>(".").CollisionLayer = 4;
+            GetNode<CharacterBody2D>(".").CollisionMask = 4;
+            if (isRolling)
 			{
                 velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
-				if(velocity.X == 0)
+                if (velocity.X == 0)
 				{
-					isRolling = false;
+                    isRolling = false;
 				}
 			}
 			else
@@ -181,8 +185,8 @@ public partial class Player : CharacterBody2D
                         sprite.FlipH = false;
                     }
                     isRolling = true;
-                    velocity.X = -350;
-                    animationPlayer.Play("Idle");
+                    velocity.X = -450;
+                    animationPlayer.Play("Roll");
                 }
                 else if (Input.IsActionJustPressed(INPUT_RIGHT))
                 {
@@ -191,8 +195,8 @@ public partial class Player : CharacterBody2D
 						sprite.FlipH = true;
                     }
                     isRolling = true;
-                    velocity.X = 350;
-                    animationPlayer.Play("Idle");
+                    velocity.X = 450;
+                    animationPlayer.Play("Roll");
                 }
             }
 
@@ -200,7 +204,9 @@ public partial class Player : CharacterBody2D
 		else
 		{
 			guarding = false;
-			guardingCooldown = 3;
+            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+            GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            guardingCooldown = 3;
         }
 
         if (!IsOnFloor())
@@ -735,6 +741,18 @@ public partial class Player : CharacterBody2D
 		{
 		   //PlaySound(groundPoundEndSound);
 		}
+	}
+
+	public void Hit()
+	{
+		if (guarding)
+		{
+            GD.Print("GUARD!!");
+        }
+		else
+		{
+            GD.Print("HIT!!");
+        }
 	}
 	#endregion
 }
