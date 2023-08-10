@@ -1,7 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://cexb5lvokbooj"]
+[gd_scene load_steps=11 format=3 uid="uid://cexb5lvokbooj"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_1xo6h"]
-[ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="2_7gs8k"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_igf84"]
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="5_j31ee"]
 [ext_resource type="PackedScene" uid="uid://bv7jk84g7bjh0" path="res://Scenes/Levels/LadderEnd.tscn" id="5_rsof0"]
@@ -93,7 +92,6 @@ sources/0 = SubResource("TileSetAtlasSource_fqd4k")
 
 [node name="Player" parent="." instance=ExtResource("1_1xo6h")]
 position = Vector2(79, 326)
-slidingSound = ExtResource("2_7gs8k")
 
 [node name="LadderEnd" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)
