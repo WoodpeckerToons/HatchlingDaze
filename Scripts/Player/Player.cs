@@ -456,23 +456,26 @@ public partial class Player : CharacterBody2D
 	{
 		Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
 		direction.Y = input.Y;
-		direction.X = input.X;
-		if (isSliding) return;
 
-		//float stopSpeedModifier = 4f;
-
-		if (input.X > 0)
+		if (sitting && IsOnFloor())
 		{
-			//direction.X = Mathf.MoveToward(direction.X, 1, (float)delta * stopSpeedModifier);
-		}
-		else if (input.X < 0)
+			direction.X = 0;
+        }else if (keepMomentum)
 		{
-			//direction.X = Mathf.MoveToward(direction.X, -1, (float)delta * stopSpeedModifier);
+			if(velocity.X > 0 && Input.IsActionPressed(INPUT_LEFT))
+			{
+				direction.X = -1;
+			}
+			else if (velocity.X < 0 && Input.IsActionPressed(INPUT_RIGHT))
+			{
+                direction.X = 1;
+            }
 		}
 		else
 		{
-			//direction.X = Mathf.MoveToward(direction.X, 0, (float)delta * 10);
-		}
+            direction.X = input.X;
+        }
+
 	}
 
 	private void Movement(double delta)
@@ -563,7 +566,7 @@ public partial class Player : CharacterBody2D
 
 	private void LadderMovment()
 	{
-		if (!onLadder || groundPound || keepMomentum || isSliding)
+		if (!onLadder || groundPound || keepMomentum || isSliding || sitting)
 		{
 			return;
 		}
