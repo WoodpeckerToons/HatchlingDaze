@@ -46,13 +46,13 @@ public partial class Player : CharacterBody2D
     [Export]private float guardingTime;
     [Export]private float guardingCooldown;
 
-    public override void _Ready()
+	public override void _Ready()
 	{
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
 		FloorConstantSpeed = true;
-        canGroundPound = true;
-        animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+		canGroundPound = true;
+		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
@@ -99,16 +99,16 @@ public partial class Player : CharacterBody2D
 
 		if(sitting && velocity.X != 0 && direction.X ==0)
 		{
-            if (sprite.FlipH)
-            {
-                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
-            }
-            else
-            {
-                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
-            }
-            GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
-        }
+			if (sprite.FlipH)
+			{
+				GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
+			}
+			else
+			{
+				GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
+			}
+			GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
+		}
 
 		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
 		{
@@ -135,13 +135,13 @@ public partial class Player : CharacterBody2D
 			GroundPoundStart();
 		}
 
-        if (groundPoundEnd && direction.Y <= 0)
-        {
-            groundPound = false;
-            groundPoundEnd = false;
-        }
+		if (groundPoundEnd && direction.Y <= 0)
+		{
+			groundPound = false;
+			groundPoundEnd = false;
+		}
 
-        if (keepMomentum && direction.Y <= 0)
+		if (keepMomentum && direction.Y <= 0)
 		{
 			canGroundPound = true;
 		}
@@ -227,7 +227,7 @@ public partial class Player : CharacterBody2D
 	private void GroundPoundStart()
 	{
 		if (Input.IsActionJustPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound) // && velocity.Y > 0
-        {
+		{
 			groundPound = true;
 			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
 			Velocity = Vector2.Zero;
@@ -243,7 +243,7 @@ public partial class Player : CharacterBody2D
 			MoveAndSlide();
 			isSliding = false;
 			keepMomentum = true;
-        }
+		}
 
 		if (groundPound || groundPoundEnd)
 		{
@@ -257,7 +257,7 @@ public partial class Player : CharacterBody2D
 
 		canGroundPound = false;
 
-        GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
+		GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
 
 		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
 
@@ -433,13 +433,13 @@ public partial class Player : CharacterBody2D
 
 		if (isSliding)
 		{
-            if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
-            {
-                isSliding = false;
-                canGroundPound = true;
-                GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
-            }
-        }
+			if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
+			{
+				isSliding = false;
+				canGroundPound = true;
+				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
+			}
+		}
 	}
 
 	private void DirectionInput(double delta)
@@ -481,38 +481,38 @@ public partial class Player : CharacterBody2D
 
 		if (direction.X != 0)
 		{
-            if (direction.X > 0 && velocity.X < maxSpeed)
-            {
+			if (direction.X > 0 && velocity.X < maxSpeed)
+			{
 				if(velocity.X < -75 && IsOnFloor())
 				{
 					velocity.X = -74;
-                }
+				}
 				velocity.X += 10f;
-            }
-            else if (direction.X < 0 && velocity.X > -maxSpeed)
-            {
-                if (velocity.X > 75 && IsOnFloor())
-                {
-                    velocity.X = 74;
-                }
-                velocity.X -= 10f;
-            }
+			}
+			else if (direction.X < 0 && velocity.X > -maxSpeed)
+			{
+				if (velocity.X > 75 && IsOnFloor())
+				{
+					velocity.X = 74;
+				}
+				velocity.X -= 10f;
+			}
 
-            //velocity.X = direction.X * Speed;
-        }else if (direction.X == 0 && !keepMomentum)
+			//velocity.X = direction.X * Speed;
+		}else if (direction.X == 0 && !keepMomentum)
 		{
 			if (sitting)
 			{
-                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (500));
-            }
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (500));
+			}
 			else
 			{
-                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
-            }
-        }
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+			}
+		}
 
 		if(GetSlopeAngle() > 0.7f && direction.X == 0)
-        {
+		{
 			velocity.X += speedSlopeModifier * GetSlopeDirection();
 		}
 
@@ -545,7 +545,7 @@ public partial class Player : CharacterBody2D
 					keepMomentum = false;
 				}
 
-                velocity.Y = doubleJumpVelocity;
+				velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
 			}
 		}
@@ -639,9 +639,9 @@ public partial class Player : CharacterBody2D
 				sitting = true;
 				if(direction.X == 0)
 				{
-                    animationPlayer.Play("Slide_Flat");
-                }
-            }
+					animationPlayer.Play("Slide_Flat");
+				}
+			}
 			else
 			{
 				sitting = false;
@@ -651,22 +651,22 @@ public partial class Player : CharacterBody2D
 		{
 			if (keepMomentum && direction.Y > 0)
 			{
-                animationPlayer.Play("Fall");
-            }else if (sitting)
+				animationPlayer.Play("Fall");
+			}else if (sitting)
 			{
 				animationPlayer.Play("Fall");
-            }
+			}
 			else
 			{
-                if (Velocity.Y >= 0.1f)
-                {
-                    animationPlayer.Play("Fall");
-                }
-                else if (Velocity.Y <= 0.1f)
-                {
-                    animationPlayer.Play("Jump");
-                }
-            }
+				if (Velocity.Y >= 0.1f)
+				{
+					animationPlayer.Play("Fall");
+				}
+				else if (Velocity.Y <= 0.1f)
+				{
+					animationPlayer.Play("Jump");
+				}
+			}
 		}
 	}
 
@@ -703,8 +703,8 @@ public partial class Player : CharacterBody2D
 		}
 		else
 		{
-            groundPoundEnd = true;
-        }
+			groundPoundEnd = true;
+		}
 		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
