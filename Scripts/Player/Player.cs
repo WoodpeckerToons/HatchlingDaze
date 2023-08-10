@@ -174,7 +174,7 @@ public partial class Player : CharacterBody2D
 			{
 				velocity = Vector2.Zero;
                 guardingTime -= (float)delta;
-                animationPlayer.Play("Idle");
+                animationPlayer.Play("Guard");
                 if (Input.IsActionJustPressed(INPUT_LEFT))
                 {
                     if (sprite.FlipH)
@@ -183,6 +183,7 @@ public partial class Player : CharacterBody2D
                     }
                     isRolling = true;
                     velocity.X = -350;
+                    animationPlayer.Play("Idle");
                 }
                 else if (Input.IsActionJustPressed(INPUT_RIGHT))
                 {
@@ -192,6 +193,7 @@ public partial class Player : CharacterBody2D
                     }
                     isRolling = true;
                     velocity.X = 350;
+                    animationPlayer.Play("Idle");
                 }
             }
 
