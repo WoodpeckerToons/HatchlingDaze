@@ -10,6 +10,7 @@ size = Vector2(32, 32)
 size = Vector2(32, 2)
 
 [node name="Block" type="StaticBody2D"]
+collision_layer = 9
 script = ExtResource("1_b0le7")
 
 [node name="BlockSprite" type="Sprite2D" parent="."]

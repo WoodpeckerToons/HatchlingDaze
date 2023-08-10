@@ -21,13 +21,21 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 
-	[Export] private bool doubleJump;
-	[Export] private bool onLadder;
-	[Export] private bool ladderClimb;
-	[Export] private bool isSliding;
+    AudioStreamPlayer audioPlayer;
+
+    [Export] AudioStream jumpSound;
+    [Export] AudioStream doubleJumpSound;
+    [Export] AudioStream groundPoundEndSound;
+    [Export] AudioStream sittingSound;
+    [Export] AudioStream slidingSound;
+
+    private bool doubleJump;
+	private bool onLadder;
+	private bool ladderClimb;
+	private bool isSliding;
 
 
-	[Export] private bool keepMomentum;
+	private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -41,10 +49,10 @@ public partial class Player : CharacterBody2D
 	private float ladderPosX;
     private bool canGroundPound;
     private bool sitting;
-	[Export]private bool isRolling;
-    [Export]private bool guarding;
-    [Export]private float guardingTime;
-    [Export]private float guardingCooldown;
+	private bool isRolling;
+    private bool guarding;
+    private float guardingTime;
+    private float guardingCooldown;
 
 	public override void _Ready()
 	{
@@ -53,7 +61,8 @@ public partial class Player : CharacterBody2D
 		FloorConstantSpeed = true;
 		canGroundPound = true;
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
-		sprite = GetNode<Sprite2D>("Sprite2D");
+        audioPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
+        sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -86,9 +95,12 @@ public partial class Player : CharacterBody2D
 		}
 		else if(!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
 		{
+			if (guarding)
+			{
+                GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+                GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            }
             guarding = false;
-            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-            GetNode<CharacterBody2D>(".").CollisionMask = 1;
             if (guardingTime < 3)
             {
                 guardingTime += (float)delta;
@@ -163,8 +175,8 @@ public partial class Player : CharacterBody2D
 	{
 		if(guardingTime > 0)
 		{
-            GetNode<CharacterBody2D>(".").CollisionLayer = 4;
-            GetNode<CharacterBody2D>(".").CollisionMask = 4;
+            GetNode<CharacterBody2D>(".").CollisionLayer = 8;
+            GetNode<CharacterBody2D>(".").CollisionMask = 8;
             if (isRolling)
 			{
                 velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
@@ -556,15 +568,13 @@ public partial class Player : CharacterBody2D
 			if (IsOnFloor())
 			{
 			  velocity.Y = JumpVelocity;
-			}
+              PlaySound(jumpSound);
+            }
 			if (!IsOnFloor() && doubleJump)
 			{
-				if(direction.Y <= 0)
-				{
-					//keepMomentum = false;
-				}
+                PlaySound(doubleJumpSound);
 
-				velocity.Y = doubleJumpVelocity;
+                velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
 			}
 		}
@@ -655,11 +665,15 @@ public partial class Player : CharacterBody2D
 
 			if (direction.Y > 0)
 			{
+				if (!sitting && !groundPoundEnd)
+				{
+                    PlaySound(sittingSound);
+                }
 				sitting = true;
 				if(direction.X == 0)
 				{
 					animationPlayer.Play("Slide_Flat");
-				}
+                }
 			}
 			else
 			{
@@ -689,8 +703,14 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	#region Function Triggered Outside Script
-	private void OnLadderEnter(Node2D body)
+    public void PlaySound(AudioStream sound)
+    {
+        audioPlayer.Stream = sound;
+        audioPlayer.Play();
+    }
+
+    #region Function Triggered Outside Script
+    private void OnLadderEnter(Node2D body)
 	{
 		onLadder = true;
 
@@ -739,7 +759,7 @@ public partial class Player : CharacterBody2D
 		}
 		else
 		{
-		   //PlaySound(groundPoundEndSound);
+		   PlaySound(groundPoundEndSound);
 		}
 	}
 
@@ -754,5 +774,6 @@ public partial class Player : CharacterBody2D
             GD.Print("HIT!!");
         }
 	}
-	#endregion
+
+    #endregion
 }

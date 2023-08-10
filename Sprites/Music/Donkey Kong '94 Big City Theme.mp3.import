@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kqb8g0sf5mt2"
+path="res://.godot/imported/Donkey Kong '94 Big City Theme.mp3-d5218a3ed8897f792dca4e6d4d71abd5.mp3str"
+
+[deps]
+
+source_file="res://Sprites/Music/Donkey Kong '94 Big City Theme.mp3"
+dest_files=["res://.godot/imported/Donkey Kong '94 Big City Theme.mp3-d5218a3ed8897f792dca4e6d4d71abd5.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
