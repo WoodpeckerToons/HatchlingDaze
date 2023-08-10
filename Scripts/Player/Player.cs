@@ -9,6 +9,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_UP = "Up";
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
+	private const string INPUT_GUARD = "Guard";
     [Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
@@ -40,10 +41,15 @@ public partial class Player : CharacterBody2D
 	private float ladderPosX;
     private bool canGroundPound;
     private bool sitting;
+	[Export]private bool isRolling;
+    [Export]private bool guarding;
+    [Export]private float guardingTime;
+    [Export]private float guardingCooldown;
 
     public override void _Ready()
 	{
 		FloorSnapLength = 10.0f;
+		guardingTime = 3;
 		FloorConstantSpeed = true;
         canGroundPound = true;
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
@@ -55,7 +61,42 @@ public partial class Player : CharacterBody2D
 		velocity = Velocity;
 		DirectionInput(delta);
 
-		GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
+		if(guardingCooldown > 0)
+		{
+			guardingCooldown -= (float)delta;
+        }
+		else
+		{
+			if(guardingCooldown != 0)
+			{
+                guardingTime = 3;
+            }
+			guardingCooldown = 0;
+        }
+
+		if (guarding)
+		{
+            Guarding(delta);
+        }
+
+		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
+		{
+			guarding = true;
+			isSliding = false;
+		}
+		else if(!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
+		{
+            guarding = false;
+            if (guardingTime < 3)
+            {
+                guardingTime += (float)delta;
+            }
+        }
+
+        GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
+
+        if (guarding) return;
+
 		if(sitting && velocity.X != 0 && direction.X ==0)
 		{
             if (sprite.FlipH)
@@ -116,6 +157,59 @@ public partial class Player : CharacterBody2D
 		}
 		MoveAndSlide();
 	}
+
+	private void Guarding(double delta)
+	{
+		if(guardingTime > 0)
+		{
+			if(isRolling)
+			{
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
+				if(velocity.X == 0)
+				{
+					isRolling = false;
+				}
+			}
+			else
+			{
+				velocity = Vector2.Zero;
+                guardingTime -= (float)delta;
+                animationPlayer.Play("Idle");
+                if (Input.IsActionJustPressed(INPUT_LEFT))
+                {
+                    if (sprite.FlipH)
+                    {
+                        sprite.FlipH = false;
+                    }
+                    isRolling = true;
+                    velocity.X = -350;
+                }
+                else if (Input.IsActionJustPressed(INPUT_RIGHT))
+                {
+					if (!sprite.FlipH)
+					{
+						sprite.FlipH = true;
+                    }
+                    isRolling = true;
+                    velocity.X = 350;
+                }
+            }
+
+        }
+		else
+		{
+			guarding = false;
+			guardingCooldown = 3;
+        }
+
+        if (!IsOnFloor())
+        {
+            velocity.Y += maxFallSpeed;
+        }
+
+        Velocity = velocity;
+        MoveAndSlide();
+    }
 
 	private float GetSlopeAngle()
 	{
