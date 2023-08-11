@@ -517,7 +517,7 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		if(Input.IsActionPressed(INPUT_DOWN) && keepMomentum && IsOnFloor())
+		if((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
 		{
 			isSliding = true;
 		}
