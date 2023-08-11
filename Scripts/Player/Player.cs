@@ -135,7 +135,13 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if (isSliding)
+        if (Input.IsActionPressed(INPUT_JUMP) && IsOnFloor())
+        {
+            direction.X = 0;
+            isSliding = true;
+        }
+
+        if (isSliding)
 		{
 			Slinding(delta);
 			return;
@@ -170,7 +176,8 @@ public partial class Player : CharacterBody2D
 			}
 			animationPlayer.Play("GroundPoundEnd");
 		}
-		MoveAndSlide();
+
+        MoveAndSlide();
 	}
 
 	private void Guarding(double delta)
