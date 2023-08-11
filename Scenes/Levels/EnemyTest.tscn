@@ -245,6 +245,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 40, 38)
 
 [node name="Sprite2" type="Sprite2D" parent="."]
+z_index = -1
 position = Vector2(-13, 5)
 texture = ExtResource("2")
 region_enabled = true
