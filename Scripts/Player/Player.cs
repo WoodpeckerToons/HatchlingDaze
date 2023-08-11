@@ -33,9 +33,10 @@ public partial class Player : CharacterBody2D
 	private bool onLadder;
 	private bool ladderClimb;
 	[Export]private bool isSliding;
+	[Export]private bool slideAfterJump;
 
 
-	private bool keepMomentum;
+	[Export]private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -135,12 +136,15 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if(velocity.Y >= 0)
+		if(velocity.Y > 0 && Input.IsActionPressed(INPUT_JUMP))
 		{
-            if (IsOnFloor() && Input.IsActionPressed(INPUT_JUMP) && !isSliding)
-            {
-                isSliding = true;
-            }
+			slideAfterJump = true;
+        }
+
+        if (IsOnFloor() && !isSliding && slideAfterJump)
+        {
+            isSliding = true;
+			slideAfterJump = false;
         }
 
         if (isSliding)
@@ -517,9 +521,6 @@ public partial class Player : CharacterBody2D
 			else if (velocity.X < 0 && Input.IsActionPressed(INPUT_RIGHT))
 			{
                 direction.X = 1;
-            }else if (velocity.X == 0)
-            {
-                direction.X = input.X;
             }
 			return;
 		}
