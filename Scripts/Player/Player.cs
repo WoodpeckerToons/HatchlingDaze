@@ -27,7 +27,6 @@ public partial class Player : CharacterBody2D
     [Export] AudioStream doubleJumpSound;
     [Export] AudioStream groundPoundEndSound;
     [Export] AudioStream sittingSound;
-    [Export] AudioStream slidingSound;
 
     private bool doubleJump;
 	private bool onLadder;
@@ -72,6 +71,27 @@ public partial class Player : CharacterBody2D
 	{
 		velocity = Velocity;
 		DirectionInput();
+
+		if (isSliding)
+		{
+            if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+            {
+				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
+            }
+
+			if(MathF.Abs(velocity.X)  <= 301)
+			{
+                AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+            }
+        }
+		else
+		{
+            if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+            {
+                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
+            }
+        }
+
 
 		if(guardingCooldown > 0)
 		{
@@ -275,11 +295,6 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
-
-		if(audioPlayer.Stream != slidingSound)
-		{
-            PlaySound(slidingSound);
-        }
 
 		if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
 		{

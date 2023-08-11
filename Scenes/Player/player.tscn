@@ -343,7 +343,6 @@ jumpSound = ExtResource("2_r1wjm")
 doubleJumpSound = ExtResource("3_04bu5")
 groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
-slidingSound = ExtResource("5_3i2lq")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
 position = Vector2(-0.500001, -0.75)
@@ -387,6 +386,10 @@ texture = ExtResource("4_luqvh")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_04bu5")
+
+[node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_3i2lq")
+bus = &"Slide sfx"
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]
