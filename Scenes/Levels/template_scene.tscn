@@ -105,5 +105,4 @@ layer_0/z_index = -1
 position = Vector2(400, 310)
 
 [node name="PattyCake" parent="." instance=ExtResource("4_5hot0")]
-position = Vector2(1720, 364)
-scale = Vector2(-1, 1)
+position = Vector2(1671, 365)
