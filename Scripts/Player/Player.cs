@@ -131,10 +131,6 @@ public partial class Player : CharacterBody2D
 			direction.X = 0;
 			velocity.X = 0;
 			Velocity = velocity;
-			if (!isSliding)
-			{
-				PlaySound(slidingSound);
-			}
 			isSliding = true;
 			return;
 		}
@@ -262,12 +258,18 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
+
+		if(audioPlayer.Stream != slidingSound)
+		{
+            PlaySound(slidingSound);
+        }
+
 		if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
 		{
 			Jump();
 			MoveAndSlide();
 			isSliding = false;
-			audioPlayer.Stop();
+			PlaySound(jumpSound);
 			keepMomentum = true;
 		}
 
@@ -289,11 +291,17 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-            velocity.X = Mathf.MoveToward(Velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+            velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
         }
 		else
 		{
 			velocity.X = Velocity.X;
+        }
+
+        //velocity.Y += 50;
+        if (!IsOnFloor())
+        {
+            velocity.Y += gravity * gravityModifier * (float)delta;
         }
 
         Velocity = velocity;
@@ -473,7 +481,7 @@ public partial class Player : CharacterBody2D
 					sitting = true;
 				}
 				isSliding = false;
-                audioPlayer.Stop();
+				PlaySound(null);
                 keepMomentum = false;
                 canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
@@ -676,7 +684,7 @@ public partial class Player : CharacterBody2D
 
 			if (direction.Y > 0)
 			{
-				if (!sitting && !groundPoundEnd)
+				if (!sitting && !groundPoundEnd && !keepMomentum)
 				{
                     PlaySound(sittingSound);
                 }
