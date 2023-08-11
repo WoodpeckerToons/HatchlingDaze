@@ -32,7 +32,7 @@ public partial class Player : CharacterBody2D
     private bool doubleJump;
 	private bool onLadder;
 	private bool ladderClimb;
-	private bool isSliding;
+	[Export]private bool isSliding;
 
 
 	private bool keepMomentum;
@@ -50,7 +50,7 @@ public partial class Player : CharacterBody2D
 
 	private float ladderPosX;
     private bool canGroundPound;
-    private bool sitting;
+    [Export]private bool sitting;
 	private bool isRolling;
     private bool guarding;
     private float guardingTime;
@@ -70,7 +70,7 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		velocity = Velocity;
-		DirectionInput(delta);
+		DirectionInput();
 
 		if(guardingCooldown > 0)
 		{
@@ -135,10 +135,12 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-        if (Input.IsActionPressed(INPUT_JUMP) && IsOnFloor())
-        {
-            direction.X = 0;
-            isSliding = true;
+		if(velocity.Y >= 0)
+		{
+            if (IsOnFloor() && Input.IsActionPressed(INPUT_JUMP) && !isSliding)
+            {
+                isSliding = true;
+            }
         }
 
         if (isSliding)
@@ -302,7 +304,7 @@ public partial class Player : CharacterBody2D
         }
 		else
 		{
-			velocity.X = Velocity.X;
+            velocity.X = Velocity.X;
         }
 
         //velocity.Y += 50;
@@ -496,7 +498,7 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	private void DirectionInput(double delta)
+	private void DirectionInput()
 	{
 		Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
 		direction.Y = input.Y;
@@ -504,7 +506,9 @@ public partial class Player : CharacterBody2D
 		if (sitting && IsOnFloor())
 		{
 			direction.X = 0;
-        }else if (keepMomentum)
+            return;
+        }
+		else if (keepMomentum &&!IsOnFloor())
 		{
 			if(velocity.X > 0 && Input.IsActionPressed(INPUT_LEFT))
 			{
@@ -513,12 +517,15 @@ public partial class Player : CharacterBody2D
 			else if (velocity.X < 0 && Input.IsActionPressed(INPUT_RIGHT))
 			{
                 direction.X = 1;
+            }else if (velocity.X == 0)
+            {
+                direction.X = input.X;
             }
+			return;
 		}
-		else
-		{
-            direction.X = input.X;
-        }
+
+
+        direction.X = input.X;
 
 	}
 
@@ -801,11 +808,11 @@ public partial class Player : CharacterBody2D
         }
 	}
 
-    public void JumpSlideBoost()
+    public void JumpSlideBoost(float jumpBoost)
     {
         if (IsOnFloor() && isSliding)
         {
-            velocity.Y = JumpVelocity;
+            velocity.Y = jumpBoost;
             PlaySound(jumpSound);
             Velocity = velocity;
             MoveAndSlide();
