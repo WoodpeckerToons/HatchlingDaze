@@ -261,6 +261,8 @@ libraries = {
 }
 
 [node name="SquishHitbox" type="CharacterBody2D" parent="."]
+collision_layer = 5
+collision_mask = 5
 
 [node name="GroundPoundColl" type="CollisionPolygon2D" parent="SquishHitbox"]
 position = Vector2(8, 0.343258)
@@ -281,7 +283,7 @@ shape = SubResource("7")
 
 [node name="Area2D2" type="Area2D" parent="."]
 collision_layer = 0
-collision_mask = 4
+collision_mask = 5
 
 [node name="CheckPlayerStillThere" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(8.5, 4)
