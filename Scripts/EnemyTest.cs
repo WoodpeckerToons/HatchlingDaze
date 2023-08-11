@@ -52,12 +52,14 @@ public partial class EnemyTest : CharacterBody2D
 
     private void PlayerStillHereCheck(Node body)
     {
+        if (body.Name != "Player") return;
         resetTimer = 0;
         resetTest = false;
     }
 
     private void _on_Area2D2_body_exited(Node body)
     {
+        if (body.Name != "Player") return;
         resetTest = true;
     }
 
