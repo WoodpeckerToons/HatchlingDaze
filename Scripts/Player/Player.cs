@@ -126,7 +126,7 @@ public partial class Player : CharacterBody2D
 			GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
 		}
 
-		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && GetSlopeAngle() != 0 && !onLadder)
+		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder)
 		{
 			direction.X = 0;
 			velocity.X = 0;
@@ -289,17 +289,11 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-            velocity.X = Mathf.MoveToward(velocity.X, 500 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+            velocity.X = Mathf.MoveToward(Velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
         }
 		else
 		{
 			velocity.X = Velocity.X;
-        }
-
-        //velocity.Y += 50;
-        if (!IsOnFloor())
-        {
-            velocity.Y += gravity * gravityModifier * (float)delta;
         }
 
         Velocity = velocity;
