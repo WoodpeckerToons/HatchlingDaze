@@ -487,19 +487,6 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	public void JumpSlideBoost()
-	{
-		if(IsOnFloor() && isSliding)
-		{
-            velocity.Y = JumpVelocity;
-            PlaySound(jumpSound);
-            Velocity = velocity;
-            MoveAndSlide();
-            isSliding = false;
-            keepMomentum = true;
-        }
-    }
-
 	private void DirectionInput(double delta)
 	{
 		Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
@@ -804,6 +791,34 @@ public partial class Player : CharacterBody2D
             GD.Print("HIT!!");
         }
 	}
+
+    public void JumpSlideBoost()
+    {
+        if (IsOnFloor() && isSliding)
+        {
+            velocity.Y = JumpVelocity;
+            PlaySound(jumpSound);
+            Velocity = velocity;
+            MoveAndSlide();
+            isSliding = false;
+            keepMomentum = true;
+        }
+    }
+
+    public void EnemyJump()
+    {
+        if (Input.IsActionPressed("Jump"))
+        {
+            velocity.Y = -350;
+        }
+        else
+        {
+            velocity.Y = -270;
+        }
+
+        Velocity = velocity;
+        MoveAndSlide();
+    }
 
     #endregion
 }
