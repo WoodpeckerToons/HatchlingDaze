@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://d0q5nv6kteejk"]
+[gd_scene load_steps=8 format=3 uid="uid://d0q5nv6kteejk"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_nj0ov"]
+[ext_resource type="PackedScene" uid="uid://drkf362m1508m" path="res://Scenes/Levels/SlopeBoost.tscn" id="3_juhqj"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_or0mi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2uofa"]
@@ -98,3 +99,6 @@ layer_0/tile_data = PackedInt32Array(786431, 0, 0, 720896, 0, 0, 720897, 0, 0, 7
 tile_set = SubResource("TileSet_b0m86")
 format = 2
 layer_0/z_index = -1
+
+[node name="StaticBody2D" parent="." instance=ExtResource("3_juhqj")]
+position = Vector2(400, 310)

@@ -296,8 +296,13 @@ public partial class Player : CharacterBody2D
 			velocity.X = Velocity.X;
         }
 
-		velocity.Y += 50;
-		Velocity = velocity;
+        //velocity.Y += 50;
+        if (!IsOnFloor())
+        {
+            velocity.Y += gravity * gravityModifier * (float)delta;
+        }
+
+        Velocity = velocity;
 		MoveAndSlide();
 
 		if (IsOnFloor())
@@ -481,6 +486,19 @@ public partial class Player : CharacterBody2D
 			}
 		}
 	}
+
+	public void JumpSlideBoost()
+	{
+		if(IsOnFloor() && isSliding)
+		{
+            velocity.Y = JumpVelocity;
+            PlaySound(jumpSound);
+            Velocity = velocity;
+            MoveAndSlide();
+            isSliding = false;
+            keepMomentum = true;
+        }
+    }
 
 	private void DirectionInput(double delta)
 	{
