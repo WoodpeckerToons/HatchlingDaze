@@ -18,7 +18,7 @@ public partial class EnemyTest : CharacterBody2D
     public override void _Ready()
     {
         GetNode<CollisionPolygon2D>("SquishHitbox/GroundPoundColl").Disabled = true;
-        GetNode<CollisionShape2D>("SquishHitbox/StompColl").Disabled = true;
+        GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
     }
 
     private void _on_Area2D_body_entered(Node body)
@@ -31,6 +31,7 @@ public partial class EnemyTest : CharacterBody2D
             body.Set("groundPoundHit", true);
             body.Call("PlaySound", squishpSound);
             CallDeferred("DisableCollision");
+            //CallDeferred("DisableStompCollision");
             CallDeferred("EnableSquishColl");
             GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
             timeToReset = squishResetTime;
@@ -74,7 +75,7 @@ public partial class EnemyTest : CharacterBody2D
                 resetTest = false;
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
                 GetNode<CollisionPolygon2D>("SquishHitbox/GroundPoundColl").Disabled = true;
-                GetNode<CollisionShape2D>("SquishHitbox/StompColl").Disabled = true;
+                GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
                 GetNode<CollisionShape2D>("CollisionShape2D").Disabled = false;
                 GetNode<CollisionShape2D>("Area2D/CollisionShape2D").Disabled = false;
             }
@@ -86,14 +87,19 @@ public partial class EnemyTest : CharacterBody2D
         GetNode<CollisionShape2D>("CollisionShape2D").Disabled = true;
         GetNode<CollisionShape2D>("Area2D/CollisionShape2D").Disabled = true;
     }
+    private void DisableStompCollision()
+    {
+        GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
+    }
 
     private void EnableSquishColl()
     {
+        GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
         GetNode<CollisionPolygon2D>("SquishHitbox/GroundPoundColl").Disabled = false;
     }
 
     private void EnableStompColl()
     {
-        GetNode<CollisionShape2D>("SquishHitbox/StompColl").Disabled = false;
+        GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = false;
     }
 }

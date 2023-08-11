@@ -238,6 +238,7 @@ collision_mask = 0
 script = ExtResource("1")
 stompSound = ExtResource("4")
 squishpSound = ExtResource("5")
+stompResetTime = 5.0
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("3")
@@ -270,9 +271,12 @@ position = Vector2(8, 0.343258)
 scale = Vector2(1, 2.75078)
 polygon = PackedVector2Array(-12, 7.14588, -9, 6.05528, 10, 6.05528, 13, 7.14588)
 
-[node name="StompColl" type="CollisionShape2D" parent="SquishHitbox"]
+[node name="SquishHitbox2" type="CharacterBody2D" parent="."]
+
+[node name="StompColl" type="CollisionShape2D" parent="SquishHitbox2"]
 position = Vector2(9, 13)
 shape = SubResource("9")
+debug_color = Color(0.92549, 0.25098, 0.270588, 0.419608)
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0
@@ -280,6 +284,14 @@ collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(8.5, -19.5)
+shape = SubResource("7")
+
+[node name="Area2D3" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+position = Vector2(8.5, 6)
 shape = SubResource("7")
 
 [node name="Area2D2" type="Area2D" parent="."]
@@ -291,5 +303,6 @@ position = Vector2(8.5, 4)
 shape = SubResource("10")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="." method="PlayerStillHereCheck"]
 [connection signal="body_exited" from="Area2D2" to="." method="_on_Area2D2_body_exited"]
