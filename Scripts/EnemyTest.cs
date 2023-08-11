@@ -78,6 +78,7 @@ public partial class EnemyTest : CharacterBody2D
                 GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
                 GetNode<CollisionShape2D>("CollisionShape2D").Disabled = false;
                 GetNode<CollisionShape2D>("Area2D/CollisionShape2D").Disabled = false;
+                GetNode<CollisionShape2D>("Area2D3/CollisionShape2D").Disabled = false;
             }
         }
     }
@@ -95,6 +96,7 @@ public partial class EnemyTest : CharacterBody2D
     private void EnableSquishColl()
     {
         GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = true;
+        GetNode<CollisionShape2D>("Area2D3/CollisionShape2D").Disabled = true;
         GetNode<CollisionPolygon2D>("SquishHitbox/GroundPoundColl").Disabled = false;
     }
 
