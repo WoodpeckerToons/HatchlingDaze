@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://Scripts/EnemyTest.cs" id="1"]
 [ext_resource type="Texture2D" uid="uid://b673ckism3y7j" path="res://Sprites/pattycake_flattened_sprites.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://ckscfwtoenr2s" path="res://Sprites/pattycake.png" id="3"]
 [ext_resource type="AudioStream" uid="uid://betqsryonalbh" path="res://SoundEffects/Honkey_Sound.wav" id="4"]
+[ext_resource type="Texture2D" uid="uid://d2ip4vg35bi22" path="res://Sprites/test pattycake.png" id="4_8xgos"]
 [ext_resource type="AudioStream" uid="uid://b3lclevwxcf23" path="res://SoundEffects/super-stomp.wav" id="5"]
 
 [sub_resource type="RectangleShape2D" id="1"]
@@ -22,7 +22,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(0, 0, 40, 38)]
+"values": [Rect2(16.5388, 37.7543, 43.5526, 41.0256)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -137,7 +137,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(215, 0, 49, 38)]
+"values": [Rect2(168.107, 38.9862, 74.1867, 42.0256)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -189,7 +189,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(46, 0, 71, 38)]
+"values": [Rect2(79.9561, 39.8908, 83.352, 41.7848)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -241,7 +241,7 @@ squishpSound = ExtResource("5")
 stompResetTime = 5.0
 
 [node name="Sprite" type="Sprite2D" parent="."]
-texture = ExtResource("3")
+texture = ExtResource("4_8xgos")
 region_enabled = true
 region_rect = Rect2(0, 0, 40, 38)
 

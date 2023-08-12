@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=32 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="5_3i2lq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
-size = Vector2(14, 47.5)
+size = Vector2(12.6667, 47.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s2pi6"]
 size = Vector2(10, 47.6269)
@@ -162,7 +162,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(2, 2)]
+"values": [Vector2i(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_rkdlb"]
@@ -302,8 +302,39 @@ tracks/0/keys = {
 "values": [Vector2i(1, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_ryhyp"]
+resource_name = "Attack"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"StopAttack"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
+"Attack": SubResource("Animation_ryhyp"),
 "Fall": SubResource("Animation_bf62a"),
 "GroundPound": SubResource("Animation_v4xhc"),
 "GroundPoundEnd": SubResource("Animation_p4x74"),
@@ -336,6 +367,9 @@ orbit_velocity_max = 0.0
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sm8oe"]
+size = Vector2(20, 8)
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
@@ -345,16 +379,16 @@ groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
-position = Vector2(-0.500001, -0.75)
+position = Vector2(0.499999, -0.75)
 scale = Vector2(1.5, 1)
 shape = SubResource("RectangleShape2D_qla0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
+flip_h = true
 hframes = 3
 vframes = 5
-frame = 8
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
@@ -390,6 +424,16 @@ stream = ExtResource("3_04bu5")
 [node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_3i2lq")
 bus = &"Slide sfx"
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(-20, 0)
+collision_layer = 0
+monitoring = false
+
+[node name="AttackCollision" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_sm8oe")
+debug_color = Color(0, 0.639216, 0.380392, 0.419608)
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]

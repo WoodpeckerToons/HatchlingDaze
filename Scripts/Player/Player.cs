@@ -10,6 +10,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
 	private const string INPUT_GUARD = "Guard";
+	private const string INPUT_ATTACK = "Attack";
     [Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
@@ -53,6 +54,7 @@ public partial class Player : CharacterBody2D
     [Export]private bool sitting;
 	private bool isRolling;
     private bool guarding;
+    private bool attack;
     private float guardingTime;
     private float guardingCooldown;
 
@@ -69,6 +71,18 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+
+		if (Input.IsActionJustPressed(INPUT_ATTACK) && !attack && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+		{
+			attack = true;
+		}
+
+		if (attack)
+		{
+			Attack();
+			return;
+		}
+
 		velocity = Velocity;
 		DirectionInput();
 
@@ -210,9 +224,28 @@ public partial class Player : CharacterBody2D
         MoveAndSlide();
 	}
 
+	private void Attack()
+	{
+		if (sprite.FlipH)
+		{
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
+		else
+		{
+            GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
+        }
+
+		GetNode<Area2D>("AttackHitbox").Monitoring = true;
+
+        animationPlayer.Play("Attack");
+		velocity.X = 0;
+        Velocity = velocity;
+        MoveAndSlide();
+    }
+
 	private void Guarding(double delta)
 	{
-		if(guardingTime > 0)
+		if(guardingTime > 0 || isRolling)
 		{
             GetNode<CharacterBody2D>(".").CollisionLayer = 8;
             GetNode<CharacterBody2D>(".").CollisionMask = 8;
@@ -238,6 +271,7 @@ public partial class Player : CharacterBody2D
                     isRolling = true;
                     velocity.X = -450;
                     animationPlayer.Play("Roll");
+					guardingTime -= 1.5f;
                 }
                 else if (Input.IsActionJustPressed(INPUT_RIGHT))
                 {
@@ -248,11 +282,12 @@ public partial class Player : CharacterBody2D
                     isRolling = true;
                     velocity.X = 450;
                     animationPlayer.Play("Roll");
+					guardingTime -= 1.5f;
                 }
             }
 
         }
-		else
+		else if(guardingTime <= 0 && !isRolling)
 		{
 			guarding = false;
             GetNode<CharacterBody2D>(".").CollisionLayer = 1;
@@ -857,6 +892,12 @@ public partial class Player : CharacterBody2D
 
         Velocity = velocity;
         MoveAndSlide();
+    }
+
+	private void StopAttack()
+	{
+		attack = false;
+        GetNode<Area2D>("AttackHitbox").Monitoring = false;
     }
 
     #endregion
