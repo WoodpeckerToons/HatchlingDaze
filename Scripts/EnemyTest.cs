@@ -24,7 +24,6 @@ public partial class EnemyTest : CharacterBody2D
 	private void _on_Area2D_body_entered(Node body)
 	{
 		if (body.Name != "Player") return;
-		if ((bool)body.Get("sitting")) return;
 
 		resetTimer = 0;
 		if ((bool)body.Get("groundPound"))
