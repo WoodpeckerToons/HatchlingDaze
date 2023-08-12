@@ -103,5 +103,15 @@ public partial class EnemyTest : CharacterBody2D
     private void EnableStompColl()
     {
         GetNode<CollisionShape2D>("SquishHitbox2/StompColl").Disabled = false;
+    } 
+    private void Hit(Node body)
+    {
+        resetTimer = 0;
+        body.Call("PlaySound", stompSound);
+        CallDeferred("DisableCollision");
+        CallDeferred("EnableStompColl");
+        GetNode<AnimationPlayer>("AnimationPlayer").Play("Stomp");
+        timeToReset = stompResetTime;
+        resetTest = true;
     }
 }

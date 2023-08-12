@@ -234,7 +234,8 @@ size = Vector2(21, 1)
 size = Vector2(23, 28)
 
 [node name="Enemy" type="CharacterBody2D"]
-collision_mask = 0
+collision_layer = 17
+collision_mask = 16
 script = ExtResource("1")
 stompSound = ExtResource("4")
 squishpSound = ExtResource("5")

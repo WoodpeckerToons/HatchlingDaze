@@ -87,6 +87,8 @@ Attack={
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Ladder"
 2d_physics/layer_3="GroundPound"
+2d_physics/layer_4="Dodge"
+2d_physics/layer_5="Enemies"
 
 [rendering]
 

@@ -71,4 +71,10 @@ public partial class EnemyPlaceholder : CharacterBody2D
             Scale = new Vector2(1, 1);
         }
     }
+
+    private void Hit(Node body)
+    {
+        GD.Print($"{Name} has been hit!!!");
+        GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
+    }
 }

@@ -98,6 +98,8 @@ _data = {
 size = Vector2(160, 82)
 
 [node name="EnemyBase" type="CharacterBody2D"]
+collision_layer = 17
+collision_mask = 17
 script = ExtResource("1_fkn57")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

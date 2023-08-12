@@ -900,5 +900,9 @@ public partial class Player : CharacterBody2D
         GetNode<Area2D>("AttackHitbox").Monitoring = false;
     }
 
+	private void AttackHitbox(Node other)
+	{
+		other.Call("Hit",GetNode<Node>("."));
+	}
     #endregion
 }
