@@ -22,7 +22,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(16.5388, 39.8908, 42.3073, 40.0437)]
+"values": [Rect2(19, 42, 39.8461, 37.9345)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -137,7 +137,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(168.107, 38.9862, 74.1867, 42.0256)]
+"values": [Rect2(183, 70, 47, 10)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -161,7 +161,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(111, 17, 33, 28)]
+"values": [Rect2(0, 0, 28, 27)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -189,7 +189,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(79.9561, 39.8908, 83.352, 41.7848)]
+"values": [Rect2(90, 53, 58, 27)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
