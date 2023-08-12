@@ -22,7 +22,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(19, 41.4162, 39.8461, 51.4307)]
+"values": [Rect2(19, 41.4162, 39.8461, 38.5838)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -35,6 +35,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Rect2(111, 17, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="4"]
@@ -49,7 +61,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(19, 41.4162, 39.8461, 51.4307)]
+"values": [Rect2(19, 41.4162, 39.8461, 38.5838)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -62,6 +74,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Rect2(111, 17, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="5"]
@@ -77,7 +101,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(167, 53, 62.974, 26.96)]
+"values": [Rect2(183, 70, 46.974, 9.96)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -90,6 +114,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Rect2(0, 0, 28, 27)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, 14)]
 }
 
 [sub_resource type="Animation" id="8"]
@@ -119,6 +155,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [Rect2(110, 16, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 6)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b4lpc"]
 _data = {
@@ -146,10 +194,9 @@ squishpSound = ExtResource("5")
 stompResetTime = 5.0
 
 [node name="Sprite" type="Sprite2D" parent="."]
-position = Vector2(2, 6)
 texture = ExtResource("4_8xgos")
 region_enabled = true
-region_rect = Rect2(19, 41.4162, 39.8461, 51.4307)
+region_rect = Rect2(19, 41.4162, 39.8461, 38.5838)
 
 [node name="Sprite2" type="Sprite2D" parent="."]
 z_index = -1

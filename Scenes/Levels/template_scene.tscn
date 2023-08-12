@@ -102,7 +102,7 @@ format = 2
 layer_0/z_index = -1
 
 [node name="PattyCake" parent="." instance=ExtResource("4_5hot0")]
-position = Vector2(1768, 365)
+position = Vector2(1767, 365)
 
 [node name="Pause" type="Node2D" parent="."]
 process_mode = 3
