@@ -87,6 +87,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 6)]
+}
 
 [sub_resource type="Animation" id="5"]
 resource_name = "Squish"
@@ -125,7 +137,19 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(10, 14)]
+"values": [Vector2(8, 14)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 6)]
 }
 
 [sub_resource type="Animation" id="8"]
@@ -165,7 +189,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(2, 6)]
+"values": [Vector2(0, 6)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b4lpc"]
@@ -200,7 +224,7 @@ region_rect = Rect2(19, 41.4162, 39.8461, 38.5838)
 
 [node name="Sprite2" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(-13, 6)
+position = Vector2(-15, 6)
 texture = ExtResource("2")
 region_enabled = true
 region_rect = Rect2(111, 17, 0, 1)
