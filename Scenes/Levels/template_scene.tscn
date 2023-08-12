@@ -89,7 +89,7 @@ sources/0 = SubResource("TileSetAtlasSource_fqd4k")
 [node name="TemplateLevel" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_nj0ov")]
-position = Vector2(35, 166)
+position = Vector2(1711, 360)
 
 [node name="LevelTiles" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_jthds")
