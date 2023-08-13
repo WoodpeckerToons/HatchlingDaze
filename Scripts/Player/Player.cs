@@ -11,7 +11,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_JUMP = "Jump";
 	private const string INPUT_GUARD = "Guard";
 	private const string INPUT_ATTACK = "Attack";
-    [Export]private Vector2 velocity;
+	[Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
 	public float maxSpeed = 250f;
@@ -22,15 +22,15 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 
-    AudioStreamPlayer audioPlayer;
+	AudioStreamPlayer audioPlayer;
 
-    [Export] AudioStream jumpSound;
-    [Export] AudioStream doubleJumpSound;
-    [Export] AudioStream groundPoundEndSound;
-    [Export] AudioStream sittingSound;
-    [Export] AudioStream snickerSound;
+	[Export] AudioStream jumpSound;
+	[Export] AudioStream doubleJumpSound;
+	[Export] AudioStream groundPoundEndSound;
+	[Export] AudioStream sittingSound;
+	[Export] AudioStream snickerSound;
 
-    private bool doubleJump;
+	private bool doubleJump;
 	private bool onLadder;
 	private bool ladderClimb;
 	[Export]private bool isSliding;
@@ -52,14 +52,14 @@ public partial class Player : CharacterBody2D
 	private float maxFallSpeed = 600;
 
 	private float ladderPosX;
-    private bool canGroundPound;
-    [Export]private bool sitting;
+	private bool canGroundPound;
+	[Export]private bool sitting;
 	private bool isRolling;
-    private bool guarding;
-    private bool attack;
-    private bool keepBackAnim;
-    private float guardingTime;
-    private float guardingCooldown;
+	private bool guarding;
+	private bool attack;
+	private bool keepBackAnim;
+	private float guardingTime;
+	private float guardingCooldown;
 
 	public override void _Ready()
 	{
@@ -68,8 +68,8 @@ public partial class Player : CharacterBody2D
 		FloorConstantSpeed = true;
 		canGroundPound = true;
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
-        audioPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
-        sprite = GetNode<Sprite2D>("Sprite2D");
+		audioPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
+		sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -91,42 +91,42 @@ public partial class Player : CharacterBody2D
 
 		if (isSliding)
 		{
-            if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-            {
+			if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+			{
 				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
-            }
+			}
 
 			if(MathF.Abs(velocity.X)  <= 301)
 			{
-                AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
-            }
-        }
+				AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+			}
+		}
 		else
 		{
-            if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-            {
-                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
-            }
-        }
+			if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+			{
+				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
+			}
+		}
 
 
 		if(guardingCooldown > 0)
 		{
 			guardingCooldown -= (float)delta;
-        }
+		}
 		else
 		{
 			if(guardingCooldown != 0)
 			{
-                guardingTime = 3;
-            }
+				guardingTime = 3;
+			}
 			guardingCooldown = 0;
-        }
+		}
 
 		if (guarding)
 		{
-            Guarding(delta);
-        }
+			Guarding(delta);
+		}
 
 		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
@@ -137,19 +137,19 @@ public partial class Player : CharacterBody2D
 		{
 			if (guarding)
 			{
-                GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-                GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            }
-            guarding = false;
-            if (guardingTime < 3)
-            {
-                guardingTime += (float)delta;
-            }
-        }
+				GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+				GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			}
+			guarding = false;
+			if (guardingTime < 3)
+			{
+				guardingTime += (float)delta;
+			}
+		}
 
-        GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
+		GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
 
-        if (guarding) return;
+		if (guarding) return;
 
 		if(sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
@@ -179,16 +179,16 @@ public partial class Player : CharacterBody2D
 		}
 		else if(!Input.IsActionPressed(INPUT_JUMP))
 		{
-            slideAfterJump = false;
-        }
-
-        if (IsOnFloor() && !isSliding && slideAfterJump)
-        {
-            isSliding = true;
 			slideAfterJump = false;
-        }
+		}
 
-        if (isSliding)
+		if (IsOnFloor() && !isSliding && slideAfterJump)
+		{
+			isSliding = true;
+			slideAfterJump = false;
+		}
+
+		if (isSliding)
 		{
 			Slinding(delta);
 			return;
@@ -221,11 +221,11 @@ public partial class Player : CharacterBody2D
 				isSliding = true;
 				return;
 			}
-            animationPlayer.Play("GroundPoundEnd");
+			animationPlayer.Play("GroundPoundEnd");
 
 		}
 
-        MoveAndSlide();
+		MoveAndSlide();
 	}
 
 	private void Attack()
@@ -236,77 +236,77 @@ public partial class Player : CharacterBody2D
 		}
 		else
 		{
-            GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
-        }
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
 
 		GetNode<Area2D>("AttackHitbox").Monitoring = true;
 
-        animationPlayer.Play("Attack");
+		animationPlayer.Play("Attack");
 		velocity.X = 0;
-        Velocity = velocity;
-        MoveAndSlide();
-    }
+		Velocity = velocity;
+		MoveAndSlide();
+	}
 
 	private void Guarding(double delta)
 	{
 		if(guardingTime > 0 || isRolling)
 		{
-            GetNode<CharacterBody2D>(".").CollisionLayer = 8;
-            GetNode<CharacterBody2D>(".").CollisionMask = 8;
-            if (isRolling)
+			GetNode<CharacterBody2D>(".").CollisionLayer = 8;
+			GetNode<CharacterBody2D>(".").CollisionMask = 8;
+			if (isRolling)
 			{
-                velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
-                if (velocity.X == 0)
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
+				if (velocity.X == 0)
 				{
-                    isRolling = false;
+					isRolling = false;
 				}
 			}
 			else
 			{
 				velocity = Vector2.Zero;
-                //guardingTime -= (float)delta;
-                animationPlayer.Play("Guard");
-                if (Input.IsActionJustPressed(INPUT_LEFT))
-                {
-                    if (sprite.FlipH)
-                    {
-                        sprite.FlipH = false;
-                    }
-                    isRolling = true;
-                    velocity.X = -450;
-                    animationPlayer.Play("Roll");
+				//guardingTime -= (float)delta;
+				animationPlayer.Play("Guard");
+				if (Input.IsActionJustPressed(INPUT_LEFT))
+				{
+					if (sprite.FlipH)
+					{
+						sprite.FlipH = false;
+					}
+					isRolling = true;
+					velocity.X = -450;
+					animationPlayer.Play("Roll");
 					//guardingTime -= 1.5f;
-                }
-                else if (Input.IsActionJustPressed(INPUT_RIGHT))
-                {
+				}
+				else if (Input.IsActionJustPressed(INPUT_RIGHT))
+				{
 					if (!sprite.FlipH)
 					{
 						sprite.FlipH = true;
-                    }
-                    isRolling = true;
-                    velocity.X = 450;
-                    animationPlayer.Play("Roll");
+					}
+					isRolling = true;
+					velocity.X = 450;
+					animationPlayer.Play("Roll");
 					//guardingTime -= 1.5f;
-                }
-            }
+				}
+			}
 
-        }
+		}
 		else if(guardingTime <= 0 && !isRolling)
 		{
 			guarding = false;
-            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-            GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            guardingCooldown = 3;
-        }
+			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+			GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			guardingCooldown = 3;
+		}
 
-        if (!IsOnFloor())
-        {
-            velocity.Y += maxFallSpeed;
-        }
+		if (!IsOnFloor())
+		{
+			velocity.Y += maxFallSpeed;
+		}
 
-        Velocity = velocity;
-        MoveAndSlide();
-    }
+		Velocity = velocity;
+		MoveAndSlide();
+	}
 
 	private float GetSlopeAngle()
 	{
@@ -327,7 +327,7 @@ public partial class Player : CharacterBody2D
 		{
 			groundPound = true;
 			sitting = false;
-            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
+			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
 			Velocity = Vector2.Zero;
 			animationPlayer.Play("GroundPound");
 		}
@@ -363,20 +363,20 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-            velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
-        }
+			velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+		}
 		else
 		{
-            velocity.X = Velocity.X;
-        }
+			velocity.X = Velocity.X;
+		}
 
-        //velocity.Y += 50;
-        if (!IsOnFloor())
-        {
-            velocity.Y += gravity * gravityModifier * (float)delta;
-        }
+		//velocity.Y += 50;
+		if (!IsOnFloor())
+		{
+			velocity.Y += gravity * gravityModifier * (float)delta;
+		}
 
-        Velocity = velocity;
+		Velocity = velocity;
 		MoveAndSlide();
 
 		if (IsOnFloor())
@@ -481,31 +481,31 @@ public partial class Player : CharacterBody2D
 					{
 						if (sprite.FlipH)
 						{
-                            if (velocity.X < 0)
-                            {
-                                animationPlayer.Play("Slide_Flat");
-                                keepBackAnim = false;
-                            }
-                            else if (velocity.X > 0)
-                            {
-                                animationPlayer.Play("Slide_Flat_Back");
+							if (velocity.X < 0)
+							{
+								animationPlayer.Play("Slide_Flat");
+								keepBackAnim = false;
+							}
+							else if (velocity.X > 0)
+							{
+								animationPlayer.Play("Slide_Flat_Back");
 								keepBackAnim = true;
-                            }
-                            GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
+							}
+							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
 						}
 						else
 						{
-                            if (velocity.X > 0)
-                            {
-                                animationPlayer.Play("Slide_Flat");
-                                keepBackAnim = false;
-                            }
-                            else if (velocity.X < 0)
-                            {
-                                animationPlayer.Play("Slide_Flat_Back");
+							if (velocity.X > 0)
+							{
+								animationPlayer.Play("Slide_Flat");
+								keepBackAnim = false;
+							}
+							else if (velocity.X < 0)
+							{
+								animationPlayer.Play("Slide_Flat_Back");
 								keepBackAnim = true;
-                            }
-                            GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
+							}
+							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
 						}
 					}
 					else if (GetSlopeAngle() > 0.6)
@@ -536,8 +536,8 @@ public partial class Player : CharacterBody2D
 				}
 				isSliding = false;
 				PlaySound(null);
-                keepMomentum = false;
-                canGroundPound = true;
+				keepMomentum = false;
+				canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
 			}
 		}
@@ -551,8 +551,8 @@ public partial class Player : CharacterBody2D
 		if (sitting && IsOnFloor())
 		{
 			direction.X = 0;
-            return;
-        }
+			return;
+		}
 		else if (keepMomentum &&!IsOnFloor())
 		{
 			if(velocity.X > 0 && Input.IsActionPressed(INPUT_LEFT))
@@ -561,16 +561,16 @@ public partial class Player : CharacterBody2D
 			}
 			else if (velocity.X < 0 && Input.IsActionPressed(INPUT_RIGHT))
 			{
-                direction.X = 1;
-            }else if (velocity.X == 0)
+				direction.X = 1;
+			}else if (velocity.X == 0)
 			{
 				direction.X = input.X * 0.5f;
-            }
+			}
 			return;
 		}
 
 
-        direction.X = input.X;
+		direction.X = input.X;
 
 	}
 
@@ -646,13 +646,13 @@ public partial class Player : CharacterBody2D
 			if (IsOnFloor())
 			{
 			  velocity.Y = JumpVelocity;
-              PlaySound(jumpSound);
-            }
+			  PlaySound(jumpSound);
+			}
 			if (!IsOnFloor() && doubleJump)
 			{
-                PlaySound(doubleJumpSound);
+				PlaySound(doubleJumpSound);
 
-                velocity.Y = doubleJumpVelocity;
+				velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
 			}
 		}
@@ -729,49 +729,49 @@ public partial class Player : CharacterBody2D
 		{
 			if (!sitting)
 			{
-                if (direction.X != 0)
-                {
-                    animationPlayer.Play("Run");
-                }
-                else
-                {
-                    animationPlayer.Play("Idle");
-                }
+				if (direction.X != 0)
+				{
+					animationPlayer.Play("Run");
+				}
+				else
+				{
+					animationPlayer.Play("Idle");
+				}
 
-                if (Input.IsActionJustPressed(INPUT_JUMP))
-                {
-                    animationPlayer.Play("Jump");
-                }
-            }
+				if (Input.IsActionJustPressed(INPUT_JUMP))
+				{
+					animationPlayer.Play("Jump");
+				}
+			}
 
 			if (direction.Y > 0)
 			{
 				if (!sitting && !groundPoundEnd && !keepMomentum)
 				{
-                    PlaySound(sittingSound);
-                }
+					PlaySound(sittingSound);
+				}
 
 				if(direction.X == 0 && !isSliding && !sitting)
 				{
 					if (keepBackAnim)
 					{
-                        animationPlayer.Play("Slide_Flat_Back_Stop");
-                    }
+						animationPlayer.Play("Slide_Flat_Back_Stop");
+					}
 					else if (groundPoundEnemyHit)
 					{
-                        animationPlayer.Play("GroundPoundEnd_EnemyHit");
-                    }
+						animationPlayer.Play("GroundPoundEnd_EnemyHit");
+					}
 					else
 					{
-                        animationPlayer.Play("Slide_Flat");
-                    }
-                }
-                sitting = true;
-            }
+						animationPlayer.Play("Slide_Flat");
+					}
+				}
+				sitting = true;
+			}
 			else
 			{
 				sitting = false;
-                groundPoundEnemyHit = false;
+				groundPoundEnemyHit = false;
 				keepBackAnim = false;
 			}
 		}
@@ -798,14 +798,14 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-    public void PlaySound(AudioStream sound)
-    {
-        audioPlayer.Stream = sound;
-        audioPlayer.Play();
-    }
+	public void PlaySound(AudioStream sound)
+	{
+		audioPlayer.Stream = sound;
+		audioPlayer.Play();
+	}
 
-    #region Function Triggered Outside Script
-    private void OnLadderEnter(Node2D body)
+	#region Function Triggered Outside Script
+	private void OnLadderEnter(Node2D body)
 	{
 		onLadder = true;
 
@@ -821,8 +821,8 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPound()
 	{
-        keepBackAnim = false;
-        velocity.X = 0;
+		keepBackAnim = false;
+		velocity.X = 0;
 		velocity.Y = maxFallSpeed;
 		Velocity = velocity;
 		GetNode<CharacterBody2D>(".").CollisionLayer = 4;
@@ -833,8 +833,8 @@ public partial class Player : CharacterBody2D
 	{
 		keepMomentum = false;
 		groundPoundEnd = true;
-        groundPound = false;
-        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+		groundPound = false;
+		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
 
@@ -842,8 +842,8 @@ public partial class Player : CharacterBody2D
 	{
 		if (groundPoundEnd)
 		{
-            return;
-        }
+			return;
+		}
 
 		PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
 		Node newDustParticules = (Node)dustParticules.Instantiate();
@@ -863,51 +863,51 @@ public partial class Player : CharacterBody2D
 	{
 		if (guarding)
 		{
-            GD.Print("GUARD!!");
-        }
+			GD.Print("GUARD!!");
+		}
 		else
 		{
-            GD.Print("HIT!!");
-        }
+			GD.Print("HIT!!");
+		}
 	}
 
-    public void JumpSlideBoost(float jumpBoost)
-    {
-        if (IsOnFloor() && isSliding)
-        {
-            velocity.Y = jumpBoost;
-            PlaySound(jumpSound);
-            Velocity = velocity;
-            MoveAndSlide();
-            isSliding = false;
-            keepMomentum = true;
-        }
-    }
+	public void JumpSlideBoost(float jumpBoost)
+	{
+		if (IsOnFloor() && isSliding)
+		{
+			velocity.Y = jumpBoost;
+			PlaySound(jumpSound);
+			Velocity = velocity;
+			MoveAndSlide();
+			isSliding = false;
+			keepMomentum = true;
+		}
+	}
 
-    public void EnemyJump()
-    {
-        if (Input.IsActionPressed("Jump"))
-        {
-            velocity.Y = -350;
-        }
-        else
-        {
-            velocity.Y = -270;
-        }
+	public void EnemyJump()
+	{
+		if (Input.IsActionPressed("Jump"))
+		{
+			velocity.Y = -350;
+		}
+		else
+		{
+			velocity.Y = -270;
+		}
 
-        Velocity = velocity;
-        MoveAndSlide();
-    }
+		Velocity = velocity;
+		MoveAndSlide();
+	}
 
 	private void StopAttack()
 	{
 		attack = false;
-        GetNode<Area2D>("AttackHitbox").Monitoring = false;
-    }
+		GetNode<Area2D>("AttackHitbox").Monitoring = false;
+	}
 
 	private void AttackHitbox(Node other)
 	{
 		other.Call("Hit",GetNode<Node>("."));
 	}
-    #endregion
+	#endregion
 }
