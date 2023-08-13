@@ -124,6 +124,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_25w4s"]
 resource_name = "GroundPoundEnd_EnemyHit"
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -131,10 +132,24 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [16]
+"values": [16, 17, 16]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("6_iw8h0")],
+"method": &"PlaySound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_epxam"]
@@ -151,7 +166,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2i(0, 0), Vector2i(2, 5)]
+"values": [Vector2i(0, 0), Vector2i(0, 6)]
 }
 
 [sub_resource type="Animation" id="Animation_j588y"]
@@ -437,7 +452,7 @@ shape = SubResource("RectangleShape2D_qla0o")
 position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
 hframes = 3
-vframes = 6
+vframes = 7
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0

@@ -726,19 +726,22 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-			if(direction.X != 0)
+			if (!sitting)
 			{
-				animationPlayer.Play("Run");
-			}
-			else
-			{
-				animationPlayer.Play("Idle");
-			}
+                if (direction.X != 0)
+                {
+                    animationPlayer.Play("Run");
+                }
+                else
+                {
+                    animationPlayer.Play("Idle");
+                }
 
-			if (Input.IsActionJustPressed(INPUT_JUMP))
-			{
-				animationPlayer.Play("Jump");
-			}
+                if (Input.IsActionJustPressed(INPUT_JUMP))
+                {
+                    animationPlayer.Play("Jump");
+                }
+            }
 
 			if (direction.Y > 0)
 			{
@@ -746,12 +749,8 @@ public partial class Player : CharacterBody2D
 				{
                     PlaySound(sittingSound);
                 }
-				else if (!sitting && groundPoundEnemyHit && !keepMomentum)
-				{
-                    PlaySound(snickerSound);
-                }
-				sitting = true;
-				if(direction.X == 0 && !isSliding)
+
+				if(direction.X == 0 && !isSliding && !sitting)
 				{
 					if (keepBackAnim)
 					{
@@ -766,7 +765,8 @@ public partial class Player : CharacterBody2D
                         animationPlayer.Play("Slide_Flat");
                     }
                 }
-			}
+                sitting = true;
+            }
 			else
 			{
 				sitting = false;
