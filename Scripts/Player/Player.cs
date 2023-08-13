@@ -391,18 +391,6 @@ public partial class Player : CharacterBody2D
 					}
 					
 				}
-				else if (GetSlopeAngle() == 0)
-				{
-					animationPlayer.Play("Slide_Flat");
-					if (sprite.FlipH)
-					{
-						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
-					}
-					else
-					{
-						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
-					}
-				}
 				else if (GetSlopeAngle() > 0.6)
 				{
 					animationPlayer.Play("Slope_High");
@@ -432,20 +420,7 @@ public partial class Player : CharacterBody2D
 					}
 					
 
-				}
-				else if (GetSlopeAngle() == 0)
-				{
-					animationPlayer.Play("Slide_Flat");
-					if (sprite.FlipH)
-					{
-						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
-					}
-					else
-					{
-						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
-					}
-				}
-				else if (GetSlopeAngle() > 0.6)
+				}else if (GetSlopeAngle() > 0.6)
 				{
 					animationPlayer.Play("Slope_High");
 					if (sprite.FlipH)
@@ -511,14 +486,29 @@ public partial class Player : CharacterBody2D
 					}
 					else if (GetSlopeAngle() == 0)
 					{
-						animationPlayer.Play("Slide_Flat");
 						if (sprite.FlipH)
 						{
-							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
+                            if (velocity.X < 0)
+                            {
+                                animationPlayer.Play("Slide_Flat");
+                            }
+                            else if (velocity.X > 0)
+                            {
+                                animationPlayer.Play("Slide_Flat_Back");
+                            }
+                            GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
 						}
 						else
 						{
-							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
+                            if (velocity.X > 0)
+                            {
+                                animationPlayer.Play("Slide_Flat");
+                            }
+                            else if (velocity.X < 0)
+                            {
+                                animationPlayer.Play("Slide_Flat_Back");
+                            }
+                            GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
 						}
 					}
 					else if (GetSlopeAngle() > 0.6)

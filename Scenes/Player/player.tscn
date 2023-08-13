@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=33 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -135,7 +135,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2i(0, 0), Vector2i(2, 4)]
+"values": [Vector2i(0, 0), Vector2i(0, 5)]
 }
 
 [sub_resource type="Animation" id="Animation_j588y"]
@@ -332,6 +332,21 @@ tracks/0/keys = {
 "values": [Vector2i(1, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_dsxvy"]
+resource_name = "Slide_Flat_Back"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [14]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -345,6 +360,7 @@ _data = {
 "Roll": SubResource("Animation_rkdlb"),
 "Run": SubResource("Animation_j6sje"),
 "Slide_Flat": SubResource("Animation_pyeok"),
+"Slide_Flat_Back": SubResource("Animation_dsxvy"),
 "Slope_Back_High": SubResource("Animation_os7of"),
 "Slope_Back_Low": SubResource("Animation_qt8wj"),
 "Slope_High": SubResource("Animation_an0i1"),
@@ -387,7 +403,7 @@ shape = SubResource("RectangleShape2D_qla0o")
 position = Vector2(0, -8)
 texture = ExtResource("2_66kmj")
 hframes = 3
-vframes = 5
+vframes = 6
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
