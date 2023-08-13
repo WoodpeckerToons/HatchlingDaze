@@ -55,6 +55,7 @@ public partial class Player : CharacterBody2D
 	private bool isRolling;
     private bool guarding;
     private bool attack;
+    private bool keepBackAnim;
     private float guardingTime;
     private float guardingCooldown;
 
@@ -451,18 +452,6 @@ public partial class Player : CharacterBody2D
 						}
 
 					}
-					else if (GetSlopeAngle() == 0)
-					{
-						animationPlayer.Play("Slide_Flat");
-						if (sprite.FlipH)
-						{
-							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
-						}
-						else
-						{
-							GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
-						}
-					}
 					else if (GetSlopeAngle() > 0.6)
 					{
 						animationPlayer.Play("Slope_Back_High");
@@ -495,6 +484,7 @@ public partial class Player : CharacterBody2D
                             else if (velocity.X > 0)
                             {
                                 animationPlayer.Play("Slide_Flat_Back");
+								keepBackAnim = true;
                             }
                             GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
 						}
@@ -507,6 +497,7 @@ public partial class Player : CharacterBody2D
                             else if (velocity.X < 0)
                             {
                                 animationPlayer.Play("Slide_Flat_Back");
+								keepBackAnim = true;
                             }
                             GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
 						}
@@ -751,14 +742,22 @@ public partial class Player : CharacterBody2D
                     PlaySound(sittingSound);
                 }
 				sitting = true;
-				if(direction.X == 0)
+				if(direction.X == 0 && !isSliding)
 				{
-					animationPlayer.Play("Slide_Flat");
+					if (keepBackAnim)
+					{
+                        animationPlayer.Play("Slide_Flat_Back");
+                    }
+					else
+					{
+                        animationPlayer.Play("Slide_Flat");
+                    }
                 }
 			}
 			else
 			{
 				sitting = false;
+				keepBackAnim = false;
 			}
 		}
 		else
