@@ -80,6 +80,7 @@ _data = {
 [node name="DizzyStars" type="Node2D"]
 
 [node name="DizzyStarsTop" type="Sprite2D" parent="."]
+z_index = -1
 position = Vector2(0, -3)
 texture = ExtResource("1_cikoe")
 hframes = 3
