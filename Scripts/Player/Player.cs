@@ -746,7 +746,7 @@ public partial class Player : CharacterBody2D
 				{
 					if (keepBackAnim)
 					{
-                        animationPlayer.Play("Slide_Flat_Back");
+                        animationPlayer.Play("Slide_Flat_Back_Stop");
                     }
 					else
 					{
