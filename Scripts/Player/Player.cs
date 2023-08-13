@@ -326,7 +326,8 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionJustPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound) // && velocity.Y > 0
 		{
 			groundPound = true;
-			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
+			sitting = false;
+            GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
 			Velocity = Vector2.Zero;
 			animationPlayer.Play("GroundPound");
 		}
