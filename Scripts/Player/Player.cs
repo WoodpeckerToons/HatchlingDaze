@@ -28,6 +28,7 @@ public partial class Player : CharacterBody2D
     [Export] AudioStream doubleJumpSound;
     [Export] AudioStream groundPoundEndSound;
     [Export] AudioStream sittingSound;
+    [Export] AudioStream snickerSound;
 
     private bool doubleJump;
 	private bool onLadder;
@@ -744,6 +745,10 @@ public partial class Player : CharacterBody2D
 				if (!sitting && !groundPoundEnd && !keepMomentum)
 				{
                     PlaySound(sittingSound);
+                }
+				else if (!sitting && groundPoundEnemyHit && !keepMomentum)
+				{
+                    PlaySound(snickerSound);
                 }
 				sitting = true;
 				if(direction.X == 0 && !isSliding)

@@ -354,10 +354,10 @@ shape = SubResource("10")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(9, -18)
+position = Vector2(6, -1)
 texture = ExtResource("6_wwpmv")
 region_enabled = true
-region_rect = Rect2(31.0781, 4.7157, 0.270264, 0.945911)
+region_rect = Rect2(0, 0, 73, 15)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_entered" from="Area2D3" to="." method="_on_Area2D_body_entered"]
