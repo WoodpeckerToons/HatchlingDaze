@@ -480,6 +480,7 @@ public partial class Player : CharacterBody2D
                             if (velocity.X < 0)
                             {
                                 animationPlayer.Play("Slide_Flat");
+                                keepBackAnim = false;
                             }
                             else if (velocity.X > 0)
                             {
@@ -493,6 +494,7 @@ public partial class Player : CharacterBody2D
                             if (velocity.X > 0)
                             {
                                 animationPlayer.Play("Slide_Flat");
+                                keepBackAnim = false;
                             }
                             else if (velocity.X < 0)
                             {
@@ -806,7 +808,8 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPound()
 	{
-		velocity.X = 0;
+        keepBackAnim = false;
+        velocity.X = 0;
 		velocity.Y = maxFallSpeed;
 		Velocity = velocity;
 		GetNode<CharacterBody2D>(".").CollisionLayer = 4;
@@ -815,7 +818,7 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundEnd()
 	{
-
+		keepMomentum = false;
 		groundPoundEnd = true;
         groundPound = false;
         GetNode<CharacterBody2D>(".").CollisionLayer = 1;
