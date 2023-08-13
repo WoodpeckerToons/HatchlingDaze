@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://d0q5nv6kteejk"]
+[gd_scene load_steps=10 format=3 uid="uid://d0q5nv6kteejk"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_nj0ov"]
 [ext_resource type="PackedScene" uid="uid://0qgandws3ly7" path="res://Scenes/Levels/EnemyTest.tscn" id="4_5hot0"]
 [ext_resource type="PackedScene" uid="uid://i82gpl6100i7" path="res://Scenes/Levels/pause_menu.tscn" id="4_d4vhg"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_or0mi"]
+[ext_resource type="PackedScene" uid="uid://drkf362m1508m" path="res://Scenes/Levels/SlopeBoost.tscn" id="5_ykgwl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2uofa"]
 texture = ExtResource("4_or0mi")
@@ -105,3 +106,6 @@ layer_0/z_index = -1
 position = Vector2(1737, 365)
 
 [node name="PauseMenu" parent="." instance=ExtResource("4_d4vhg")]
+
+[node name="StaticBody2D" parent="." instance=ExtResource("5_ykgwl")]
+position = Vector2(1751, 300)

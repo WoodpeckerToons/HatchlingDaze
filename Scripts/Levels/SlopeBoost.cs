@@ -9,8 +9,11 @@ public partial class SlopeBoost : StaticBody2D
     {
         if(other.Name == "Player")
         {
-            other.Set("direction", new Vector2(0,0));
-            other.Call("JumpSlideBoost", jumpBoost);
+            other.Set("groundPound",true);
+            other.Set("sitting", false);
+            other.GetNode<CharacterBody2D>(".").GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
+            other.GetNode<CharacterBody2D>(".").Velocity = Vector2.Zero;
+            other.GetNode<CharacterBody2D>(".").GetNode<AnimationPlayer>("AnimationPlayer").Play("GroundPound");
         }
     }
 
