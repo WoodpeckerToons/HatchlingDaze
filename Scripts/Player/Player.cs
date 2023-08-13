@@ -44,6 +44,7 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundHit;
 	private bool groundPound;
 	private bool groundPoundEnd;
+	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
 
 
@@ -219,7 +220,14 @@ public partial class Player : CharacterBody2D
 				isSliding = true;
 				return;
 			}
-			animationPlayer.Play("GroundPoundEnd");
+			if (groundPoundEnemyHit)
+			{
+                animationPlayer.Play("GroundPoundEnd_EnemyHit");
+			}
+			else
+			{
+                animationPlayer.Play("GroundPoundEnd");
+            }
 		}
 
         MoveAndSlide();
@@ -750,6 +758,10 @@ public partial class Player : CharacterBody2D
 					{
                         animationPlayer.Play("Slide_Flat_Back_Stop");
                     }
+					else if (groundPoundEnemyHit)
+					{
+                        animationPlayer.Play("GroundPoundEnd_EnemyHit");
+                    }
 					else
 					{
                         animationPlayer.Play("Slide_Flat");
@@ -759,6 +771,7 @@ public partial class Player : CharacterBody2D
 			else
 			{
 				sitting = false;
+                groundPoundEnemyHit = false;
 				keepBackAnim = false;
 			}
 		}

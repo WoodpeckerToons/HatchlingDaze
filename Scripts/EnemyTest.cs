@@ -29,6 +29,7 @@ public partial class EnemyTest : CharacterBody2D
 		if ((bool)body.Get("groundPound"))
 		{
 			body.Set("groundPoundHit", true);
+			body.Set("groundPoundEnemyHit", true);
 			body.Call("PlaySound", squishpSound);
 			CallDeferred("DisableCollision");
 			//CallDeferred("DisableStompCollision");
