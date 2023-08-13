@@ -220,14 +220,8 @@ public partial class Player : CharacterBody2D
 				isSliding = true;
 				return;
 			}
-			if (groundPoundEnemyHit)
-			{
-                animationPlayer.Play("GroundPoundEnd_EnemyHit");
-			}
-			else
-			{
-                animationPlayer.Play("GroundPoundEnd");
-            }
+            animationPlayer.Play("GroundPoundEnd");
+
 		}
 
         MoveAndSlide();
