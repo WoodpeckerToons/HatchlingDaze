@@ -109,4 +109,4 @@ position = Vector2(1769, 365)
 [node name="PauseMenu" parent="." instance=ExtResource("4_d4vhg")]
 
 [node name="StaticBody2D" parent="." instance=ExtResource("5_ykgwl")]
-position = Vector2(1751, 300)
+position = Vector2(1762, 295)
