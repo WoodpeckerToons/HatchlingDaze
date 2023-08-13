@@ -1,9 +1,9 @@
 [gd_scene load_steps=16 format=3 uid="uid://0qgandws3ly7"]
 
 [ext_resource type="Script" path="res://Scripts/EnemyTest.cs" id="1"]
-[ext_resource type="Texture2D" uid="uid://b673ckism3y7j" path="res://Sprites/pattycake_flattened_sprites.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b2ajx5nascsrx" path="res://Sprites/pattycake_flattened_sprites.png" id="2"]
 [ext_resource type="AudioStream" uid="uid://betqsryonalbh" path="res://SoundEffects/Honkey_Sound.wav" id="4"]
-[ext_resource type="Texture2D" uid="uid://d2ip4vg35bi22" path="res://Sprites/test pattycake.png" id="4_8xgos"]
+[ext_resource type="Texture2D" uid="uid://bydad62mvhk58" path="res://Sprites/test pattycake.png" id="4_8xgos"]
 [ext_resource type="AudioStream" uid="uid://b3lclevwxcf23" path="res://SoundEffects/super-stomp.wav" id="5"]
 [ext_resource type="Texture2D" uid="uid://cmstomuv5clld" path="res://Sprites/Particles/Dust.png" id="6_wwpmv"]
 
@@ -226,7 +226,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(110, 16, 1, 1)]
+"values": [Rect2(0, 0, 28, 27)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
