@@ -32,7 +32,6 @@ public partial class EnemyTest : CharacterBody2D
 			body.Set("groundPoundEnemyHit", true);
 			body.Call("PlaySound", squishpSound);
 			CallDeferred("DisableCollision");
-			//CallDeferred("DisableStompCollision");
 			CallDeferred("EnableSquishColl");
 			GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
 			timeToReset = squishResetTime;
@@ -41,7 +40,7 @@ public partial class EnemyTest : CharacterBody2D
 		{
 			body.Set("isSliding", false);
 			body.Set("keepMomentum", true);
-            body.Call("DustParticules");
+            //body.Call("DustParticules");
             body.Call("PlaySound", stompSound);
 			body.GetNode<AnimationPlayer>("AnimationPlayer").Play("Fall");
 			body.Call("EnemyJump");
