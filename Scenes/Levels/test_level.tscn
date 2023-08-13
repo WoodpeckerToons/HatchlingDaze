@@ -1,8 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://cexb5lvokbooj"]
+[gd_scene load_steps=10 format=3 uid="uid://cexb5lvokbooj"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_1xo6h"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_igf84"]
-[ext_resource type="Script" path="res://Scripts/Pause.cs" id="5_j31ee"]
 [ext_resource type="PackedScene" uid="uid://bv7jk84g7bjh0" path="res://Scenes/Levels/LadderEnd.tscn" id="5_rsof0"]
 [ext_resource type="PackedScene" uid="uid://cx6b1qbl84y4q" path="res://Scenes/Levels/block_breakable.tscn" id="6_k26xg"]
 [ext_resource type="PackedScene" uid="uid://dgundj2iamhs2" path="res://Scenes/Enemy/EnemyPlaceholder.tscn" id="6_s3ktn"]
@@ -106,10 +105,6 @@ tile_set = SubResource("TileSet_b0m86")
 format = 2
 layer_0/z_index = -1
 layer_0/tile_data = PackedInt32Array(655367, 131072, 0, 589831, 131072, 0, 524295, 131072, 0, 458759, 131072, 0, 393223, 131072, 0)
-
-[node name="Pause" type="Node2D" parent="."]
-process_mode = 3
-script = ExtResource("5_j31ee")
 
 [node name="EnemyBase" parent="." instance=ExtResource("6_s3ktn")]
 position = Vector2(366, 342)
