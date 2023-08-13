@@ -5,12 +5,15 @@ public partial class Pause : Node2D
 {
     private const string INPUT_PAUSE = "Pause";
     [Export] private bool isPause;
+    [Export] private AudioStream pauseSound;
 
 
     public override void _Input(InputEvent @event)
     {
         if (Input.IsActionJustPressed(INPUT_PAUSE))
         {
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
             isPause = !isPause;
             GetTree().Paused = isPause;
         }

@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_nj0ov"]
 [ext_resource type="PackedScene" uid="uid://0qgandws3ly7" path="res://Scenes/Levels/EnemyTest.tscn" id="4_5hot0"]
+[ext_resource type="PackedScene" uid="uid://deovuftdivqt" path="res://Scenes/Levels/pause.tscn" id="4_hla8i"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="4_or0mi"]
-[ext_resource type="Script" path="res://Scripts/Pause.cs" id="5_jhqsm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2uofa"]
 texture = ExtResource("4_or0mi")
@@ -104,6 +104,4 @@ layer_0/z_index = -1
 [node name="PattyCake" parent="." instance=ExtResource("4_5hot0")]
 position = Vector2(1737, 365)
 
-[node name="Pause" type="Node2D" parent="."]
-process_mode = 3
-script = ExtResource("5_jhqsm")
+[node name="Pause" parent="." instance=ExtResource("4_hla8i")]
