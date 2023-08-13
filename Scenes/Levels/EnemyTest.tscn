@@ -409,8 +409,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 73, 15)
 
 [node name="DizzyStars" parent="." instance=ExtResource("7_4mqx8")]
-visible = false
-position = Vector2(9, 1)
+position = Vector2(8, -2)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_entered" from="Area2D3" to="." method="_on_Area2D_body_entered"]
