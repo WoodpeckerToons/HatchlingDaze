@@ -17,7 +17,7 @@ public partial class PlayerCamera : Camera2D
 
 		LimitLeft = (int)((tilemapRect.Position.X + removeTileFromRange) * tileMapCellSize.X);
 		LimitRight = (int)((tilemapRect.End.X - removeTileFromRange) * tileMapCellSize.X);
-		LimitTop = (int)((tilemapRect.Position.Y + removeTileFromRange) * tileMapCellSize.Y);
+		LimitTop = (int)((tilemapRect.Position.Y + removeTileFromRange+1) * tileMapCellSize.Y);
 		LimitBottom = (int)((tilemapRect.End.Y - removeTileFromRange) * tileMapCellSize.Y);
 	}
 }
