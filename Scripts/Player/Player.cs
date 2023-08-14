@@ -169,6 +169,10 @@ public partial class Player : CharacterBody2D
 			direction.X = 0;
 			velocity.X = 0;
 			Velocity = velocity;
+			if (!isSliding)
+			{
+                PlaySound(sittingSound);
+            }
 			isSliding = true;
 			return;
 		}
@@ -647,7 +651,7 @@ public partial class Player : CharacterBody2D
 			{
 			  velocity.Y = JumpVelocity;
 			  PlaySound(jumpSound);
-			}
+            }
 			if (!IsOnFloor() && doubleJump)
 			{
 				PlaySound(doubleJumpSound);
@@ -751,22 +755,23 @@ public partial class Player : CharacterBody2D
 					PlaySound(sittingSound);
 				}
 
-				if(direction.X == 0 && !isSliding && !sitting)
+				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
+				{
+					animationPlayer.Play("GroundPoundEnd_EnemyHit");
+                }
+
+                sitting = true;
+                if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit)
 				{
 					if (keepBackAnim)
 					{
 						animationPlayer.Play("Slide_Flat_Back_Stop");
-					}
-					else if (groundPoundEnemyHit)
-					{
-						animationPlayer.Play("GroundPoundEnd_EnemyHit");
 					}
 					else
 					{
 						animationPlayer.Play("Slide_Flat");
 					}
 				}
-				sitting = true;
 			}
 			else
 			{
@@ -868,19 +873,6 @@ public partial class Player : CharacterBody2D
 		else
 		{
 			GD.Print("HIT!!");
-		}
-	}
-
-	public void JumpSlideBoost(float jumpBoost)
-	{
-		if (IsOnFloor() && isSliding)
-		{
-			velocity.Y = jumpBoost;
-			PlaySound(jumpSound);
-			Velocity = velocity;
-			MoveAndSlide();
-			isSliding = false;
-			keepMomentum = true;
 		}
 	}
 
