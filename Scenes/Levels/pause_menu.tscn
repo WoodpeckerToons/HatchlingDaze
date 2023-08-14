@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=7 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
@@ -8,6 +8,31 @@
 [sub_resource type="LabelSettings" id="LabelSettings_o5kjc"]
 font = SubResource("FontVariation_iow7y")
 font_size = 35
+
+[sub_resource type="Animation" id="Animation_ca6so"]
+resource_name = "DebugFrame"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [false],
+"method": &"MoveOneFrame"
+}, {
+"args": [true],
+"method": &"MoveOneFrame"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_doynp"]
+_data = {
+"DebugFrame": SubResource("Animation_ca6so")
+}
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -37,3 +62,8 @@ text = "Game Paused"
 label_settings = SubResource("LabelSettings_o5kjc")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_doynp")
+}
