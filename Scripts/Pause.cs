@@ -5,6 +5,7 @@ public partial class Pause : CanvasLayer
 {
     private const string INPUT_PAUSE = "Pause";
     private const string INPUT_DEBUG1 = "Debug1";
+    private const string INPUT_DEBUG2 = "Debug2";
     [Export] private bool isPause;
     [Export] private AudioStream pauseSound;
 
@@ -19,9 +20,22 @@ public partial class Pause : CanvasLayer
             GetNode<ColorRect>("Background").Visible = isPause;
             GetTree().Paused = isPause;
         }
-        if(isPause && Input.IsActionJustPressed(INPUT_DEBUG1))
+
+        if(isPause)
         {
-            GetNode<ColorRect>("Background").Visible = !GetNode<ColorRect>("Background").Visible;
+            if (Input.IsActionJustPressed(INPUT_DEBUG1))
+            {
+                GetNode<ColorRect>("Background").Visible = !GetNode<ColorRect>("Background").Visible;
+            }else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<ColorRect>("Background").Visible)
+            {
+                GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
+            }
         }
+
+    }
+
+    private void MoveOneFrame(bool pause)
+    {
+        GetTree().Paused = pause;
     }
 }
