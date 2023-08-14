@@ -7,3 +7,5 @@
 .vs/HATCHLING DAZE/v17/.suo
 .vs/ProjectEvaluation/hatchling daze.metadata.v6.1
 .vs/ProjectEvaluation/hatchling daze.projects.v6.1
+*.old
+*.csproj
