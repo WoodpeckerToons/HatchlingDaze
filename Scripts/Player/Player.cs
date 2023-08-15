@@ -186,20 +186,6 @@ public partial class Player : CharacterBody2D
 			slideAfterJump = false;
 		}
 
-		if (IsOnFloor() && !isSliding && slideAfterJump)
-		{
-			if(GetSlopeAngle() != 0)
-			{
-                isSliding = true;
-                slideAfterJump = false;
-            }
-			else
-			{
-                sitting = true;
-                slideAfterJump = false;
-            }
-		}
-
 		if(sitting && GetSlopeAngle() != 0)
 		{
 			sitting = false;
@@ -353,6 +339,14 @@ public partial class Player : CharacterBody2D
 
 	private void Slinding(double delta)
 	{
+
+		if (!IsOnFloor())
+		{
+			keepMomentum = true;
+			canGroundPound = true;
+			isSliding = false;
+			return;
+		}
 
 		if (Input.IsActionJustPressed(INPUT_JUMP) && isSliding)
 		{
@@ -744,26 +738,9 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-			if (!sitting)
-			{
-				if (direction.X != 0)
-				{
-					animationPlayer.Play("Run");
-				}
-				else
-				{
-					animationPlayer.Play("Idle");
-				}
-
-				if (Input.IsActionJustPressed(INPUT_JUMP))
-				{
-					animationPlayer.Play("Jump");
-				}
-			}
-
 			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP))
 			{
-				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y ==0)
+				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0)
 				{
 					PlaySound(sittingSound);
 				}
@@ -796,7 +773,24 @@ public partial class Player : CharacterBody2D
 				groundPoundEnemyHit = false;
 				keepBackAnim = false;
 			}
-		}
+
+            if (!sitting)
+            {
+                if (direction.X != 0)
+                {
+                    animationPlayer.Play("Run");
+                }
+                else
+                {
+                    animationPlayer.Play("Idle");
+                }
+
+                if (Input.IsActionJustPressed(INPUT_JUMP))
+                {
+                    animationPlayer.Play("Jump");
+                }
+            }
+        }
 		else
 		{
 			if (keepMomentum && direction.Y > 0)
