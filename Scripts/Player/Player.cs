@@ -177,16 +177,7 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if(velocity.Y > 0 && Input.IsActionPressed(INPUT_JUMP))
-		{
-			slideAfterJump = true;
-		}
-		else if(!Input.IsActionPressed(INPUT_JUMP))
-		{
-			slideAfterJump = false;
-		}
-
-		if(sitting && GetSlopeAngle() != 0)
+        if (sitting && GetSlopeAngle() != 0)
 		{
 			sitting = false;
 			isSliding = true;
