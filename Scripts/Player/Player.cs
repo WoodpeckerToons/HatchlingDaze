@@ -188,8 +188,22 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor() && !isSliding && slideAfterJump)
 		{
+			if(GetSlopeAngle() != 0)
+			{
+                isSliding = true;
+                slideAfterJump = false;
+            }
+			else
+			{
+                sitting = true;
+                slideAfterJump = false;
+            }
+		}
+
+		if(sitting && GetSlopeAngle() != 0)
+		{
+			sitting = false;
 			isSliding = true;
-			slideAfterJump = false;
 		}
 
 		if (isSliding)
@@ -539,7 +553,6 @@ public partial class Player : CharacterBody2D
 					sitting = true;
 				}
 				isSliding = false;
-				PlaySound(null);
 				keepMomentum = false;
 				canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
@@ -748,9 +761,9 @@ public partial class Player : CharacterBody2D
 				}
 			}
 
-			if (direction.Y > 0)
+			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP))
 			{
-				if (!sitting && !groundPoundEnd && !keepMomentum)
+				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y ==0)
 				{
 					PlaySound(sittingSound);
 				}
@@ -760,7 +773,11 @@ public partial class Player : CharacterBody2D
 					animationPlayer.Play("GroundPoundEnd_EnemyHit");
                 }
 
-                sitting = true;
+				if(velocity.Y == 0)
+				{
+					sitting = true;
+				}
+
                 if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit)
 				{
 					if (keepBackAnim)
