@@ -575,10 +575,10 @@ public partial class Player : CharacterBody2D
 			{
 				direction.X = 1;
 			}
-			/*else if (velocity.X == 0)
+			else if (velocity.X == 0)
 			{
                 direction.X = input.X;
-			}*/
+			}
 			return;
 		}
 
