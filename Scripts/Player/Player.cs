@@ -574,10 +574,11 @@ public partial class Player : CharacterBody2D
 			else if (velocity.X < 0 && Input.IsActionPressed(INPUT_RIGHT))
 			{
 				direction.X = 1;
-			}else if (velocity.X == 0)
-			{
-				direction.X = input.X * 0.5f;
 			}
+			/*else if (velocity.X == 0)
+			{
+                direction.X = input.X;
+			}*/
 			return;
 		}
 

@@ -39,8 +39,7 @@ public partial class EnemyTest : CharacterBody2D
 		else
 		{
 			body.Set("isSliding", false);
-			body.Set("keepMomentum", true);
-			//body.Call("DustParticules");
+
 			body.Call("PlaySound", stompSound);
 			body.GetNode<AnimationPlayer>("AnimationPlayer").Play("Fall");
 			body.Call("EnemyJump");
