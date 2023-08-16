@@ -169,7 +169,7 @@ public partial class Player : CharacterBody2D
 			direction.X = 0;
 			velocity.X = 0;
 			Velocity = velocity;
-			if (!isSliding)
+			if (!isSliding && !sitting)
 			{
                 PlaySound(sittingSound);
             }
