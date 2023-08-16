@@ -34,6 +34,7 @@ public partial class Player : CharacterBody2D
 	private bool onLadder;
 	private bool ladderClimb;
 	[Export]private bool isSliding;
+	[Export]private bool cancelSliding;
 	[Export]private bool slideAfterJump;
 
 
@@ -164,7 +165,7 @@ public partial class Player : CharacterBody2D
 			GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
 		}
 
-		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder)
+		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
 		{
 			direction.X = 0;
 			velocity.X = 0;
@@ -176,6 +177,11 @@ public partial class Player : CharacterBody2D
 			isSliding = true;
 			return;
 		}
+
+		if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
+		{
+            cancelSliding = false;
+        }
 
         if (sitting && GetSlopeAngle() != 0)
 		{
@@ -373,7 +379,6 @@ public partial class Player : CharacterBody2D
 			velocity.X = Velocity.X;
 		}
 
-		//velocity.Y += 50;
 		if (!IsOnFloor())
 		{
 			velocity.Y += gravity * gravityModifier * (float)delta;
@@ -531,13 +536,18 @@ public partial class Player : CharacterBody2D
 
 		if (isSliding)
 		{
-			if ((Input.IsActionPressed(INPUT_UP) || Velocity.X == 0 && GetSlopeAngle() == 0))
+			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
 			{
 				if(Velocity.X == 0)
 				{
 					sitting = true;
 				}
-				isSliding = false;
+				if (Input.IsActionPressed(INPUT_UP))
+				{
+                    cancelSliding = true;
+                }
+
+                isSliding = false;
 				keepMomentum = false;
 				canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
@@ -647,6 +657,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (IsOnFloor())
 			{
+			  cancelSliding = false;
 			  velocity.Y = JumpVelocity;
 			  PlaySound(jumpSound);
             }
@@ -729,7 +740,7 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP))
+			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP) && !cancelSliding)
 			{
 				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0)
 				{
