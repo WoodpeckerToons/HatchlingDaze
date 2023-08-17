@@ -422,7 +422,7 @@ public partial class Player : CharacterBody2D
 			{
 				if (GetSlopeAngle() < 0.6 && GetSlopeAngle() != 0)
 				{
-					animationPlayer.Play("Slope_Low");
+					animationPlayer.Play("Slope_Low_Back");
 					if (sprite.FlipH)
 					{
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(16, 12);
@@ -435,7 +435,7 @@ public partial class Player : CharacterBody2D
 
 				}else if (GetSlopeAngle() > 0.6)
 				{
-					animationPlayer.Play("Slope_High");
+					animationPlayer.Play("Slope_High_Back");
 					if (sprite.FlipH)
 					{
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(13, 12);
