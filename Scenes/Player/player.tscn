@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=37 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Tina.png" id="2_66kmj"]
@@ -74,7 +74,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [6, 19, 6, 19, 6, 19, 6, 6, 19, 6, 19, 6, 19, 6]
+"values": [6, 20, 6, 20, 6, 20, 6, 6, 20, 6, 20, 6, 20, 6]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -136,7 +136,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [16, 17, 16]
+"values": [17, 18, 17]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -168,7 +168,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.03),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2i(0, 0), Vector2i(0, 6)]
+"values": [Vector2i(0, 0), Vector2i(1, 6)]
 }
 
 [sub_resource type="Animation" id="Animation_j588y"]
@@ -302,7 +302,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [15]
+"values": [16]
 }
 
 [sub_resource type="Animation" id="Animation_os7of"]
@@ -395,10 +395,26 @@ tracks/0/keys = {
 "values": [Vector2i(1, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_cn0kk"]
+resource_name = "Fall_Back"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [15]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
 "Fall": SubResource("Animation_bf62a"),
+"Fall_Back": SubResource("Animation_cn0kk"),
 "GroundPound": SubResource("Animation_v4xhc"),
 "GroundPoundEnd": SubResource("Animation_p4x74"),
 "GroundPoundEnd_EnemyHit": SubResource("Animation_25w4s"),

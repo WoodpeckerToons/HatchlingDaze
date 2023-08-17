@@ -796,10 +796,18 @@ public partial class Player : CharacterBody2D
         }
 		else
 		{
-			if (keepMomentum && direction.Y > 0)
-			{
-				animationPlayer.Play("Fall");
-			}else if (sitting)
+			if (keepMomentum) //&& direction.Y > 0
+            {
+				if(!sprite.FlipH && velocity.X < 0 || sprite.FlipH && velocity.X > 0)
+				{
+                    animationPlayer.Play("Fall_Back");
+                }
+				else if (sprite.FlipH && velocity.X < 0 || !sprite.FlipH && velocity.X > 0)
+				{
+                    animationPlayer.Play("Fall");
+                }
+			}
+			else if (sitting)
 			{
 				animationPlayer.Play("Fall");
 			}
