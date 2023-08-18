@@ -4,28 +4,108 @@ using System;
 public partial class Pause : CanvasLayer
 {
     private const string INPUT_PAUSE = "Pause";
+    private const string INPUT_LEFT = "Left";
+    private const string INPUT_RIGHT = "Right";
+    private const string INPUT_UP = "Up";
+    private const string INPUT_DOWN = "Down";
+    private const string INPUT_JUMP = "Jump";
+    private const string INPUT_GUARD = "Guard";
+    private const string INPUT_ATTACK = "Attack";
     private const string INPUT_DEBUG1 = "Debug1";
     private const string INPUT_DEBUG2 = "Debug2";
     [Export] private bool isPause;
     [Export] private bool debugInputShow;
     [Export] private AudioStream pauseSound;
 
-    public override void _Input(InputEvent @event)
-    {
+    [Export] private Sprite2D leftPressed;
+    [Export] private Sprite2D upPressed;
+    [Export] private Sprite2D rightPressed;
+    [Export] private Sprite2D downPressed;
+    [Export] private Sprite2D aPressed;
+    [Export] private Sprite2D xPressed;
+    [Export] private Sprite2D lShoulderPressed;
 
+
+    public override void _PhysicsProcess(double delta)
+    {
         if (debugInputShow)
         {
-            GetNode<Label>("DebugInput").Show();
-            if (!@event.AsText().Contains("motion"))
+            GetNode<Sprite2D>("ControllerSprite").Show();
+
+
+            if (Input.IsActionJustPressed(INPUT_LEFT))
             {
-                GetNode<Label>("DebugInput").Text = $"LastInputPressed: {@event.AsText()}";
+                leftPressed.Show();
             }
+            else if(Input.IsActionJustReleased(INPUT_LEFT))
+            {
+                leftPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_UP))
+            {
+                upPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_UP))
+            {
+                upPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_RIGHT))
+            {
+                rightPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_RIGHT))
+            {
+                rightPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_DOWN))
+            {
+                downPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_DOWN))
+            {
+                downPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_JUMP))
+            {
+                aPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_JUMP))
+            {
+                aPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_ATTACK))
+            {
+                xPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_ATTACK))
+            {
+                xPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_GUARD))
+            {
+                lShoulderPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_GUARD))
+            {
+                lShoulderPressed.Hide();
+            }
+
         }
         else
         {
-            GetNode<Label>("DebugInput").Hide();
+            GetNode<Sprite2D>("ControllerSprite").Hide();
         }
+    }
 
+
+    public override void _Input(InputEvent @event)
+    {
         if (Input.IsActionJustPressed(INPUT_PAUSE))
         {
             GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;

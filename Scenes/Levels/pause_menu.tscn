@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=8 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
+[ext_resource type="Texture2D" uid="uid://h00vam768x5w" path="res://Sprites/controller.png" id="3_1fui5"]
 
 [sub_resource type="FontVariation" id="FontVariation_iow7y"]
 
@@ -34,11 +35,18 @@ _data = {
 "DebugFrame": SubResource("Animation_ca6so")
 }
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "xPressed", "lShoulderPressed")]
 process_mode = 3
 layer = 99
 script = ExtResource("1_jdcu6")
 pauseSound = ExtResource("2_cks8p")
+leftPressed = NodePath("ControllerSprite/Buttons_Arrow/Left")
+upPressed = NodePath("ControllerSprite/Buttons_Arrow/Up")
+rightPressed = NodePath("ControllerSprite/Buttons_Arrow/Right")
+downPressed = NodePath("ControllerSprite/Buttons_Arrow/Down")
+aPressed = NodePath("ControllerSprite/Buttons_ABXY/A")
+xPressed = NodePath("ControllerSprite/Buttons_ABXY/X")
+lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
@@ -68,12 +76,101 @@ libraries = {
 "": SubResource("AnimationLibrary_doynp")
 }
 
-[node name="DebugInput" type="Label" parent="."]
+[node name="ControllerSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.498039)
+position = Vector2(338, 42)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(17, 12, 125, 67)
+
+[node name="Buttons_ABXY" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(36, 6)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(152, 32, 40, 40)
+
+[node name="A" type="Sprite2D" parent="ControllerSprite/Buttons_ABXY"]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "CurrentInput:"
-horizontal_alignment = 2
+position = Vector2(0, 10)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(214, 56, 12, 12)
+
+[node name="B" type="Sprite2D" parent="ControllerSprite/Buttons_ABXY"]
+visible = false
+position = Vector2(11, 0)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(225, 46, 12, 12)
+
+[node name="X" type="Sprite2D" parent="ControllerSprite/Buttons_ABXY"]
+visible = false
+position = Vector2(-12, 2)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(202, 48, 12, 12)
+
+[node name="Y" type="Sprite2D" parent="ControllerSprite/Buttons_ABXY"]
+visible = false
+position = Vector2(-2, -8)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(212, 38, 12, 12)
+
+[node name="Buttons_Arrow" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(-34, 7)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(31, 95, 19, 19)
+
+[node name="Down" type="Sprite2D" parent="ControllerSprite/Buttons_Arrow"]
+visible = false
+position = Vector2(0, 6)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(69, 107, 7, 7)
+
+[node name="Left" type="Sprite2D" parent="ControllerSprite/Buttons_Arrow"]
+visible = false
+position = Vector2(-6, 0)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(63, 101, 7, 7)
+
+[node name="Up" type="Sprite2D" parent="ControllerSprite/Buttons_Arrow"]
+visible = false
+position = Vector2(0, -6)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(69, 95, 7, 7)
+
+[node name="Right" type="Sprite2D" parent="ControllerSprite/Buttons_Arrow"]
+visible = false
+position = Vector2(6, 0)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(75, 101, 7, 7)
+
+[node name="LShoulder" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(-28, -26)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(160, 16, 8, 8)
+
+[node name="LShoulder_Pressed" type="Sprite2D" parent="ControllerSprite/LShoulder"]
+visible = false
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(208, 16, 8, 8)
+
+[node name="RShoulder" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(28, -26)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(176, 16, 8, 8)
+
+[node name="RShoulder_Pressed" type="Sprite2D" parent="ControllerSprite/RShoulder"]
+visible = false
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(224, 16, 8, 8)
