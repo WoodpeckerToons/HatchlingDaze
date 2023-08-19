@@ -802,14 +802,10 @@ public partial class Player : CharacterBody2D
 				{
                     animationPlayer.Play("Fall_Back");
                 }
-				else if (sprite.FlipH && velocity.X < 0 || !sprite.FlipH && velocity.X > 0)
+				else
 				{
                     animationPlayer.Play("Fall");
                 }
-			}
-			else if (sitting)
-			{
-				animationPlayer.Play("Fall");
 			}
 			else
 			{

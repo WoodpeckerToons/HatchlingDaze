@@ -1,7 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://dgundj2iamhs2"]
+[gd_scene load_steps=12 format=3 uid="uid://dgundj2iamhs2"]
 
 [ext_resource type="Texture2D" uid="uid://ca4u6on4q16so" path="res://Sprites/Enemy/PlaceHolderEnemy.png" id="1_6cuju"]
 [ext_resource type="Script" path="res://Scenes/Enemy/EnemyPlaceholder.cs" id="1_fkn57"]
+[ext_resource type="Texture2D" uid="uid://urj0iaq8a3sf" path="res://Sprites/watch out.png" id="3_3ndvk"]
+[ext_resource type="AudioStream" uid="uid://jefcqqshi230" path="res://SoundEffects/watch_out.wav" id="4_2lrwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kefa"]
 size = Vector2(20, 41)
@@ -11,7 +13,7 @@ size = Vector2(37, 32)
 
 [sub_resource type="Animation" id="Animation_y71j2"]
 resource_name = "Attack"
-length = 1.4
+length = 3.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -20,7 +22,7 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7, 1, 1.1),
+"times": PackedFloat32Array(0, 1.8, 2.6, 2.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [Vector2i(0, 0), Vector2i(1, 1), Vector2i(1, 0), Vector2i(0, 1)]
@@ -32,7 +34,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1, 1.4),
+"times": PackedFloat32Array(2.6, 3),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -49,12 +51,48 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(1.8),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"Attack"
 }]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.8, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D2:region_rect")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 30, 30), Rect2(30, 0, 30, 30), Rect2(0, 0, 30, 30), Rect2(30, 0, 30, 30), Rect2(0, 0, 30, 30), Rect2(30, 0, 30, 30), Rect2(0, 0, 30, 30), Rect2(30, 0, 30, 30)]
 }
 
 [sub_resource type="Animation" id="Animation_62g6r"]
@@ -86,6 +124,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [Vector2i(1, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 30, 30)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8ukus"]
 _data = {
@@ -95,7 +145,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m12yh"]
-size = Vector2(160, 82)
+size = Vector2(70, 85)
 
 [node name="EnemyBase" type="CharacterBody2D"]
 collision_layer = 17
@@ -133,9 +183,20 @@ scale = Vector2(1, 0.5)
 collision_mask = 9
 
 [node name="PlayerDetectColl" type="CollisionShape2D" parent="PlayerDetect"]
-position = Vector2(1, -30)
+position = Vector2(-44, -31.5)
 shape = SubResource("RectangleShape2D_m12yh")
 debug_color = Color(0.298039, 0.627451, 0, 0.0784314)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-30, -4)
+texture = ExtResource("3_3ndvk")
+region_enabled = true
+region_rect = Rect2(0, 0, 30, 30)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-30, -2)
+stream = ExtResource("4_2lrwo")
 
 [connection signal="body_entered" from="AttackHitbox" to="." method="_on_HitBox_body_entered"]
 [connection signal="body_entered" from="PlayerDetect" to="." method="_on_PlayerDetect_body_entered"]

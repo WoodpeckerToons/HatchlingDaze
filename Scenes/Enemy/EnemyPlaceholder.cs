@@ -62,14 +62,14 @@ public partial class EnemyPlaceholder : CharacterBody2D
     {
         if (player == null) return;
 
-        if (player.GetNode<CharacterBody2D>(".").Position.X > Position.X)
+        /*if (player.GetNode<CharacterBody2D>(".").Position.X > Position.X)
         {
             Scale = new Vector2(-1, 1);
         }
         else if(player.GetNode<CharacterBody2D>(".").Position.X < Position.X)
         {
             Scale = new Vector2(1, 1);
-        }
+        }*/
     }
 
     private void Hit(Node body)

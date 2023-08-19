@@ -77,6 +77,7 @@ libraries = {
 }
 
 [node name="ControllerSprite" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(1, 1, 1, 0.498039)
 position = Vector2(338, 42)
 texture = ExtResource("3_1fui5")
