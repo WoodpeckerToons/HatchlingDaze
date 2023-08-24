@@ -4,6 +4,7 @@ using System;
 public partial class EnemyPlaceholder : CharacterBody2D
 {
     private Node player;
+    private bool disarmed;
 
     public override void _Ready()
     {
@@ -74,7 +75,29 @@ public partial class EnemyPlaceholder : CharacterBody2D
 
     private void Hit(Node body)
     {
+        if (!disarmed)
+        {
+            if (body.GetNode<CharacterBody2D>(".").Position.X > Position.X && Scale.X == 1)
+            {
+                CallDeferred("SpawnWeapon");
+            }
+            else if (body.GetNode<CharacterBody2D>(".").Position.X < Position.X && Scale.X == -1)
+            {
+                CallDeferred("SpawnWeapon");
+            }
+
+        }
+
         GD.Print($"{Name} has been hit!!!");
         GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
+    }
+
+    private void SpawnWeapon()
+    {
+        PackedScene weapon = ResourceLoader.Load<PackedScene>("res://Scenes/Weapons/weapon_drop.tscn");
+        Node newWeapon = (Node)weapon.Instantiate();
+        GetTree().Root.GetChild(0).AddChild(newWeapon);
+        newWeapon.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X + 20 * -Scale.X, Position.Y - 40f);
+        disarmed = true;
     }
 }

@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://jefcqqshi230" path="res://SoundEffects/watch_out.wav" id="4_2lrwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kefa"]
-size = Vector2(20, 41)
+size = Vector2(11, 41)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vx48u"]
 size = Vector2(37, 32)
@@ -152,8 +152,12 @@ collision_layer = 17
 collision_mask = 17
 script = ExtResource("1_fkn57")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -10.5)
+[node name="HurtboxFront" type="CollisionShape2D" parent="."]
+position = Vector2(-5.5, -10.5)
+shape = SubResource("RectangleShape2D_1kefa")
+
+[node name="HurtboxBack" type="CollisionShape2D" parent="."]
+position = Vector2(5, -10.5)
 shape = SubResource("RectangleShape2D_1kefa")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
