@@ -86,10 +86,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39),
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.0902215, 0.12, 0.150222, 0.18, 0.21, 0.240222, 0.27, 0.300222, 0.33, 0.360222, 0.39),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [6, 22, 6, 22, 6, 22, 6, 6, 22, 6, 22, 6, 22, 6]
+"values": [6, 23, 6, 23, 6, 23, 6, 6, 23, 6, 23, 6, 23, 6]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -183,7 +183,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.03),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2i(0, 7), Vector2i(0, 8)]
+"values": [Vector2i(0, 7), Vector2i(1, 7)]
 }
 
 [sub_resource type="Animation" id="Animation_j588y"]
