@@ -15,7 +15,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
 	{
-        if(player != null)
+        if(player != null && !disarmed)
         {
             GetNode<AnimationPlayer>("AnimationPlayer").Play("Attack");
         }
@@ -75,6 +75,17 @@ public partial class EnemyPlaceholder : CharacterBody2D
 
     private void Hit(Node body)
     {
+        GD.Print($"{Name} has been hit!!!");
+        if (disarmed)
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
+        }
+        else
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
+        }
+
+
         if (!disarmed)
         {
             if (body.GetNode<CharacterBody2D>(".").Position.X > Position.X && Scale.X == 1)
@@ -85,11 +96,8 @@ public partial class EnemyPlaceholder : CharacterBody2D
             {
                 CallDeferred("SpawnWeapon");
             }
-
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
         }
-
-        GD.Print($"{Name} has been hit!!!");
-        GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
     }
 
     private void SpawnWeapon()
