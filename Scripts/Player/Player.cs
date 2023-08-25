@@ -172,18 +172,18 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			if (!isSliding && !sitting)
 			{
-                PlaySound(sittingSound);
-            }
+				PlaySound(sittingSound);
+			}
 			isSliding = true;
 			return;
 		}
 
 		if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
 		{
-            cancelSliding = false;
-        }
+			cancelSliding = false;
+		}
 
-        if (sitting && GetSlopeAngle() != 0)
+		if (sitting && GetSlopeAngle() != 0)
 		{
 			sitting = false;
 			isSliding = true;
@@ -544,10 +544,10 @@ public partial class Player : CharacterBody2D
 				}
 				if (Input.IsActionPressed(INPUT_UP))
 				{
-                    cancelSliding = true;
-                }
+					cancelSliding = true;
+				}
 
-                isSliding = false;
+				isSliding = false;
 				keepMomentum = false;
 				canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
@@ -577,7 +577,7 @@ public partial class Player : CharacterBody2D
 			}
 			else if (velocity.X == 0)
 			{
-                direction.X = input.X;
+				direction.X = input.X;
 			}
 			return;
 		}
@@ -661,7 +661,7 @@ public partial class Player : CharacterBody2D
 			  cancelSliding = false;
 			  velocity.Y = JumpVelocity;
 			  PlaySound(jumpSound);
-            }
+			}
 			if (!IsOnFloor() && doubleJump)
 			{
 				PlaySound(doubleJumpSound);
@@ -751,14 +751,14 @@ public partial class Player : CharacterBody2D
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
 					animationPlayer.Play("GroundPoundEnd_EnemyHit");
-                }
+				}
 
 				if(velocity.Y == 0)
 				{
 					sitting = true;
 				}
 
-                if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit)
+				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit)
 				{
 					if (keepBackAnim)
 					{
@@ -777,35 +777,35 @@ public partial class Player : CharacterBody2D
 				keepBackAnim = false;
 			}
 
-            if (!sitting)
-            {
-                if (direction.X != 0)
-                {
-                    animationPlayer.Play("Run");
-                }
-                else
-                {
-                    animationPlayer.Play("Idle");
-                }
+			if (!sitting)
+			{
+				if (direction.X != 0)
+				{
+					animationPlayer.Play("Run");
+				}
+				else
+				{
+					animationPlayer.Play("Idle");
+				}
 
-                if (Input.IsActionJustPressed(INPUT_JUMP))
-                {
-                    animationPlayer.Play("Jump");
-                }
-            }
-        }
+				if (Input.IsActionJustPressed(INPUT_JUMP))
+				{
+					animationPlayer.Play("Jump");
+				}
+			}
+		}
 		else
 		{
 			if (keepMomentum) //&& direction.Y > 0
-            {
+			{
 				if(!sprite.FlipH && velocity.X < 0 || sprite.FlipH && velocity.X > 0)
 				{
-                    animationPlayer.Play("Fall_Back");
-                }
+					animationPlayer.Play("Fall_Back");
+				}
 				else
 				{
-                    animationPlayer.Play("Fall");
-                }
+					animationPlayer.Play("Fall");
+				}
 			}
 			else
 			{
