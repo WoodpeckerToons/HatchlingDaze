@@ -57,7 +57,7 @@ public partial class Player : CharacterBody2D
 	private bool canGroundPound;
 	[Export]private bool sitting;
 	[Export]private bool sittingAnim;
-    [Export]private bool slidingAnim;
+	[Export]private bool slidingAnim;
 	private bool isRolling;
 	private bool guarding;
 	private bool attack;
@@ -184,7 +184,7 @@ public partial class Player : CharacterBody2D
 			}
 			isSliding = true;
 			slidingAnim = true;
-            return;
+			return;
 		}
 
 		if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
@@ -350,8 +350,8 @@ public partial class Player : CharacterBody2D
 		{
 			keepMomentum = true;
 			canGroundPound = true;
-            slidingAnim = false;
-            isSliding = false;
+			slidingAnim = false;
+			isSliding = false;
 			return;
 		}
 
@@ -360,8 +360,8 @@ public partial class Player : CharacterBody2D
 			Jump();
 			MoveAndSlide();
 			isSliding = false;
-            slidingAnim = false;
-            PlaySound(jumpSound);
+			slidingAnim = false;
+			PlaySound(jumpSound);
 			keepMomentum = true;
 		}
 
@@ -559,7 +559,7 @@ public partial class Player : CharacterBody2D
 				}
 
 				isSliding = false;
-                keepMomentum = false;
+				keepMomentum = false;
 				canGroundPound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
 			}
@@ -776,12 +776,12 @@ public partial class Player : CharacterBody2D
 						animationPlayer.Play("Slide_Flat_Back_Stop");
 					}else if (slidingAnim)
 					{
-                        animationPlayer.Play("Slide_Flat");
-                    }
+						animationPlayer.Play("Slide_Flat");
+					}
 					else if (groundPoundEnd)
 					{
-                        animationPlayer.Play("GroundPoundEnd");
-                    }
+						animationPlayer.Play("GroundPoundEnd");
+					}
 					else
 					{
 						animationPlayer.Play("Sit");
@@ -792,9 +792,9 @@ public partial class Player : CharacterBody2D
 			else
 			{
 				sitting = false;
-                sittingAnim = false;
-                slidingAnim = false;
-                groundPoundEnemyHit = false;
+				sittingAnim = false;
+				slidingAnim = false;
+				groundPoundEnemyHit = false;
 				keepBackAnim = false;
 			}
 
