@@ -167,9 +167,9 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
 		{
-			//direction.X = 0;
-			//velocity.X = velocity.X * 0.5f;
-			//Velocity = velocity;
+			direction.X = 0;
+			velocity.X = velocity.X * 0.25f;
+			Velocity = velocity;
 			if (!isSliding && !sitting)
 			{
 				PlaySound(sittingSound);
