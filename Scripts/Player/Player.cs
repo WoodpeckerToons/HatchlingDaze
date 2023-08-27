@@ -55,6 +55,7 @@ public partial class Player : CharacterBody2D
 	private float ladderPosX;
 	private bool canGroundPound;
 	[Export]private bool sitting;
+	[Export]private bool sittingAnim;
 	private bool isRolling;
 	private bool guarding;
 	private bool attack;
@@ -758,7 +759,7 @@ public partial class Player : CharacterBody2D
 					sitting = true;
 				}
 
-				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit)
+				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit && !sittingAnim)
 				{
 					if (keepBackAnim)
 					{
@@ -766,14 +767,16 @@ public partial class Player : CharacterBody2D
 					}
 					else
 					{
-						animationPlayer.Play("Slide_Flat");
+						animationPlayer.Play("Sit");
 					}
+					sittingAnim = true;
 				}
 			}
 			else
 			{
 				sitting = false;
-				groundPoundEnemyHit = false;
+                sittingAnim = false;
+                groundPoundEnemyHit = false;
 				keepBackAnim = false;
 			}
 

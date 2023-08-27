@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=40 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -286,10 +286,10 @@ tracks/0/path = NodePath("Sprite2D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(3, 1), Vector2i(0, 2), Vector2i(3, 1)]
+"values": [Vector2i(3, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_dsxvy"]
@@ -442,6 +442,21 @@ tracks/0/keys = {
 "values": [Vector2i(2, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_wh7ic"]
+resource_name = "Sit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2i(3, 1), Vector2i(0, 2), Vector2i(3, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -456,6 +471,7 @@ _data = {
 "RESET": SubResource("Animation_tnrpk"),
 "Roll": SubResource("Animation_rkdlb"),
 "Run": SubResource("Animation_j6sje"),
+"Sit": SubResource("Animation_wh7ic"),
 "Slide_Flat": SubResource("Animation_pyeok"),
 "Slide_Flat_Back": SubResource("Animation_dsxvy"),
 "Slide_Flat_Back_Stop": SubResource("Animation_8kt5r"),
