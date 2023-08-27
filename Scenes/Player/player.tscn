@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=41 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cn371je8doxu4" path="res://Sprites/Particles/Slide_Dust.png" id="4_luqvh"]
 [ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="5_3i2lq"]
 [ext_resource type="AudioStream" uid="uid://bliqciioo6gey" path="res://SoundEffects/snicker.mp3" id="6_iw8h0"]
+[ext_resource type="AudioStream" uid="uid://1p2uulpu5quu" path="res://SoundEffects/guard.wav" id="6_u5lyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(12.6667, 47.5)
@@ -510,6 +511,7 @@ doubleJumpSound = ExtResource("3_04bu5")
 groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
 snickerSound = ExtResource("6_iw8h0")
+guardingSound = ExtResource("6_u5lyg")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
 position = Vector2(0.499999, -0.75)

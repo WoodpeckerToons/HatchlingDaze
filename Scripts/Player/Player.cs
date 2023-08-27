@@ -29,6 +29,7 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream groundPoundEndSound;
 	[Export] AudioStream sittingSound;
 	[Export] AudioStream snickerSound;
+	[Export] AudioStream guardingSound;
 
 	private bool doubleJump;
 	private bool onLadder;
@@ -45,7 +46,7 @@ public partial class Player : CharacterBody2D
 
 	private bool groundPoundHit;
 	private bool groundPound;
-	private bool groundPoundEnd;
+	[Export]private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
 
@@ -132,6 +133,10 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
+			if (!guarding)
+			{
+				PlaySound(guardingSound);
+			}
 			guarding = true;
 			isSliding = false;
 		}
@@ -765,6 +770,10 @@ public partial class Player : CharacterBody2D
 					{
 						animationPlayer.Play("Slide_Flat_Back_Stop");
 					}
+					else if (groundPoundEnd)
+					{
+                        animationPlayer.Play("GroundPoundEnd");
+                    }
 					else
 					{
 						animationPlayer.Play("Sit");
