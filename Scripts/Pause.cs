@@ -9,7 +9,8 @@ public partial class Pause : CanvasLayer
     private const string INPUT_UP = "Up";
     private const string INPUT_DOWN = "Down";
     private const string INPUT_JUMP = "Jump";
-    private const string INPUT_GUARD = "Guard";
+    private const string INPUT_GUARD = "Guard1";
+    private const string INPUT_GUARD_SECONDARY = "Guard2";
     private const string INPUT_ATTACK = "Attack";
     private const string INPUT_DEBUG1 = "Debug1";
     private const string INPUT_DEBUG2 = "Debug2";
@@ -22,8 +23,13 @@ public partial class Pause : CanvasLayer
     [Export] private Sprite2D rightPressed;
     [Export] private Sprite2D downPressed;
     [Export] private Sprite2D aPressed;
+    [Export] private Sprite2D bPressed;
     [Export] private Sprite2D xPressed;
+    [Export] private Sprite2D yPressed;
+    [Export] private Sprite2D selectPressed;
+    [Export] private Sprite2D startPressed;
     [Export] private Sprite2D lShoulderPressed;
+    [Export] private Sprite2D rShoulderPressed;
 
 
     public override void _PhysicsProcess(double delta)
@@ -94,6 +100,33 @@ public partial class Pause : CanvasLayer
             else if (Input.IsActionJustReleased(INPUT_GUARD))
             {
                 lShoulderPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_GUARD_SECONDARY))
+            {
+                rShoulderPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_GUARD_SECONDARY))
+            {
+                rShoulderPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_DEBUG1))
+            {
+                selectPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_DEBUG1))
+            {
+                selectPressed.Hide();
+            }
+
+            if (Input.IsActionJustPressed(INPUT_PAUSE))
+            {
+                startPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_PAUSE))
+            {
+                startPressed.Hide();
             }
 
         }

@@ -9,7 +9,8 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_UP = "Up";
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
-	private const string INPUT_GUARD = "Guard";
+	private const string INPUT_GUARD = "Guard1";
+	private const string INPUT_GUARD_SECONDARY = "Guard2";
 	private const string INPUT_ATTACK = "Attack";
 	[Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
@@ -132,7 +133,7 @@ public partial class Player : CharacterBody2D
 			Guarding(delta);
 		}
 
-		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
+		if ((Input.IsActionPressed(INPUT_GUARD) || Input.IsActionPressed(INPUT_GUARD_SECONDARY)) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
 			if (!guarding)
 			{
@@ -142,7 +143,7 @@ public partial class Player : CharacterBody2D
 			isSliding = false;
 			slidingAnim = false;
 		}
-		else if(!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
+		else if((!Input.IsActionPressed(INPUT_GUARD) || !Input.IsActionPressed(INPUT_GUARD_SECONDARY)) && !isRolling)
 		{
 			if (guarding)
 			{

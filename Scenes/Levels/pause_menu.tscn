@@ -35,7 +35,7 @@ _data = {
 "DebugFrame": SubResource("Animation_ca6so")
 }
 
-[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "xPressed", "lShoulderPressed")]
+[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "bPressed", "xPressed", "yPressed", "selectPressed", "startPressed", "lShoulderPressed", "rShoulderPressed")]
 process_mode = 3
 layer = 99
 script = ExtResource("1_jdcu6")
@@ -45,8 +45,13 @@ upPressed = NodePath("ControllerSprite/Buttons_Arrow/Up")
 rightPressed = NodePath("ControllerSprite/Buttons_Arrow/Right")
 downPressed = NodePath("ControllerSprite/Buttons_Arrow/Down")
 aPressed = NodePath("ControllerSprite/Buttons_ABXY/A")
+bPressed = NodePath("ControllerSprite/Buttons_ABXY/B")
 xPressed = NodePath("ControllerSprite/Buttons_ABXY/X")
+yPressed = NodePath("ControllerSprite/Buttons_ABXY/Y")
+selectPressed = NodePath("ControllerSprite/Select/Select_Pressed")
+startPressed = NodePath("ControllerSprite/Start/Start_Pressed")
 lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
+rShoulderPressed = NodePath("ControllerSprite/RShoulder/RShoulder_Pressed")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
@@ -175,3 +180,28 @@ visible = false
 texture = ExtResource("3_1fui5")
 region_enabled = true
 region_rect = Rect2(224, 16, 8, 8)
+
+[node name="Start" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(3, 12)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(142, 95, 5, 3)
+
+[node name="Start_Pressed" type="Sprite2D" parent="ControllerSprite/Start"]
+visible = false
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(107, 99, 11, 10)
+
+[node name="Select" type="Sprite2D" parent="ControllerSprite"]
+position = Vector2(3, 12)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(142, 95, 5, 3)
+
+[node name="Select_Pressed" type="Sprite2D" parent="ControllerSprite/Select"]
+visible = false
+position = Vector2(-10, 0)
+texture = ExtResource("3_1fui5")
+region_enabled = true
+region_rect = Rect2(107, 99, 11, 10)
