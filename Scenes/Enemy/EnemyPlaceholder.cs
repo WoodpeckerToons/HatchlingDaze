@@ -51,7 +51,14 @@ public partial class EnemyPlaceholder : CharacterBody2D
     private void DisableHitbox()
     {
         GetNode<Area2D>("AttackHitbox").Monitoring = false;
-        GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
+        if (disarmed)
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
+        }
+        else
+        {
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
+        }
     }
 
     private void EnableHitbox()

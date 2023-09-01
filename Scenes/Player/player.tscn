@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=43 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -20,7 +20,6 @@ size = Vector2(10, 47.6269)
 [sub_resource type="Animation" id="Animation_ryhyp"]
 resource_name = "Attack"
 length = 0.6
-step = 0.01
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -28,9 +27,12 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.6),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [],
+"method": &"PeckAttack"
+}, {
 "args": [],
 "method": &"StopAttack"
 }]
@@ -458,6 +460,39 @@ tracks/0/keys = {
 "values": [Vector2i(3, 3)]
 }
 
+[sub_resource type="Animation" id="Animation_1gmll"]
+resource_name = "Hammer"
+length = 0.6
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"HammerAttack"
+}, {
+"args": [],
+"method": &"StopAttack"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame_coords")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.01),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -467,6 +502,7 @@ _data = {
 "GroundPoundEnd": SubResource("Animation_p4x74"),
 "GroundPoundEnd_EnemyHit": SubResource("Animation_25w4s"),
 "Guard": SubResource("Animation_epxam"),
+"Hammer": SubResource("Animation_1gmll"),
 "Idle": SubResource("Animation_j588y"),
 "Jump": SubResource("Animation_167bu"),
 "RESET": SubResource("Animation_tnrpk"),
@@ -503,6 +539,8 @@ anim_speed_max = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sm8oe"]
 size = Vector2(20, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00ogu"]
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
@@ -512,6 +550,7 @@ groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
 snickerSound = ExtResource("6_iw8h0")
 guardingSound = ExtResource("6_u5lyg")
+equippedWeapon = "None"
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
 position = Vector2(0.499999, -0.75)
@@ -570,6 +609,16 @@ position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_sm8oe")
 debug_color = Color(0, 0.639216, 0.380392, 0.419608)
 
+[node name="DroppedItemDetect" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+
+[node name="DroppedItemDetectColl" type="CollisionShape2D" parent="DroppedItemDetect"]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_00ogu")
+debug_color = Color(0.4, 0.180392, 0.862745, 0.419608)
+
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]
 [connection signal="body_entered" from="AttackHitbox" to="." method="AttackHitbox"]
+[connection signal="body_entered" from="DroppedItemDetect" to="." method="PickUpItems"]
