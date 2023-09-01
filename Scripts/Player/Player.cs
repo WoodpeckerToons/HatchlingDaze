@@ -142,6 +142,8 @@ public partial class Player : CharacterBody2D
 			}
 			guarding = true;
 			isSliding = false;
+			sitting = false;
+			sittingAnim = false;
 			slidingAnim = false;
 		}
 		else if((!Input.IsActionPressed(INPUT_GUARD) || !Input.IsActionPressed(INPUT_GUARD_SECONDARY)) && !isRolling)
