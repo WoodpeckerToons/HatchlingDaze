@@ -249,9 +249,9 @@ public partial class Player : CharacterBody2D
 			animationPlayer.Play("Attack");
 		}
 		else
-        {
-            animationPlayer.Play(equippedWeapon);
-        }
+		{
+			animationPlayer.Play(equippedWeapon);
+		}
 
 		velocity.X = 0;
 		Velocity = velocity;
@@ -262,40 +262,40 @@ public partial class Player : CharacterBody2D
 	{
 
 		GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(0, -7);
-        ((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(20, 8);
+		((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(20, 8);
 
-        if (sprite.FlipH)
-        {
-            GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
-        }
-        else
-        {
-            GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
-        }
+		if (sprite.FlipH)
+		{
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
+		else
+		{
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
 
-        GetNode<Area2D>("AttackHitbox").Monitoring = true;
-    }
+		GetNode<Area2D>("AttackHitbox").Monitoring = true;
+	}
 
-    private void HammerAttack()
-    {
+	private void HammerAttack()
+	{
 
-        GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(0, 17);
-        ((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(20, 15);
+		GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(0, 17);
+		((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(20, 15);
 
-        if (sprite.FlipH)
-        {
-            GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
-        }
-        else
-        {
-            GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
-        }
+		if (sprite.FlipH)
+		{
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
+		else
+		{
+			GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
+		}
 
-        GetNode<Area2D>("AttackHitbox").Monitoring = true;
-    }
+		GetNode<Area2D>("AttackHitbox").Monitoring = true;
+	}
 
 
-    private void Guarding(double delta)
+	private void Guarding(double delta)
 	{
 		if(guardingTime > 0 || isRolling)
 		{
@@ -983,10 +983,10 @@ public partial class Player : CharacterBody2D
 	{
 		if(other.Name == "WeaponDrop")
 		{
-            GD.Print($"You just picked up: {other.Get("weaponName")}");
+			GD.Print($"You just picked up: {other.Get("weaponName")}");
 			equippedWeapon = (string)other.Get("weaponName");
-            other.QueueFree();
-        }
+			other.QueueFree();
+		}
 	}
 	#endregion
 }
