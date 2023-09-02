@@ -144,7 +144,7 @@ public partial class Pause : CanvasLayer
             GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
             GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
             isPause = !isPause;
-            GetNode<ColorRect>("Background").Visible = isPause;
+            GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
             GetTree().Paused = isPause;
         }
 
@@ -152,7 +152,7 @@ public partial class Pause : CanvasLayer
         {
             if (Input.IsActionJustPressed(INPUT_DEBUG1))
             {
-                GetNode<ColorRect>("Background").Visible = !GetNode<ColorRect>("Background").Visible;
+               GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<ColorRect>("Background").Visible;
             }
             else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<ColorRect>("Background").Visible)
             {

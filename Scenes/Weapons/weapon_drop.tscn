@@ -65,7 +65,6 @@ scale = Vector2(0.75, 0.75)
 collision_layer = 32
 collision_mask = 32
 script = ExtResource("1_qslj5")
-weaponName = "Hammer"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 13)
