@@ -1,9 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=8 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
 [ext_resource type="Texture2D" uid="uid://h00vam768x5w" path="res://Sprites/controller.png" id="3_1fui5"]
-[ext_resource type="Texture2D" uid="uid://bxqolu35nasrv" path="res://Sprites/Weapons/Hammer.png" id="3_u8qyi"]
 
 [sub_resource type="FontVariation" id="FontVariation_iow7y"]
 
@@ -53,7 +52,6 @@ selectPressed = NodePath("ControllerSprite/Select/Select_Pressed")
 startPressed = NodePath("ControllerSprite/Start/Start_Pressed")
 lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
 rShoulderPressed = NodePath("ControllerSprite/RShoulder/RShoulder_Pressed")
-hammerImage = ExtResource("3_u8qyi")
 weaponBox = NodePath("Control/TextureRect")
 
 [node name="Control" type="Control" parent="."]
