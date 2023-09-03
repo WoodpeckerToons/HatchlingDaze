@@ -261,17 +261,19 @@ public partial class Player : CharacterBody2D
 	private void PeckAttack()
 	{
 
-		GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(0, -7);
-		((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(20, 8);
+		GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(0, 1);
+		((RectangleShape2D)GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Shape).Size = new Vector2(23, 8);
 
 		if (sprite.FlipH)
 		{
 			GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
+            GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(-1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
 		}
 		else
 		{
 			GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
-		}
+            GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
+        }
 
 		GetNode<Area2D>("AttackHitbox").Monitoring = true;
 	}
