@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=45 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="5_3i2lq"]
 [ext_resource type="AudioStream" uid="uid://bliqciioo6gey" path="res://SoundEffects/snicker.mp3" id="6_iw8h0"]
 [ext_resource type="AudioStream" uid="uid://1p2uulpu5quu" path="res://SoundEffects/guard.wav" id="6_u5lyg"]
+[ext_resource type="AudioStream" uid="uid://qluda2v7cwaf" path="res://SoundEffects/ladder bump.wav" id="7_ts6gg"]
+[ext_resource type="AudioStream" uid="uid://cf2pw12y4n84h" path="res://SoundEffects/peck.wav" id="8_mchmr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(12.6667, 47.5)
@@ -49,6 +51,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [Vector2i(3, 6)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("8_mchmr")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_bf62a"]
 resource_name = "Fall"
@@ -550,6 +567,7 @@ groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
 snickerSound = ExtResource("6_iw8h0")
 guardingSound = ExtResource("6_u5lyg")
+ladderEndSound = ExtResource("7_ts6gg")
 equippedWeapon = "None"
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
@@ -592,20 +610,19 @@ process_material = SubResource("ParticleProcessMaterial_m34nh")
 texture = ExtResource("4_luqvh")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("3_04bu5")
 
 [node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_3i2lq")
 bus = &"Slide sfx"
 
 [node name="AttackHitbox" type="Area2D" parent="."]
-position = Vector2(-20, 0)
+position = Vector2(20, 0)
 collision_layer = 0
 collision_mask = 16
 monitoring = false
 
 [node name="AttackCollision" type="CollisionShape2D" parent="AttackHitbox"]
-position = Vector2(-1.5, 1)
+position = Vector2(1.5, 1)
 shape = SubResource("RectangleShape2D_sm8oe")
 debug_color = Color(0, 0.639216, 0.380392, 0.419608)
 

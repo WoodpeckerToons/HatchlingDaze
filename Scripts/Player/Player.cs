@@ -31,10 +31,12 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream sittingSound;
 	[Export] AudioStream snickerSound;
 	[Export] AudioStream guardingSound;
+	[Export] AudioStream ladderEndSound;
 
 	private bool doubleJump;
 	private bool onLadder;
 	private bool ladderClimb;
+	[Export]private bool ladderClimbEnd;
 	[Export]private bool isSliding;
 	[Export]private bool cancelSliding;
 	[Export]private bool slideAfterJump;
@@ -730,7 +732,12 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if(direction.Y != 0)
+        if (direction.Y > 0 && onLadder && !ladderClimbEnd)
+        {
+            ladderClimbEnd = true;
+        }
+
+        if (direction.Y != 0)
 		{
 			if(direction.Y > 0 && IsOnFloor())
 			{
@@ -797,7 +804,11 @@ public partial class Player : CharacterBody2D
 				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0)
 				{
 					PlaySound(sittingSound);
-				}
+				}else if (ladderClimbEnd)
+				{
+                    PlaySound(ladderEndSound);
+					ladderClimbEnd = false;
+                }
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
@@ -900,7 +911,8 @@ public partial class Player : CharacterBody2D
 	{
 		onLadder = false;
 		ladderClimb = false;
-		gravityModifier = 1;
+        ladderClimbEnd = false;
+        gravityModifier = 1;
 	}
 
 	private void GroundPound()
