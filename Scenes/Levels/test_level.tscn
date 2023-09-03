@@ -94,6 +94,7 @@ tile_size = Vector2i(32, 32)
 
 [node name="Player" parent="." instance=ExtResource("1_1xo6h")]
 position = Vector2(79, 326)
+ladderEndSound = null
 
 [node name="LadderEnd" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)
@@ -112,7 +113,6 @@ layer_0/tile_data = PackedInt32Array(655367, 131072, 0, 589831, 131072, 0, 52429
 
 [node name="EnemyBase" parent="." instance=ExtResource("6_s3ktn")]
 position = Vector2(366, 342)
-weaponDropName = "Hammer"
 
 [node name="BlockBreakable" parent="." instance=ExtResource("6_k26xg")]
 position = Vector2(160, 321)

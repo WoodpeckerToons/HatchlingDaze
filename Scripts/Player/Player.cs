@@ -277,13 +277,13 @@ public partial class Player : CharacterBody2D
 		if (sprite.FlipH)
 		{
 			GetNode<Area2D>("AttackHitbox").Position = new Vector2(-20, GetNode<Area2D>("AttackHitbox").Position.Y);
-            GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(-1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
+			GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(-1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
 		}
 		else
 		{
 			GetNode<Area2D>("AttackHitbox").Position = new Vector2(20, GetNode<Area2D>("AttackHitbox").Position.Y);
-            GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
-        }
+			GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position = new Vector2(1.5f, GetNode<Area2D>("AttackHitbox").GetNode<CollisionShape2D>("AttackCollision").Position.Y);
+		}
 
 		GetNode<Area2D>("AttackHitbox").Monitoring = true;
 	}
@@ -740,12 +740,12 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-        if (direction.Y > 0 && onLadder && !ladderClimbEnd)
-        {
-            ladderClimbEnd = true;
-        }
+		if (direction.Y > 0 && onLadder && !ladderClimbEnd)
+		{
+			ladderClimbEnd = true;
+		}
 
-        if (direction.Y != 0)
+		if (direction.Y != 0)
 		{
 			if(direction.Y > 0 && IsOnFloor())
 			{
@@ -814,9 +814,9 @@ public partial class Player : CharacterBody2D
 					PlaySound(sittingSound);
 				}else if (ladderClimbEnd)
 				{
-                    PlaySound(ladderEndSound);
+					PlaySound(ladderEndSound);
 					ladderClimbEnd = false;
-                }
+				}
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
@@ -919,8 +919,8 @@ public partial class Player : CharacterBody2D
 	{
 		onLadder = false;
 		ladderClimb = false;
-        ladderClimbEnd = false;
-        gravityModifier = 1;
+		ladderClimbEnd = false;
+		gravityModifier = 1;
 	}
 
 	private void GroundPound()
@@ -1005,28 +1005,28 @@ public partial class Player : CharacterBody2D
 	{
 		string itemName = other.Name;
 
-        if (itemName.StartsWith("WeaponDrop"))
+		if (itemName.StartsWith("WeaponDrop"))
 		{
 			weaponToPickUp = other;
-        }
+		}
 	}
 
 	private void OnWeaponExit(Node other)
 	{
-        string itemName = other.Name;
+		string itemName = other.Name;
 
-        if (itemName.StartsWith("WeaponDrop"))
-        {
-            weaponToPickUp = null;
-        }
-    }
+		if (itemName.StartsWith("WeaponDrop"))
+		{
+			weaponToPickUp = null;
+		}
+	}
 
 	private void PickUpWeapon()
 	{
-        GD.Print($"You just picked up: {(string)weaponToPickUp.Get("weaponName")}");
+		GD.Print($"You just picked up: {(string)weaponToPickUp.Get("weaponName")}");
 		equippedWeapon = (string)weaponToPickUp.Get("weaponName");
 		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
-        weaponToPickUp.QueueFree();
-    }
+		weaponToPickUp.QueueFree();
+	}
 	#endregion
 }

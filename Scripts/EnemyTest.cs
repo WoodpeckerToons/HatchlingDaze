@@ -109,26 +109,26 @@ public partial class EnemyTest : CharacterBody2D
 		switch ((string)body.Get("equippedWeapon"))
 		{
 			case "None":
-                resetTimer = 0;
-                body.Call("PlaySound", stompSound);
-                CallDeferred("DisableCollision");
-                CallDeferred("EnableStompColl");
-                GetNode<AnimationPlayer>("AnimationPlayer").Play("Stomp");
-                timeToReset = stompResetTime;
-                resetTest = true;
-                break;
-            case "Hammer":
-                resetTimer = 0;
-                body.Set("groundPoundHit", true);
-                body.Set("groundPoundEnemyHit", true);
-                body.Call("PlaySound", squishpSound);
-                CallDeferred("DisableCollision");
-                CallDeferred("EnableSquishColl");
-                GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
-                timeToReset = squishResetTime;
-                resetTest = true;
-                break;
-            default:
+				resetTimer = 0;
+				body.Call("PlaySound", stompSound);
+				CallDeferred("DisableCollision");
+				CallDeferred("EnableStompColl");
+				GetNode<AnimationPlayer>("AnimationPlayer").Play("Stomp");
+				timeToReset = stompResetTime;
+				resetTest = true;
+				break;
+			case "Hammer":
+				resetTimer = 0;
+				body.Set("groundPoundHit", true);
+				body.Set("groundPoundEnemyHit", true);
+				body.Call("PlaySound", squishpSound);
+				CallDeferred("DisableCollision");
+				CallDeferred("EnableSquishColl");
+				GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
+				timeToReset = squishResetTime;
+				resetTest = true;
+				break;
+			default:
 				break;
 		}
 
