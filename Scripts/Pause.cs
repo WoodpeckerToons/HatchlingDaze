@@ -9,6 +9,7 @@ public partial class Pause : CanvasLayer
     private const string INPUT_UP = "Up";
     private const string INPUT_DOWN = "Down";
     private const string INPUT_JUMP = "Jump";
+    private const string INPUT_PICKUP = "Pickup";
     private const string INPUT_GUARD = "Guard1";
     private const string INPUT_GUARD_SECONDARY = "Guard2";
     private const string INPUT_ATTACK = "Attack";
@@ -30,6 +31,8 @@ public partial class Pause : CanvasLayer
     [Export] private Sprite2D startPressed;
     [Export] private Sprite2D lShoulderPressed;
     [Export] private Sprite2D rShoulderPressed;
+
+    [Export] private TextureRect weaponBox;
 
 
     public override void _PhysicsProcess(double delta)
@@ -129,6 +132,15 @@ public partial class Pause : CanvasLayer
                 startPressed.Hide();
             }
 
+            if (Input.IsActionJustPressed(INPUT_PICKUP))
+            {
+                bPressed.Show();
+            }
+            else if (Input.IsActionJustReleased(INPUT_PICKUP))
+            {
+                bPressed.Hide();
+            }
+
         }
         else
         {
@@ -136,6 +148,10 @@ public partial class Pause : CanvasLayer
         }
     }
 
+    public void SetWeaponBox(string weapon)
+    {
+        weaponBox.Texture = (Texture2D)GD.Load($"res://Sprites/Weapons/{weapon}.png");
+    }
 
     public override void _Input(InputEvent @event)
     {

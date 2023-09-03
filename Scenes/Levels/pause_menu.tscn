@@ -36,7 +36,7 @@ _data = {
 "DebugFrame": SubResource("Animation_ca6so")
 }
 
-[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "bPressed", "xPressed", "yPressed", "selectPressed", "startPressed", "lShoulderPressed", "rShoulderPressed")]
+[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "bPressed", "xPressed", "yPressed", "selectPressed", "startPressed", "lShoulderPressed", "rShoulderPressed", "weaponBox")]
 process_mode = 3
 layer = 99
 script = ExtResource("1_jdcu6")
@@ -53,6 +53,8 @@ selectPressed = NodePath("ControllerSprite/Select/Select_Pressed")
 startPressed = NodePath("ControllerSprite/Start/Start_Pressed")
 lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
 rShoulderPressed = NodePath("ControllerSprite/RShoulder/RShoulder_Pressed")
+hammerImage = ExtResource("3_u8qyi")
+weaponBox = NodePath("Control/TextureRect")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -93,7 +95,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-texture = ExtResource("3_u8qyi")
+expand_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 

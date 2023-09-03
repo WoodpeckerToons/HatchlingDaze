@@ -5,6 +5,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
 {
     private Node player;
     private bool disarmed;
+    [Export] private string weaponDropName;
 
     public override void _Ready()
     {
@@ -110,6 +111,7 @@ public partial class EnemyPlaceholder : CharacterBody2D
     private void SpawnWeapon()
     {
         PackedScene weapon = ResourceLoader.Load<PackedScene>("res://Scenes/Weapons/weapon_drop.tscn");
+        weapon.Set("weaponName", weaponDropName);
         Node newWeapon = (Node)weapon.Instantiate();
         GetTree().Root.GetChild(0).AddChild(newWeapon);
         newWeapon.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X + 20 * -Scale.X, Position.Y - 40f);

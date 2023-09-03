@@ -9,6 +9,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_UP = "Up";
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
+	private const string INPUT_PICKUP = "Pickup";
 	private const string INPUT_GUARD = "Guard1";
 	private const string INPUT_GUARD_SECONDARY = "Guard2";
 	private const string INPUT_ATTACK = "Attack";
@@ -65,12 +66,14 @@ public partial class Player : CharacterBody2D
 	private bool guarding;
 	private bool attack;
 	[Export] string equippedWeapon;
+	[Export] Node weaponToPickUp;
 	private bool keepBackAnim;
 	private float guardingTime;
 	private float guardingCooldown;
 
 	public override void _Ready()
 	{
+		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
 		FloorConstantSpeed = true;
@@ -86,6 +89,11 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && !attack && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
 			attack = true;
+		}
+
+		if(weaponToPickUp != null && Input.IsActionJustPressed(INPUT_PICKUP))
+		{
+			PickUpWeapon();
 		}
 
 		if (attack)
@@ -995,12 +1003,30 @@ public partial class Player : CharacterBody2D
 
 	private void PickUpItems(Node other)
 	{
-		if(other.Name == "WeaponDrop")
+		string itemName = other.Name;
+
+        if (itemName.StartsWith("WeaponDrop"))
 		{
-			GD.Print($"You just picked up: {other.Get("weaponName")}");
-			equippedWeapon = (string)other.Get("weaponName");
-			other.QueueFree();
-		}
+			weaponToPickUp = other;
+        }
 	}
+
+	private void OnWeaponExit(Node other)
+	{
+        string itemName = other.Name;
+
+        if (itemName.StartsWith("WeaponDrop"))
+        {
+            weaponToPickUp = null;
+        }
+    }
+
+	private void PickUpWeapon()
+	{
+        GD.Print($"You just picked up: {(string)weaponToPickUp.Get("weaponName")}");
+		equippedWeapon = (string)weaponToPickUp.Get("weaponName");
+		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
+        weaponToPickUp.QueueFree();
+    }
 	#endregion
 }
