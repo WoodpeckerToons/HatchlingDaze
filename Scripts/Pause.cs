@@ -168,9 +168,9 @@ public partial class Pause : CanvasLayer
         {
             if (Input.IsActionJustPressed(INPUT_DEBUG1))
             {
-               GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<ColorRect>("Background").Visible;
+               GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<ColorRect>("PauseMenu").Visible;
             }
-            else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<ColorRect>("Background").Visible)
+            else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<ColorRect>("PauseMenu").Visible)
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
             }
