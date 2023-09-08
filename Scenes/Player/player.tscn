@@ -577,10 +577,10 @@ shape = SubResource("RectangleShape2D_qla0o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
-position = Vector2(0, -8)
+position = Vector2(0, -14)
 texture = ExtResource("2_66kmj")
 hframes = 4
-vframes = 7
+vframes = 8
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
