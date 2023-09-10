@@ -571,6 +571,7 @@ ladderEndSound = ExtResource("7_ts6gg")
 equippedWeapon = "None"
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
+z_index = 99
 position = Vector2(0.499999, -0.75)
 scale = Vector2(1.5, 1)
 shape = SubResource("RectangleShape2D_qla0o")
@@ -587,6 +588,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="LadderCollider" type="CollisionShape2D" parent="LadderCheck"]
+z_index = 99
 position = Vector2(2, -1.81343)
 shape = SubResource("RectangleShape2D_s2pi6")
 debug_color = Color(0.870588, 0.133333, 0, 0.419608)
@@ -623,6 +625,7 @@ collision_mask = 16
 monitoring = false
 
 [node name="AttackCollision" type="CollisionShape2D" parent="AttackHitbox"]
+z_index = 99
 position = Vector2(1.5, 1)
 shape = SubResource("RectangleShape2D_sm8oe")
 debug_color = Color(0, 0.639216, 0.380392, 0.419608)
@@ -632,6 +635,7 @@ collision_layer = 0
 collision_mask = 32
 
 [node name="DroppedItemDetectColl" type="CollisionShape2D" parent="DroppedItemDetect"]
+z_index = 99
 position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_00ogu")
 debug_color = Color(0.4, 0.180392, 0.862745, 0.419608)
