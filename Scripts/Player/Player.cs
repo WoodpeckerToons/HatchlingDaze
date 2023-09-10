@@ -64,7 +64,9 @@ public partial class Player : CharacterBody2D
 	[Export]private bool slidingAnim;
 	private bool isRolling;
 	private bool guarding;
-	private bool attack;
+	[Export]private bool attack;
+	[Export]private bool multiAttack;
+	[Export]private int attackPos;
 	[Export] string equippedWeapon;
 	[Export] Node weaponToPickUp;
 	private bool keepBackAnim;
@@ -86,9 +88,17 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 
-		if (Input.IsActionJustPressed(INPUT_ATTACK) && !attack && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
-			attack = true;
+            if (attack)
+            {
+                multiAttack = true;
+            }
+
+            if (!multiAttack)
+			{
+				attack = true;
+			}
 		}
 
 		if(weaponToPickUp != null && Input.IsActionJustPressed(INPUT_PICKUP))
@@ -992,8 +1002,19 @@ public partial class Player : CharacterBody2D
 
 	private void StopAttack()
 	{
-		attack = false;
+        if (multiAttack)
+        {
+            multiAttack = false;
+            attackPos++;
+			Attack();
+        }
+		else
+		{
+			attack = false;
+			attackPos = 0;
+		}
 		GetNode<Area2D>("AttackHitbox").Monitoring = false;
+
 	}
 
 	private void AttackHitbox(Node other)
