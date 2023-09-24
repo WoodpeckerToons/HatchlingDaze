@@ -90,12 +90,12 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
-            if (attack)
-            {
-                multiAttack = true;
-            }
+			if (attack)
+			{
+				multiAttack = true;
+			}
 
-            if (!multiAttack)
+			if (!multiAttack)
 			{
 				attack = true;
 			}
@@ -1002,12 +1002,12 @@ public partial class Player : CharacterBody2D
 
 	private void StopAttack()
 	{
-        if (multiAttack)
-        {
-            multiAttack = false;
-            attackPos++;
+		if (multiAttack)
+		{
+			multiAttack = false;
+			attackPos++;
 			Attack();
-        }
+		}
 		else
 		{
 			attack = false;
