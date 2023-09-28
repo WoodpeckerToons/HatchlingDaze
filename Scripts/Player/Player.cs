@@ -1038,7 +1038,7 @@ public partial class Player : CharacterBody2D
 
 		if (itemName.StartsWith("WeaponDrop"))
 		{
-			weaponToPickUp = null;
+            weaponToPickUp = null;
 		}
 	}
 
@@ -1048,6 +1048,7 @@ public partial class Player : CharacterBody2D
 		equippedWeapon = (string)weaponToPickUp.Get("weaponName");
 		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
 		weaponToPickUp.QueueFree();
-	}
+        weaponToPickUp = null;
+    }
 	#endregion
 }

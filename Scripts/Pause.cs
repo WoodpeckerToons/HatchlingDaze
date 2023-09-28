@@ -146,43 +146,40 @@ public partial class Pause : CanvasLayer
 		{
 			GetNode<Sprite2D>("ControllerSprite").Hide();
 		}
-	}
+
+        if (Input.IsActionJustPressed(INPUT_PAUSE))
+        {
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+            isPause = !isPause;
+            GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+            GetTree().Paused = isPause;
+        }
+
+        if (isPause)
+        {
+            if (Input.IsActionJustPressed(INPUT_DEBUG1))
+            {
+                GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible;
+            }
+            else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible)
+            {
+                GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
+            }
+        }
+        else
+        {
+            if (Input.IsActionJustPressed(INPUT_DEBUG1))
+            {
+                debugInputShow = !debugInputShow;
+            }
+        }
+
+    }
 
 	public void SetWeaponBox(string weapon)
 	{
 		weaponBox.Texture = (Texture2D)GD.Load($"res://Sprites/Weapons/{weapon}.png");
-	}
-
-	public override void _Input(InputEvent @event)
-	{
-		if (Input.IsActionJustPressed(INPUT_PAUSE))
-		{
-			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
-			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
-			isPause = !isPause;
-			GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
-			GetTree().Paused = isPause;
-		}
-
-		if(isPause)
-		{
-			if (Input.IsActionJustPressed(INPUT_DEBUG1))
-			{
-			   GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible;
-			}
-			else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible)
-			{
-				GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
-			}
-		}
-		else
-		{
-			if (Input.IsActionJustPressed(INPUT_DEBUG1))
-			{
-				debugInputShow = !debugInputShow;
-			}
-		}
-
 	}
 
 	private void MoveOneFrame(bool pause)
