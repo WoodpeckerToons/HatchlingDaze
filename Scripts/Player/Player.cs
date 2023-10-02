@@ -135,20 +135,6 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-
-		if(guardingCooldown > 0)
-		{
-			guardingCooldown -= (float)delta;
-		}
-		else
-		{
-			if(guardingCooldown != 0)
-			{
-				guardingTime = 3;
-			}
-			guardingCooldown = 0;
-		}
-
 		if (guarding)
 		{
 			Guarding(delta);
