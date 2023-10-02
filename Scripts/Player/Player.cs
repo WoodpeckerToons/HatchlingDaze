@@ -16,7 +16,7 @@ public partial class Player : CharacterBody2D
 	[Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
-	public float maxSpeed = 250f;
+	[Export] public float maxSpeed = 250f;
 	[Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
