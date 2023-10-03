@@ -72,9 +72,9 @@ public partial class Player : CharacterBody2D
 	private bool keepBackAnim;
 	private float guardingTime;
 	private float guardingCooldown;
-    [Export]public bool turnaround;
+	[Export]public bool turnaround;
 
-    public override void _Ready()
+	public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
@@ -675,7 +675,7 @@ public partial class Player : CharacterBody2D
 				if (velocity.X > 75 && IsOnFloor())
 				{
 					turnaround = true;
-                    velocity.X = 74;
+					velocity.X = 74;
 				}
 				velocity.X -= 10f;
 			}
@@ -795,21 +795,21 @@ public partial class Player : CharacterBody2D
 	{
 		if (!turnaround)
 		{
-            if (direction.X > 0)
-            {
-                sprite.FlipH = false;
-            }
-            else if (direction.X < 0)
-            {
-                sprite.FlipH = true;
-            }
+			if (direction.X > 0)
+			{
+				sprite.FlipH = false;
+			}
+			else if (direction.X < 0)
+			{
+				sprite.FlipH = true;
+			}
 		}
 		
 
 		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
-            animationPlayer.Play("TurnAround");
-        }
+			animationPlayer.Play("TurnAround");
+		}
 
 
 		if (IsOnFloor())
@@ -1053,11 +1053,11 @@ public partial class Player : CharacterBody2D
 		if (sprite.FlipH)
 		{
 			sprite.FlipH = false;
-        }
+		}
 		else
 		{
-            sprite.FlipH = true;
-        }
+			sprite.FlipH = true;
+		}
 	}
 	#endregion
 }
