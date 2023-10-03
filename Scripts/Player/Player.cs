@@ -16,7 +16,9 @@ public partial class Player : CharacterBody2D
 	[Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
 
-	[Export] public float maxSpeed = 250f;
+	public float maxSpeed = 250f;
+	[Export] public float walkSpeed = 200f;
+	[Export] public float runSpeed = 250f;
 	[Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
@@ -73,6 +75,9 @@ public partial class Player : CharacterBody2D
 	private float guardingTime;
 	private float guardingCooldown;
 	[Export]public bool turnaround;
+
+	[Export] private int tapToRun;
+	[Export] private float resetTapToRun;
 
 	public override void _Ready()
 	{
@@ -647,7 +652,9 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		if((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
+		TapToRun(delta);
+
+        if ((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
 		{
 			isSliding = true;
 		}
@@ -661,7 +668,7 @@ public partial class Player : CharacterBody2D
 
 		if (direction.X != 0)
 		{
-			if (direction.X > 0 && velocity.X < maxSpeed)
+			if (direction.X > 0)
 			{
 				if(velocity.X < -75 && IsOnFloor())
 				{
@@ -670,7 +677,7 @@ public partial class Player : CharacterBody2D
 				}
 				velocity.X += 10f;
 			}
-			else if (direction.X < 0 && velocity.X > -maxSpeed)
+			else if (direction.X < 0)
 			{
 				if (velocity.X > 75 && IsOnFloor())
 				{
@@ -679,7 +686,7 @@ public partial class Player : CharacterBody2D
 				}
 				velocity.X -= 10f;
 			}
-
+			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
 			//velocity.X = direction.X * Speed;
 		}else if (direction.X == 0 && !keepMomentum)
 		{
@@ -702,6 +709,63 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 	}
+
+	private void TapToRun(double delta)
+	{
+		if(Input.IsActionJustPressed(INPUT_RIGHT))
+		{
+            if (tapToRun == 0)
+            {
+                resetTapToRun = 1;
+                tapToRun++;
+			}
+            else if(tapToRun == 1)
+            {
+                tapToRun++;
+            }
+        }
+
+
+        if (Input.IsActionJustPressed(INPUT_LEFT))
+        {
+            if (tapToRun == 0)
+            {
+                resetTapToRun = 1;
+                tapToRun++;
+			}
+			else if(tapToRun == 1)
+			{
+                tapToRun++;
+            }
+        }
+
+
+        if (resetTapToRun > 0)
+		{
+			resetTapToRun -= (float)delta;
+        }
+
+		if(resetTapToRun <= 0 && tapToRun == 1)
+		{
+			tapToRun = 0;
+		}
+
+        if (velocity.X == 0 && tapToRun == 2)
+		{
+			tapToRun = 0;
+			resetTapToRun = 0;
+		}
+
+        if (tapToRun < 2)
+        {
+            maxSpeed = walkSpeed;
+        }
+        else
+        {
+            maxSpeed = runSpeed;
+        }
+
+    }
 
 	private void Jump()
 	{
@@ -866,10 +930,13 @@ public partial class Player : CharacterBody2D
 
 			if (!sitting)
 			{
-				if (direction.X != 0 && !turnaround)
+				if (direction.X != 0 && !turnaround && MathF.Abs(Velocity.X) <= 200)
+				{
+					animationPlayer.Play("Walk");
+				}else if (direction.X != 0 && !turnaround && MathF.Abs(Velocity.X) > 200)
 				{
 					animationPlayer.Play("Run");
-				}
+                }
 				else if (direction.X == 0 && !turnaround)
 				{
 					animationPlayer.Play("Idle");
