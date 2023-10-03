@@ -35,6 +35,7 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream snickerSound;
 	[Export] AudioStream guardingSound;
 	[Export] AudioStream ladderEndSound;
+	[Export] AudioStream startRunSound;
 
 	private bool doubleJump;
 	private bool onLadder;
@@ -652,7 +653,10 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		TapToRun(delta);
+		if (IsOnFloor() && !isSliding && !sitting)
+		{
+            TapToRun(delta);
+        }
 
         if ((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
 		{
@@ -719,9 +723,14 @@ public partial class Player : CharacterBody2D
                 resetTapToRun = 1;
                 tapToRun++;
 			}
+            else if (tapToRun == 1 && velocity.X < 0)
+            {
+                resetTapToRun = 1;
+            }
             else if(tapToRun == 1)
             {
                 tapToRun++;
+                PlaySound(startRunSound);
             }
         }
 
@@ -733,14 +742,19 @@ public partial class Player : CharacterBody2D
                 resetTapToRun = 1;
                 tapToRun++;
 			}
+			else if (tapToRun == 1 && velocity.X > 0)
+			{
+				resetTapToRun = 1;
+			}
 			else if(tapToRun == 1)
 			{
                 tapToRun++;
+                PlaySound(startRunSound);
             }
         }
 
 
-        if (resetTapToRun > 0)
+        if (resetTapToRun > 0 && tapToRun == 1)
 		{
 			resetTapToRun -= (float)delta;
         }
@@ -750,7 +764,7 @@ public partial class Player : CharacterBody2D
 			tapToRun = 0;
 		}
 
-        if (velocity.X == 0 && tapToRun == 2)
+        if (Mathf.Abs(velocity.X) <= 30 && direction.X == 0 && tapToRun == 2)
 		{
 			tapToRun = 0;
 			resetTapToRun = 0;
