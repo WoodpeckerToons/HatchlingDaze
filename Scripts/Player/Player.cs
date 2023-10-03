@@ -944,10 +944,10 @@ public partial class Player : CharacterBody2D
 
 			if (!sitting)
 			{
-				if (direction.X != 0 && !turnaround && MathF.Abs(Velocity.X) <= 200)
+				if (direction.X != 0 && !turnaround && tapToRun <= 1)
 				{
 					animationPlayer.Play("Walk");
-				}else if (direction.X != 0 && !turnaround && MathF.Abs(Velocity.X) > 200)
+				}else if (direction.X != 0 && !turnaround && tapToRun == 2)
 				{
 					animationPlayer.Play("Run");
                 }
