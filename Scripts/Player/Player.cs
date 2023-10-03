@@ -72,8 +72,9 @@ public partial class Player : CharacterBody2D
 	private bool keepBackAnim;
 	private float guardingTime;
 	private float guardingCooldown;
+    [Export]public bool turnaround;
 
-	public override void _Ready()
+    public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
@@ -664,6 +665,7 @@ public partial class Player : CharacterBody2D
 			{
 				if(velocity.X < -75 && IsOnFloor())
 				{
+					turnaround = true;
 					velocity.X = -74;
 				}
 				velocity.X += 10f;
@@ -672,7 +674,8 @@ public partial class Player : CharacterBody2D
 			{
 				if (velocity.X > 75 && IsOnFloor())
 				{
-					velocity.X = 74;
+					turnaround = true;
+                    velocity.X = 74;
 				}
 				velocity.X -= 10f;
 			}
@@ -686,7 +689,7 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
 			}
 		}
 
@@ -790,15 +793,23 @@ public partial class Player : CharacterBody2D
 
 	private void Animations()
 	{
+		if (!turnaround)
+		{
+            if (direction.X > 0)
+            {
+                sprite.FlipH = false;
+            }
+            else if (direction.X < 0)
+            {
+                sprite.FlipH = true;
+            }
+		}
+		
 
-		if (direction.X > 0)
+		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
-			sprite.FlipH = false;
-		}
-		else if (direction.X < 0)
-		{
-			sprite.FlipH = true;
-		}
+            animationPlayer.Play("TurnAround");
+        }
 
 
 		if (IsOnFloor())
@@ -855,11 +866,11 @@ public partial class Player : CharacterBody2D
 
 			if (!sitting)
 			{
-				if (direction.X != 0)
+				if (direction.X != 0 && !turnaround)
 				{
 					animationPlayer.Play("Run");
 				}
-				else
+				else if (direction.X == 0 && !turnaround)
 				{
 					animationPlayer.Play("Idle");
 				}
@@ -1035,6 +1046,18 @@ public partial class Player : CharacterBody2D
 		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
 		weaponToPickUp.QueueFree();
 		weaponToPickUp = null;
+	}
+
+	private void TurnPlayerAfterAnim()
+	{
+		if (sprite.FlipH)
+		{
+			sprite.FlipH = false;
+        }
+		else
+		{
+            sprite.FlipH = true;
+        }
 	}
 	#endregion
 }

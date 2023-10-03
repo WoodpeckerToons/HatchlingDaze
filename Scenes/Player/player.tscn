@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=46 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -255,6 +255,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [Vector2i(0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:turnaround")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_167bu"]
 resource_name = "Jump"
@@ -498,6 +510,48 @@ tracks/0/keys = {
 "values": [Vector2i(3, 5)]
 }
 
+[sub_resource type="Animation" id="Animation_omajo"]
+resource_name = "TurnAround"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(0, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:turnaround")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"TurnPlayerAfterAnim"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -524,7 +578,8 @@ _data = {
 "Slope_High_Up": SubResource("Animation_6bg5m"),
 "Slope_Low": SubResource("Animation_2lj63"),
 "Slope_Low_Back": SubResource("Animation_bcjrq"),
-"Slope_Low_Up": SubResource("Animation_xfny1")
+"Slope_Low_Up": SubResource("Animation_xfny1"),
+"TurnAround": SubResource("Animation_omajo")
 }
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_guhad"]
@@ -578,7 +633,7 @@ collision_mask = 2
 
 [node name="LadderCollider" type="CollisionShape2D" parent="LadderCheck"]
 z_index = 99
-position = Vector2(2, -1.81343)
+position = Vector2(0, -1.19209e-07)
 shape = SubResource("RectangleShape2D_s2pi6")
 debug_color = Color(0.870588, 0.133333, 0, 0.419608)
 
