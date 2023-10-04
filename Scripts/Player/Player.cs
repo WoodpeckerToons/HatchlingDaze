@@ -94,9 +94,9 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 
-        FloorConstantSpeed = isSliding;
+		FloorConstantSpeed = isSliding;
 
-        if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
 			if (attack)
 			{
@@ -656,10 +656,10 @@ public partial class Player : CharacterBody2D
 	{
 		if (IsOnFloor() && !isSliding && !sitting)
 		{
-            TapToRun(delta);
-        }
+			TapToRun(delta);
+		}
 
-        if ((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
+		if ((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
 		{
 			isSliding = true;
 		}
@@ -719,29 +719,29 @@ public partial class Player : CharacterBody2D
 	{
 		if(Input.IsActionJustPressed(INPUT_RIGHT))
 		{
-            if (tapToRun == 0)
-            {
-                resetTapToRun = 1;
-                tapToRun++;
+			if (tapToRun == 0)
+			{
+				resetTapToRun = 1;
+				tapToRun++;
 			}
-            else if (tapToRun == 1 && velocity.X < 0)
-            {
-                resetTapToRun = 1;
-            }
-            else if(tapToRun == 1)
-            {
-                tapToRun++;
-                PlaySound(startRunSound);
-            }
-        }
+			else if (tapToRun == 1 && velocity.X < 0)
+			{
+				resetTapToRun = 1;
+			}
+			else if(tapToRun == 1)
+			{
+				tapToRun++;
+				PlaySound(startRunSound);
+			}
+		}
 
 
-        if (Input.IsActionJustPressed(INPUT_LEFT))
-        {
-            if (tapToRun == 0)
-            {
-                resetTapToRun = 1;
-                tapToRun++;
+		if (Input.IsActionJustPressed(INPUT_LEFT))
+		{
+			if (tapToRun == 0)
+			{
+				resetTapToRun = 1;
+				tapToRun++;
 			}
 			else if (tapToRun == 1 && velocity.X > 0)
 			{
@@ -749,38 +749,38 @@ public partial class Player : CharacterBody2D
 			}
 			else if(tapToRun == 1)
 			{
-                tapToRun++;
-                PlaySound(startRunSound);
-            }
-        }
+				tapToRun++;
+				PlaySound(startRunSound);
+			}
+		}
 
 
-        if (resetTapToRun > 0 && tapToRun == 1)
+		if (resetTapToRun > 0 && tapToRun == 1)
 		{
 			resetTapToRun -= (float)delta;
-        }
+		}
 
 		if(resetTapToRun <= 0 && tapToRun == 1)
 		{
 			tapToRun = 0;
 		}
 
-        if (Mathf.Abs(velocity.X) <= 30 && direction.X == 0 && tapToRun == 2)
+		if (Mathf.Abs(velocity.X) <= 30 && direction.X == 0 && tapToRun == 2)
 		{
 			tapToRun = 0;
 			resetTapToRun = 0;
 		}
 
-        if (tapToRun < 2)
-        {
-            maxSpeed = walkSpeed;
-        }
-        else
-        {
-            maxSpeed = runSpeed;
-        }
+		if (tapToRun < 2)
+		{
+			maxSpeed = walkSpeed;
+		}
+		else
+		{
+			maxSpeed = runSpeed;
+		}
 
-    }
+	}
 
 	private void Jump()
 	{
@@ -951,7 +951,7 @@ public partial class Player : CharacterBody2D
 				}else if (direction.X != 0 && !turnaround && tapToRun == 2)
 				{
 					animationPlayer.Play("Run");
-                }
+				}
 				else if (direction.X == 0 && !turnaround)
 				{
 					animationPlayer.Play("Idle");
