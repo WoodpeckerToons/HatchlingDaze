@@ -17,6 +17,8 @@ public partial class Player : CharacterBody2D
 	[Export]private Vector2 direction;
 
 	public float maxSpeed = 250f;
+	[Export] public float walkSpeed = 200f;
+	[Export] public float runSpeed = 250f;
 	[Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
@@ -33,6 +35,7 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream snickerSound;
 	[Export] AudioStream guardingSound;
 	[Export] AudioStream ladderEndSound;
+	[Export] AudioStream startRunSound;
 
 	private bool doubleJump;
 	private bool onLadder;
@@ -72,6 +75,10 @@ public partial class Player : CharacterBody2D
 	private bool keepBackAnim;
 	private float guardingTime;
 	private float guardingCooldown;
+	[Export]public bool turnaround;
+
+	[Export] private int tapToRun;
+	[Export] private float resetTapToRun;
 
 	public override void _Ready()
 	{
@@ -133,20 +140,6 @@ public partial class Player : CharacterBody2D
 			{
 				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
 			}
-		}
-
-
-		if(guardingCooldown > 0)
-		{
-			guardingCooldown -= (float)delta;
-		}
-		else
-		{
-			if(guardingCooldown != 0)
-			{
-				guardingTime = 3;
-			}
-			guardingCooldown = 0;
 		}
 
 		if (guarding)
@@ -660,7 +653,12 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		if((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
+		if (IsOnFloor() && !isSliding && !sitting)
+		{
+            TapToRun(delta);
+        }
+
+        if ((Input.IsActionPressed(INPUT_JUMP) || Input.IsActionPressed(INPUT_DOWN)) && keepMomentum && IsOnFloor())
 		{
 			isSliding = true;
 		}
@@ -674,23 +672,25 @@ public partial class Player : CharacterBody2D
 
 		if (direction.X != 0)
 		{
-			if (direction.X > 0 && velocity.X < maxSpeed)
+			if (direction.X > 0)
 			{
 				if(velocity.X < -75 && IsOnFloor())
 				{
+					turnaround = true;
 					velocity.X = -74;
 				}
 				velocity.X += 10f;
 			}
-			else if (direction.X < 0 && velocity.X > -maxSpeed)
+			else if (direction.X < 0)
 			{
 				if (velocity.X > 75 && IsOnFloor())
 				{
+					turnaround = true;
 					velocity.X = 74;
 				}
 				velocity.X -= 10f;
 			}
-
+			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
 			//velocity.X = direction.X * Speed;
 		}else if (direction.X == 0 && !keepMomentum)
 		{
@@ -700,7 +700,7 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1500 * 1 + Velocity.X));
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
 			}
 		}
 
@@ -713,6 +713,73 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 	}
+
+	private void TapToRun(double delta)
+	{
+		if(Input.IsActionJustPressed(INPUT_RIGHT))
+		{
+            if (tapToRun == 0)
+            {
+                resetTapToRun = 1;
+                tapToRun++;
+			}
+            else if (tapToRun == 1 && velocity.X < 0)
+            {
+                resetTapToRun = 1;
+            }
+            else if(tapToRun == 1)
+            {
+                tapToRun++;
+                PlaySound(startRunSound);
+            }
+        }
+
+
+        if (Input.IsActionJustPressed(INPUT_LEFT))
+        {
+            if (tapToRun == 0)
+            {
+                resetTapToRun = 1;
+                tapToRun++;
+			}
+			else if (tapToRun == 1 && velocity.X > 0)
+			{
+				resetTapToRun = 1;
+			}
+			else if(tapToRun == 1)
+			{
+                tapToRun++;
+                PlaySound(startRunSound);
+            }
+        }
+
+
+        if (resetTapToRun > 0 && tapToRun == 1)
+		{
+			resetTapToRun -= (float)delta;
+        }
+
+		if(resetTapToRun <= 0 && tapToRun == 1)
+		{
+			tapToRun = 0;
+		}
+
+        if (Mathf.Abs(velocity.X) <= 30 && direction.X == 0 && tapToRun == 2)
+		{
+			tapToRun = 0;
+			resetTapToRun = 0;
+		}
+
+        if (tapToRun < 2)
+        {
+            maxSpeed = walkSpeed;
+        }
+        else
+        {
+            maxSpeed = runSpeed;
+        }
+
+    }
 
 	private void Jump()
 	{
@@ -804,14 +871,22 @@ public partial class Player : CharacterBody2D
 
 	private void Animations()
 	{
-
-		if (direction.X > 0)
+		if (!turnaround)
 		{
-			sprite.FlipH = false;
+			if (direction.X > 0)
+			{
+				sprite.FlipH = false;
+			}
+			else if (direction.X < 0)
+			{
+				sprite.FlipH = true;
+			}
 		}
-		else if (direction.X < 0)
+		
+
+		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
-			sprite.FlipH = true;
+			animationPlayer.Play("TurnAround");
 		}
 
 
@@ -869,11 +944,14 @@ public partial class Player : CharacterBody2D
 
 			if (!sitting)
 			{
-				if (direction.X != 0)
+				if (direction.X != 0 && !turnaround && tapToRun <= 1)
+				{
+					animationPlayer.Play("Walk");
+				}else if (direction.X != 0 && !turnaround && tapToRun == 2)
 				{
 					animationPlayer.Play("Run");
-				}
-				else
+                }
+				else if (direction.X == 0 && !turnaround)
 				{
 					animationPlayer.Play("Idle");
 				}
@@ -1038,7 +1116,7 @@ public partial class Player : CharacterBody2D
 
 		if (itemName.StartsWith("WeaponDrop"))
 		{
-            weaponToPickUp = null;
+			weaponToPickUp = null;
 		}
 	}
 
@@ -1048,7 +1126,19 @@ public partial class Player : CharacterBody2D
 		equippedWeapon = (string)weaponToPickUp.Get("weaponName");
 		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
 		weaponToPickUp.QueueFree();
-        weaponToPickUp = null;
-    }
+		weaponToPickUp = null;
+	}
+
+	private void TurnPlayerAfterAnim()
+	{
+		if (sprite.FlipH)
+		{
+			sprite.FlipH = false;
+		}
+		else
+		{
+			sprite.FlipH = true;
+		}
+	}
 	#endregion
 }
