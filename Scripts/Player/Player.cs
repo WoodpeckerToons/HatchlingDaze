@@ -85,7 +85,6 @@ public partial class Player : CharacterBody2D
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
-		FloorConstantSpeed = true;
 		canGroundPound = true;
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		audioPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
@@ -95,7 +94,9 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 
-		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+        FloorConstantSpeed = isSliding;
+
+        if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
 			if (attack)
 			{
