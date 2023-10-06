@@ -101,6 +101,7 @@ sources/0 = SubResource("TileSetAtlasSource_vkr5n")
 
 [node name="Player" parent="." instance=ExtResource("1_nj0ov")]
 position = Vector2(34, 168)
+runSpeed = 280.0
 JumpVelocity = -400.0
 doubleJumpVelocity = -340.0
 
