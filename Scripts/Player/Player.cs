@@ -11,7 +11,7 @@ public partial class Player : CharacterBody2D
 	private const string INPUT_JUMP = "Jump";
 	private const string INPUT_PICKUP = "Pickup";
 	private const string INPUT_GUARD = "Guard1";
-	private const string INPUT_GUARD_SECONDARY = "Guard2";
+	private const string INPUT_HOLDPATTY = "Guard2";
 	private const string INPUT_ATTACK = "Attack";
 	[Export]private Vector2 velocity;
 	[Export]private Vector2 direction;
@@ -94,6 +94,12 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 
+		if (Input.IsActionPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
+		{
+			animationPlayer.Play("pattycake_hold");
+			return;
+		}
+
 		FloorConstantSpeed = isSliding;
 
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
@@ -148,7 +154,7 @@ public partial class Player : CharacterBody2D
 			Guarding(delta);
 		}
 
-		if ((Input.IsActionPressed(INPUT_GUARD) || Input.IsActionPressed(INPUT_GUARD_SECONDARY)) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
+		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
 			if (!guarding)
 			{
@@ -160,7 +166,7 @@ public partial class Player : CharacterBody2D
 			sittingAnim = false;
 			slidingAnim = false;
 		}
-		else if((!Input.IsActionPressed(INPUT_GUARD) || !Input.IsActionPressed(INPUT_GUARD_SECONDARY)) && !isRolling)
+		else if(!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
 		{
 			if (guarding)
 			{
