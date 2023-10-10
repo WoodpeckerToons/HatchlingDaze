@@ -80,10 +80,10 @@ public partial class Player : CharacterBody2D
 
 	[Export] private int tapToRun;
 	[Export] private float resetTapToRun;
-    private bool pattyHolding;
-    public bool pattySpringSpawned;
+	private bool pattyHolding;
+	public bool pattySpringSpawned;
 
-    public override void _Ready()
+	public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
@@ -98,10 +98,10 @@ public partial class Player : CharacterBody2D
 	{
 		SummonPattycake();
 
-        if (pattyHolding)
+		if (pattyHolding)
 		{
-            return;
-        }
+			return;
+		}
 
 		FloorConstantSpeed = isSliding;
 
@@ -109,149 +109,149 @@ public partial class Player : CharacterBody2D
 
 		if (onPatty)
 		{
-		    PattycakeMovment(delta);
+			PattycakeMovment(delta);
 			PattyAnimation();
-        }
+		}
 		else
 		{
-            Attack();
-            if (attack)
-            {
-                return;
-            }
+			Attack();
+			if (attack)
+			{
+				return;
+			}
 
-            Guarding(delta);
+			Guarding(delta);
 
-            GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
+			GetNode<GpuParticles2D>("SlideDustParticles").Emitting = isSliding;
 
-            if (guarding) return;
+			if (guarding) return;
 
-            if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
-            {
-                cancelSliding = false;
-            }
+			if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
+			{
+				cancelSliding = false;
+			}
 
-            GroundPoundToSlide();
+			GroundPoundToSlide();
 
-            if (isSliding)
-            {
-                Slinding(delta);
-                return;
-            }
-            else if (!keepMomentum && !groundPound)
-            {
-                GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
-            }
+			if (isSliding)
+			{
+				Slinding(delta);
+				return;
+			}
+			else if (!keepMomentum && !groundPound)
+			{
+				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
+			}
 
-            if (!groundPound)
-            {
-                Movement(delta);
-                Animations();
-                GroundPoundStart();
-            }
-        }
+			if (!groundPound)
+			{
+				Movement(delta);
+				Animations();
+				GroundPoundStart();
+			}
+		}
 
 		MoveAndSlide();
 	}
 
 	private void SummonPattycake()
 	{
-        if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !pattySpringSpawned)
-        {
-            if (pattyHolding && onPatty)
-            {
-                onPatty = false;
-            }
-            pattyHolding = !pattyHolding;
-        }
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !pattySpringSpawned)
+		{
+			if (pattyHolding && onPatty)
+			{
+				onPatty = false;
+			}
+			pattyHolding = !pattyHolding;
+		}
 
 		if (pattyHolding)
 		{
-            animationPlayer.Play("pattycake_hold");
-            velocity.X = 0;
-            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
-            {
-                onPatty = true;
-                pattyHolding = false;
-            }
+			animationPlayer.Play("pattycake_hold");
+			velocity.X = 0;
+			if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
+			{
+				onPatty = true;
+				pattyHolding = false;
+			}
 
-            /*if(Input.IsActionJustPressed(INPUT_DOWN))
+			/*if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
 
-            }*/
+			}*/
 
-            if (Input.IsActionJustPressed(INPUT_UP) && !pattySpringSpawned)
-            {
-                PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
-                Node newPattySpring = (Node)pattySpring.Instantiate();
-                GetTree().Root.GetChild(0).AddChild(newPattySpring);
-                newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
-                Position = new Vector2(Position.X, Position.Y - 10f);
-                pattySpringSpawned = true;
-                onPatty = false;
-                pattyHolding = false;
-            }
+			if (Input.IsActionJustPressed(INPUT_UP) && !pattySpringSpawned)
+			{
+				PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
+				Node newPattySpring = (Node)pattySpring.Instantiate();
+				GetTree().Root.GetChild(0).AddChild(newPattySpring);
+				newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
+				Position = new Vector2(Position.X, Position.Y - 10f);
+				pattySpringSpawned = true;
+				onPatty = false;
+				pattyHolding = false;
+			}
 
-            isSliding = false;
-            sitting = false;
-            turnaround = false;
-        }
+			isSliding = false;
+			sitting = false;
+			turnaround = false;
+		}
 
-    }
+	}
 
 	private void Sounds()
 	{
-        if (isSliding)
-        {
-            if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-            {
-                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
-            }
+		if (isSliding)
+		{
+			if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+			{
+				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
+			}
 
-            if (MathF.Abs(velocity.X) <= 301)
-            {
-                AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
-            }
-        }
-        else
-        {
-            if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-            {
-                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
-            }
-        }
-    }
+			if (MathF.Abs(velocity.X) <= 301)
+			{
+				AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+			}
+		}
+		else
+		{
+			if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+			{
+				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
+			}
+		}
+	}
 
 	private void Attack()
 	{
-        if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
-        {
-            if (attack)
-            {
-                multiAttack = true;
-            }
+		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+		{
+			if (attack)
+			{
+				multiAttack = true;
+			}
 
-            if (!multiAttack)
-            {
-                attack = true;
-            }
-        }
+			if (!multiAttack)
+			{
+				attack = true;
+			}
+		}
 
 		if (attack)
 		{
-            if (equippedWeapon == "None")
-            {
-                animationPlayer.Play("Attack");
-            }
-            else
-            {
-                animationPlayer.Play(equippedWeapon);
-            }
+			if (equippedWeapon == "None")
+			{
+				animationPlayer.Play("Attack");
+			}
+			else
+			{
+				animationPlayer.Play(equippedWeapon);
+			}
 
-            velocity.X = 0;
-            Velocity = velocity;
-            MoveAndSlide();
-        }
+			velocity.X = 0;
+			Velocity = velocity;
+			MoveAndSlide();
+		}
 	}
 
 	private void PeckAttack()
@@ -294,92 +294,92 @@ public partial class Player : CharacterBody2D
 
 	private void Guarding(double delta)
 	{
-        if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
-        {
-            if (!guarding)
-            {
-                PlaySound(guardingSound);
-            }
-            guarding = true;
-            isSliding = false;
-            sitting = false;
-            sittingAnim = false;
-            slidingAnim = false;
-        }
-        else if (!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
-        {
-            if (guarding)
-            {
-                GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-                GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            }
-            guarding = false;
-            if (guardingTime < 3)
-            {
-                guardingTime += (float)delta;
-            }
-        }
-
-        if (guarding)
+		if (Input.IsActionPressed(INPUT_GUARD) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
-            if (guardingTime > 0 || isRolling)
-            {
-                GetNode<CharacterBody2D>(".").CollisionLayer = 8;
-                GetNode<CharacterBody2D>(".").CollisionMask = 8;
-                if (isRolling)
-                {
-                    velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
-                    if (velocity.X == 0)
-                    {
-                        isRolling = false;
-                    }
-                }
-                else
-                {
-                    velocity = Vector2.Zero;
-                    //guardingTime -= (float)delta;
-                    animationPlayer.Play("Guard");
-                    if (Input.IsActionJustPressed(INPUT_LEFT))
-                    {
-                        if (sprite.FlipH)
-                        {
-                            sprite.FlipH = false;
-                        }
-                        isRolling = true;
-                        velocity.X = -450;
-                        animationPlayer.Play("Roll");
-                        //guardingTime -= 1.5f;
-                    }
-                    else if (Input.IsActionJustPressed(INPUT_RIGHT))
-                    {
-                        if (!sprite.FlipH)
-                        {
-                            sprite.FlipH = true;
-                        }
-                        isRolling = true;
-                        velocity.X = 450;
-                        animationPlayer.Play("Roll");
-                        //guardingTime -= 1.5f;
-                    }
-                }
+			if (!guarding)
+			{
+				PlaySound(guardingSound);
+			}
+			guarding = true;
+			isSliding = false;
+			sitting = false;
+			sittingAnim = false;
+			slidingAnim = false;
+		}
+		else if (!Input.IsActionPressed(INPUT_GUARD) && !isRolling)
+		{
+			if (guarding)
+			{
+				GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+				GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			}
+			guarding = false;
+			if (guardingTime < 3)
+			{
+				guardingTime += (float)delta;
+			}
+		}
 
-            }
-            else if (guardingTime <= 0 && !isRolling)
-            {
-                guarding = false;
-                GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-                GetNode<CharacterBody2D>(".").CollisionMask = 1;
-                guardingCooldown = 3;
-            }
+		if (guarding)
+		{
+			if (guardingTime > 0 || isRolling)
+			{
+				GetNode<CharacterBody2D>(".").CollisionLayer = 8;
+				GetNode<CharacterBody2D>(".").CollisionMask = 8;
+				if (isRolling)
+				{
+					velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * 1500);
+					if (velocity.X == 0)
+					{
+						isRolling = false;
+					}
+				}
+				else
+				{
+					velocity = Vector2.Zero;
+					//guardingTime -= (float)delta;
+					animationPlayer.Play("Guard");
+					if (Input.IsActionJustPressed(INPUT_LEFT))
+					{
+						if (sprite.FlipH)
+						{
+							sprite.FlipH = false;
+						}
+						isRolling = true;
+						velocity.X = -450;
+						animationPlayer.Play("Roll");
+						//guardingTime -= 1.5f;
+					}
+					else if (Input.IsActionJustPressed(INPUT_RIGHT))
+					{
+						if (!sprite.FlipH)
+						{
+							sprite.FlipH = true;
+						}
+						isRolling = true;
+						velocity.X = 450;
+						animationPlayer.Play("Roll");
+						//guardingTime -= 1.5f;
+					}
+				}
 
-            if (!IsOnFloor())
-            {
-                velocity.Y += maxFallSpeed;
-            }
+			}
+			else if (guardingTime <= 0 && !isRolling)
+			{
+				guarding = false;
+				GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+				GetNode<CharacterBody2D>(".").CollisionMask = 1;
+				guardingCooldown = 3;
+			}
 
-            Velocity = velocity;
-            MoveAndSlide();
-        }
+			if (!IsOnFloor())
+			{
+				velocity.Y += maxFallSpeed;
+			}
+
+			Velocity = velocity;
+			MoveAndSlide();
+		}
 
 	}
 
@@ -398,26 +398,26 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundToSlide()
 	{
-        if (IsOnFloor() && groundPound)
-        {
-            if (GetSlopeAngle() != 0)
-            {
-                isSliding = true;
-                return;
-            }
-            animationPlayer.Play("GroundPoundEnd");
-        }
+		if (IsOnFloor() && groundPound)
+		{
+			if (GetSlopeAngle() != 0)
+			{
+				isSliding = true;
+				return;
+			}
+			animationPlayer.Play("GroundPoundEnd");
+		}
 
-        if (groundPoundEnd && direction.Y <= 0)
-        {
-            groundPoundEnd = false;
-        }
+		if (groundPoundEnd && direction.Y <= 0)
+		{
+			groundPoundEnd = false;
+		}
 
-        if (keepMomentum && direction.Y <= 0)
-        {
-            canGroundPound = true;
-        }
-    }
+		if (keepMomentum && direction.Y <= 0)
+		{
+			canGroundPound = true;
+		}
+	}
 
 	private void GroundPoundStart()
 	{
@@ -429,11 +429,11 @@ public partial class Player : CharacterBody2D
 			Velocity = Vector2.Zero;
 			animationPlayer.Play("GroundPound");
 		}
-    }
+	}
 
 	private void Slinding(double delta)
 	{
-        if (!IsOnFloor())
+		if (!IsOnFloor())
 		{
 			keepMomentum = true;
 			canGroundPound = true;
@@ -482,7 +482,7 @@ public partial class Player : CharacterBody2D
 		else if(velocity.Y > 0)
 		{
 			velocity.Y = 0;
-        }
+		}
 
 		Velocity = velocity;
 		MoveAndSlide();
@@ -689,45 +689,45 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-        if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
-        {
-            if (sprite.FlipH)
-            {
-                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
-            }
-            else
-            {
-                GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
-            }
-            GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
-        }
+		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
+		{
+			if (sprite.FlipH)
+			{
+				GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(10, 23);
+			}
+			else
+			{
+				GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(-10, 23);
+			}
+			GetNode<GpuParticles2D>("SlideDustParticles").Emitting = true;
+		}
 
-        if (weaponToPickUp != null && Input.IsActionJustPressed(INPUT_PICKUP))
-        {
-            PickUpWeapon();
-        }
+		if (weaponToPickUp != null && Input.IsActionJustPressed(INPUT_PICKUP))
+		{
+			PickUpWeapon();
+		}
 
-        if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
-        {
-            direction.X = 0;
-            velocity.X = velocity.X * 0.25f;
-            Velocity = velocity;
-            if (!isSliding && !sitting)
-            {
-                PlaySound(sittingSound);
-            }
-            isSliding = true;
-            slidingAnim = true;
-            return;
-        }
+		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
+		{
+			direction.X = 0;
+			velocity.X = velocity.X * 0.25f;
+			Velocity = velocity;
+			if (!isSliding && !sitting)
+			{
+				PlaySound(sittingSound);
+			}
+			isSliding = true;
+			slidingAnim = true;
+			return;
+		}
 
-        if (sitting && GetSlopeAngle() != 0)
-        {
-            sitting = false;
-            isSliding = true;
-        }
+		if (sitting && GetSlopeAngle() != 0)
+		{
+			sitting = false;
+			isSliding = true;
+		}
 
-        if (IsOnFloor() && !isSliding && !sitting)
+		if (IsOnFloor() && !isSliding && !sitting)
 		{
 			TapToRun(delta);
 		}
@@ -744,7 +744,7 @@ public partial class Player : CharacterBody2D
 		else
 		{
 			velocity.Y = 0;
-        }
+		}
 
 		Jump();
 
@@ -794,46 +794,46 @@ public partial class Player : CharacterBody2D
 	private void PattycakeMovment(double delta)
 	{
 		maxSpeed = 300;
-        if (!IsOnFloor())
-        {
-            velocity.Y += gravity * gravityModifier * (float)delta;
-        }
-        else
-        {
-            velocity.Y = 0;
-        }
-
-        Jump();
-
-        if (direction.X != 0)
-        {
-            if (direction.X > 0)
-            {
-                if (velocity.X < -75 && IsOnFloor())
-                {
-                    turnaround = true;
-                    velocity.X = -74;
-                }
-                velocity.X += 10f;
-            }
-            else if (direction.X < 0)
-            {
-                if (velocity.X > 75 && IsOnFloor())
-                {
-                    turnaround = true;
-                    velocity.X = 74;
-                }
-                velocity.X -= 10f;
-            }
-            velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
+		if (!IsOnFloor())
+		{
+			velocity.Y += gravity * gravityModifier * (float)delta;
 		}
 		else
 		{
-            velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
-        }
+			velocity.Y = 0;
+		}
 
-        Velocity = velocity;
-    }
+		Jump();
+
+		if (direction.X != 0)
+		{
+			if (direction.X > 0)
+			{
+				if (velocity.X < -75 && IsOnFloor())
+				{
+					turnaround = true;
+					velocity.X = -74;
+				}
+				velocity.X += 10f;
+			}
+			else if (direction.X < 0)
+			{
+				if (velocity.X > 75 && IsOnFloor())
+				{
+					turnaround = true;
+					velocity.X = 74;
+				}
+				velocity.X -= 10f;
+			}
+			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
+		}
+		else
+		{
+			velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
+		}
+
+		Velocity = velocity;
+	}
 
 	private void TapToRun(double delta)
 	{
@@ -908,7 +908,7 @@ public partial class Player : CharacterBody2D
 		{
 			doubleJump = true;
 
-            if (keepMomentum && velocity.Y <=0)
+			if (keepMomentum && velocity.Y <=0)
 			{
 				keepMomentum = false;
 			}
@@ -1094,15 +1094,15 @@ public partial class Player : CharacterBody2D
 				else
 				{
 					animationPlayer.Play("Fall");
-                    sittingAnim = false;
-                }
+					sittingAnim = false;
+				}
 			}
 			else
 			{
 				if (Velocity.Y >= 0.1f)
 				{
 					animationPlayer.Play("Fall");
-                }
+				}
 				else if (Velocity.Y <= 0.1f && !sittingAnim)
 				{
 					animationPlayer.Play("Jump");
@@ -1115,26 +1115,26 @@ public partial class Player : CharacterBody2D
 	{
 		if (IsOnFloor())
 		{
-            if (direction.X > 0)
-            {
-                sprite.FlipH = false;
-            }
-            else if (direction.X < 0)
-            {
-                sprite.FlipH = true;
-            }
+			if (direction.X > 0)
+			{
+				sprite.FlipH = false;
+			}
+			else if (direction.X < 0)
+			{
+				sprite.FlipH = true;
+			}
 
-            if (direction.X != 0)
-            {
-                animationPlayer.Play("PattyWalk");
-            }
-            else if (direction.X == 0)
-            {
-                animationPlayer.Play("PattyIdle");
-            }
-        }
+			if (direction.X != 0)
+			{
+				animationPlayer.Play("PattyWalk");
+			}
+			else if (direction.X == 0)
+			{
+				animationPlayer.Play("PattyIdle");
+			}
+		}
 
-    }
+	}
 
 	public void PlaySound(AudioStream sound)
 	{
