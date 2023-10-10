@@ -1,12 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://dswsdsse2n82p"]
+[gd_scene load_steps=16 format=3 uid="uid://dswsdsse2n82p"]
 
 [ext_resource type="Script" path="res://Scenes/Player/pattycake_springboard.cs" id="1_8xyor"]
 [ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="1_kty2o"]
 [ext_resource type="AudioStream" uid="uid://betqsryonalbh" path="res://SoundEffects/Honkey_Sound.wav" id="2_62osj"]
+[ext_resource type="AudioStream" uid="uid://b3lclevwxcf23" path="res://SoundEffects/super-stomp.wav" id="3_i54rr"]
 [ext_resource type="Texture2D" uid="uid://e2idr85o6wli" path="res://Sprites/Player/Pattycake Tail.png" id="4_u87nr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3alqi"]
 size = Vector2(42, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tremh"]
+size = Vector2(23, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ixuh6"]
 size = Vector2(42, 20)
@@ -48,6 +52,45 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_emymw"]
+resource_name = "Idle_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattycake:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(19, 42, 56, 63)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pattycake:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PattycakeTail:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_f4kor"]
@@ -130,8 +173,8 @@ tracks/3/keys = {
 "values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_emymw"]
-resource_name = "Idle_2"
+[sub_resource type="Animation" id="Animation_xovkx"]
+resource_name = "Squish"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -142,7 +185,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(19, 42, 56, 63)]
+"values": [Rect2(183, 64, 47, 20)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -166,7 +209,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f7yte"]
@@ -174,17 +217,29 @@ _data = {
 "Idle": SubResource("Animation_njmca"),
 "Idle_2": SubResource("Animation_emymw"),
 "RESET": SubResource("Animation_f4kor"),
+"Squish": SubResource("Animation_xovkx"),
 "smoke": SubResource("Animation_75d4w")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq2ya"]
+size = Vector2(42, 4)
+
 [node name="PattycakeSpringboard" type="StaticBody2D" node_paths=PackedStringArray("audioPlayer")]
+collision_layer = 5
 script = ExtResource("1_8xyor")
 sound = ExtResource("2_62osj")
+squishpSound = ExtResource("3_i54rr")
 audioPlayer = NodePath("AudioStreamPlayer")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="StompHitboxBody" type="StaticBody2D" parent="."]
+
+[node name="StompHitbox" type="CollisionShape2D" parent="StompHitboxBody"]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_3alqi")
+
+[node name="SquishHitbox" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 8)
+shape = SubResource("RectangleShape2D_tremh")
 
 [node name="Pattycake" type="Sprite2D" parent="."]
 position = Vector2(0, 3)
@@ -198,6 +253,7 @@ position = Vector2(-23, -4)
 texture = ExtResource("4_u87nr")
 
 [node name="PlayerOnHeadDetect" type="Area2D" parent="."]
+collision_mask = 5
 
 [node name="PlayerStillOnHead" type="CollisionShape2D" parent="PlayerOnHeadDetect"]
 position = Vector2(0, -13)
@@ -211,5 +267,14 @@ libraries = {
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
+[node name="PlayerGroundPoundCheck" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="PlayerGroundPound" type="CollisionShape2D" parent="PlayerGroundPoundCheck"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_pq2ya")
+
 [connection signal="body_entered" from="PlayerOnHeadDetect" to="." method="_on_PlayerDetect_body_entered"]
 [connection signal="body_exited" from="PlayerOnHeadDetect" to="." method="_on_PlayerDetect_body_exited"]
+[connection signal="body_entered" from="PlayerGroundPoundCheck" to="." method="Squish"]

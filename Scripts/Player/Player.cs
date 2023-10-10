@@ -52,7 +52,7 @@ public partial class Player : CharacterBody2D
 	private Sprite2D sprite;
 
 	private bool groundPoundHit;
-	private bool groundPound;
+	[Export]private bool groundPound;
 	[Export]private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
@@ -63,8 +63,8 @@ public partial class Player : CharacterBody2D
 	private float ladderPosX;
 	private bool canGroundPound;
 	[Export]private bool sitting;
-	[Export]private bool sittingAnim;
-	[Export]private bool slidingAnim;
+	private bool sittingAnim;
+	private bool slidingAnim;
 	private bool isRolling;
 	private bool guarding;
 	private bool onPatty;
@@ -76,14 +76,15 @@ public partial class Player : CharacterBody2D
 	private bool keepBackAnim;
 	private float guardingTime;
 	private float guardingCooldown;
-	[Export]public bool turnaround;
+	public bool turnaround;
 
-	[Export] private int tapToRun;
-	[Export] private float resetTapToRun;
+	private int tapToRun;
+	private float resetTapToRun;
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
+    public bool springJump;
 
-	public override void _Ready()
+    public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
@@ -148,6 +149,13 @@ public partial class Player : CharacterBody2D
 				Movement(delta);
 				Animations();
 				GroundPoundStart();
+			}
+
+			if (springJump)
+			{
+				velocity.Y = -500;
+				Velocity = velocity;
+				springJump = false;
 			}
 		}
 
