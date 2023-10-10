@@ -5,6 +5,7 @@ public partial class pattycake_springboard : StaticBody2D
 {
     public Node player;
     private bool playerOnHead;
+    [Export]private bool pattyOnHead;
     private bool disapear;
     private bool squish;
     private bool onSpawn = true;
@@ -14,9 +15,9 @@ public partial class pattycake_springboard : StaticBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if(player != null)
+        if (player != null)
         {
-            if (!playerOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
+            if (!playerOnHead && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("smoke");
                 disapear = true;
@@ -34,7 +35,7 @@ public partial class pattycake_springboard : StaticBody2D
             }
 
 
-            if(squish)
+            if (squish && !pattyOnHead)
             {
                 if (!(bool)player.Get("groundPound") && !(bool)player.Get("sitting"))
                 {
@@ -45,10 +46,18 @@ public partial class pattycake_springboard : StaticBody2D
 
             }
         }
+        if(GetNode<Area2D>("PattyOnHeadDetect").HasOverlappingAreas() && !pattyOnHead)
+        {
+            pattyOnHead = true;
+        }else if (!GetNode<Area2D>("PattyOnHeadDetect").HasOverlappingAreas() && pattyOnHead)
+        {
+            pattyOnHead = false;
+        }
+        //pattyOnHead = GetNode<Area2D>("PattyOnHeadDetect").HasOverlappingBodies();
     }
     private void _on_PlayerDetect_body_entered(Node other)
     {
-        if (other.Name == "Player" && !disapear)
+        if (other.Name == "Player" && !disapear && !pattyOnHead)
         {
             if(player == null)
             {
@@ -69,13 +78,18 @@ public partial class pattycake_springboard : StaticBody2D
         if (other.Name == "Player" && !disapear)
         {
             playerOnHead = false;
-            CallDeferred("EnableCollision");
-            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
+            if (!pattyOnHead)
+            {
+                CallDeferred("EnableCollision");
+                GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
+            }
         }
+
     }
-    private void Squish(Node body)
+
+        private void Squish(Node body)
     {
-        if(body.Name == "Player")
+        if(body.Name == "Player" && !pattyOnHead)
         {
             if ((bool)body.Get("groundPound"))
             {

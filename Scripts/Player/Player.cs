@@ -83,10 +83,12 @@ public partial class Player : CharacterBody2D
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
+    private bool cheatyertle = true;
 
-	public override void _Ready()
+    public override void _Ready()
 	{
-		weaponToPickUp = null;
+        SetMeta("type", "player");
+        weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
 		canGroundPound = true;
@@ -164,13 +166,16 @@ public partial class Player : CharacterBody2D
 
 	private void SummonPattycake()
 	{
-		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !pattySpringSpawned)
-		{
-			if (pattyHolding && onPatty)
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
+        {
+			if(!pattySpringSpawned || cheatyertle)
 			{
-				onPatty = false;
-			}
-			pattyHolding = !pattyHolding;
+                if (pattyHolding && onPatty)
+                {
+                    onPatty = false;
+                }
+                pattyHolding = !pattyHolding;
+            }
 		}
 
 		if (pattyHolding)
@@ -188,7 +193,7 @@ public partial class Player : CharacterBody2D
 
 			}*/
 
-			if (Input.IsActionJustPressed(INPUT_UP) && !pattySpringSpawned)
+			if (Input.IsActionJustPressed(INPUT_UP))
 			{
 				PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
 				Node newPattySpring = (Node)pattySpring.Instantiate();
