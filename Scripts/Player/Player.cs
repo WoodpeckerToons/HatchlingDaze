@@ -98,6 +98,9 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
 			animationPlayer.Play("pattycake_hold");
+			isSliding = false;
+			sitting = false;
+			velocity.X = 0;
 			if (Input.IsActionJustPressed(INPUT_DOWN))
 			{
 				onPatty = !onPatty;
@@ -152,7 +155,7 @@ public partial class Player : CharacterBody2D
                 GroundPoundStart();
             }
         }
-		Velocity = velocity;
+
 		MoveAndSlide();
 	}
 
@@ -696,6 +699,10 @@ public partial class Player : CharacterBody2D
 		{
 			velocity.Y += gravity * gravityModifier * (float)delta;
 		}
+		else
+		{
+			velocity.Y = 0;
+        }
 
 		Jump();
 
@@ -750,6 +757,10 @@ public partial class Player : CharacterBody2D
         {
             velocity.Y += gravity * gravityModifier * (float)delta;
         }
+        else
+        {
+            velocity.Y = 0;
+        }
 
         Jump();
 
@@ -774,6 +785,10 @@ public partial class Player : CharacterBody2D
                 velocity.X -= 10f;
             }
             velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
+		}
+		else
+		{
+            velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
         }
 
         Velocity = velocity;
