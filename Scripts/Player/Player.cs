@@ -109,7 +109,6 @@ public partial class Player : CharacterBody2D
 		}
 		FloorConstantSpeed = isSliding;
 
-		//velocity = Velocity;
 		DirectionInput();
 
 		if (onPatty)
@@ -426,8 +425,6 @@ public partial class Player : CharacterBody2D
 
 		GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
 
-		//GD.Print($"SlopeDirection: {GetSlopeDirection()} SpriteFlip: {sprite.FlipH} Velocity: {velocity.X}");
-
 		if (IsOnFloor())
 		{
 			velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
@@ -441,6 +438,10 @@ public partial class Player : CharacterBody2D
 		{
 			velocity.Y += gravity * gravityModifier * (float)delta;
 		}
+		else if(velocity.Y > 0)
+		{
+			velocity.Y = 0;
+        }
 
 		Velocity = velocity;
 		MoveAndSlide();
@@ -726,8 +727,7 @@ public partial class Player : CharacterBody2D
 				}
 				velocity.X -= 10f;
 			}
-			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);
-			//velocity.X = direction.X * Speed;
+			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);;
 		}else if (direction.X == 0 && !keepMomentum)
 		{
 			if (sitting)
@@ -866,7 +866,8 @@ public partial class Player : CharacterBody2D
 		if (IsOnFloor())
 		{
 			doubleJump = true;
-			if (keepMomentum && velocity.Y <=0)
+
+            if (keepMomentum && velocity.Y <=0)
 			{
 				keepMomentum = false;
 			}
@@ -962,7 +963,6 @@ public partial class Player : CharacterBody2D
 				sprite.FlipH = true;
 			}
 		}
-		
 
 		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
@@ -1036,7 +1036,7 @@ public partial class Player : CharacterBody2D
 					animationPlayer.Play("Idle");
 				}
 
-				if (Input.IsActionJustPressed(INPUT_JUMP))
+				if (Input.IsActionJustPressed(INPUT_JUMP) && !sittingAnim)
 				{
 					animationPlayer.Play("Jump");
 				}
@@ -1053,15 +1053,16 @@ public partial class Player : CharacterBody2D
 				else
 				{
 					animationPlayer.Play("Fall");
-				}
+                    sittingAnim = false;
+                }
 			}
 			else
 			{
 				if (Velocity.Y >= 0.1f)
 				{
 					animationPlayer.Play("Fall");
-				}
-				else if (Velocity.Y <= 0.1f)
+                }
+				else if (Velocity.Y <= 0.1f && !sittingAnim)
 				{
 					animationPlayer.Play("Jump");
 				}
