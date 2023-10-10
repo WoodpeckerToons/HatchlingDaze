@@ -98,24 +98,27 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
-			pattyHolding = !pattyHolding;
+            if (pattyHolding && onPatty)
+            {
+                onPatty = false;
+            }
+            pattyHolding = !pattyHolding;
 		}
 
 		if (pattyHolding)
 		{
             animationPlayer.Play("pattycake_hold");
             velocity.X = 0;
-            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)) && !onPatty)
+            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
             {
                 onPatty = true;
 				pattyHolding = false;
             }
 
-			if(Input.IsActionJustPressed(INPUT_DOWN) && onPatty)
+			/*if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
-                onPatty = false;
-                pattyHolding = false;
-            }
+
+            }*/
             isSliding = false;
             sitting = false;
             turnaround = false;
