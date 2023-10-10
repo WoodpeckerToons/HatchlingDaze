@@ -5,6 +5,14 @@ public partial class pattycake_springboard : StaticBody2D
 {
     public Node player;
     private bool playerOnHead;
+    [Export] private AudioStream sound;
+    [Export] private AudioStreamPlayer audioPlayer;
+
+    public override void _Ready()
+    {
+        audioPlayer.Stream = sound;
+        audioPlayer.Play();
+    }
 
     public override void _PhysicsProcess(double delta)
     {

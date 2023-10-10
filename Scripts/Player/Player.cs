@@ -186,7 +186,7 @@ public partial class Player : CharacterBody2D
                 Node newPattySpring = (Node)pattySpring.Instantiate();
                 GetTree().Root.GetChild(0).AddChild(newPattySpring);
                 newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
-                Position = new Vector2(Position.X, Position.Y - 25f);
+                Position = new Vector2(Position.X, Position.Y - 10f);
                 pattySpringSpawned = true;
                 onPatty = false;
                 pattyHolding = false;
