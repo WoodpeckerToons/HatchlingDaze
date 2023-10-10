@@ -83,12 +83,12 @@ public partial class Player : CharacterBody2D
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
-    private bool cheatyertle;
+	private bool cheatyertle;
 
-    public override void _Ready()
+	public override void _Ready()
 	{
-        SetMeta("type", "player");
-        weaponToPickUp = null;
+		SetMeta("type", "player");
+		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
 		canGroundPound = true;
@@ -167,15 +167,15 @@ public partial class Player : CharacterBody2D
 	private void SummonPattycake()
 	{
 		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
-        {
+		{
 			if(!pattySpringSpawned || cheatyertle)
 			{
-                if (pattyHolding && onPatty)
-                {
-                    onPatty = false;
-                }
-                pattyHolding = !pattyHolding;
-            }
+				if (pattyHolding && onPatty)
+				{
+					onPatty = false;
+				}
+				pattyHolding = !pattyHolding;
+			}
 		}
 
 		if (pattyHolding)
