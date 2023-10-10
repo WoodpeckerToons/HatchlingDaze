@@ -6,6 +6,7 @@ public partial class pattycake_springboard : StaticBody2D
     public Node player;
     private bool playerOnHead;
     private bool disapear;
+    private bool onSpawn = true;
     [Export] private AudioStream sound;
     [Export] private AudioStreamPlayer audioPlayer;
 
@@ -16,7 +17,18 @@ public partial class pattycake_springboard : StaticBody2D
             if (!playerOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("smoke");
+                disapear = true;
                 playerOnHead = true;
+            }
+            if (onSpawn)
+            {
+                if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
+                {
+                    GetNode<Sprite2D>("Pattycake").FlipH = true;
+                    GetNode<Sprite2D>("PattycakeTail").FlipH = true;
+                    GetNode<Sprite2D>("PattycakeTail").Position = new Vector2(23f, GetNode<Sprite2D>("PattycakeTail").Position.Y);
+                }
+                onSpawn = false;
             }
         }
     }
@@ -47,7 +59,6 @@ public partial class pattycake_springboard : StaticBody2D
 
     private void OnSmokeDone()
     {
-        disapear = true;
         player.Set("pattySpringSpawned", false);
         QueueFree();
     }
