@@ -81,6 +81,7 @@ public partial class Player : CharacterBody2D
 	[Export] private int tapToRun;
 	[Export] private float resetTapToRun;
     private bool pattyHolding;
+    public bool pattySpringSpawned;
 
     public override void _Ready()
 	{
@@ -95,33 +96,10 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		SummonPattycake();
 
-		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
+        if (pattyHolding)
 		{
-            if (pattyHolding && onPatty)
-            {
-                onPatty = false;
-            }
-            pattyHolding = !pattyHolding;
-		}
-
-		if (pattyHolding)
-		{
-            animationPlayer.Play("pattycake_hold");
-            velocity.X = 0;
-            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
-            {
-                onPatty = true;
-				pattyHolding = false;
-            }
-
-			/*if(Input.IsActionJustPressed(INPUT_DOWN))
-			{
-
-            }*/
-            isSliding = false;
-            sitting = false;
-            turnaround = false;
             return;
         }
 
@@ -175,6 +153,51 @@ public partial class Player : CharacterBody2D
 
 		MoveAndSlide();
 	}
+
+	private void SummonPattycake()
+	{
+        if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !pattySpringSpawned)
+        {
+            if (pattyHolding && onPatty)
+            {
+                onPatty = false;
+            }
+            pattyHolding = !pattyHolding;
+        }
+
+		if (pattyHolding)
+		{
+            animationPlayer.Play("pattycake_hold");
+            velocity.X = 0;
+            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
+            {
+                onPatty = true;
+                pattyHolding = false;
+            }
+
+            /*if(Input.IsActionJustPressed(INPUT_DOWN))
+			{
+
+            }*/
+
+            if (Input.IsActionJustPressed(INPUT_UP) && !pattySpringSpawned)
+            {
+                PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
+                Node newPattySpring = (Node)pattySpring.Instantiate();
+                GetTree().Root.GetChild(0).AddChild(newPattySpring);
+                newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
+                Position = new Vector2(Position.X, Position.Y - 25f);
+                pattySpringSpawned = true;
+                onPatty = false;
+                pattyHolding = false;
+            }
+
+            isSliding = false;
+            sitting = false;
+            turnaround = false;
+        }
+
+    }
 
 	private void Sounds()
 	{
