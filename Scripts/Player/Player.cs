@@ -82,9 +82,9 @@ public partial class Player : CharacterBody2D
 	private float resetTapToRun;
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
-    public bool springJump;
+	public bool springJump;
 
-    public override void _Ready()
+	public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
