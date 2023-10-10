@@ -18,6 +18,7 @@ public partial class Pause : CanvasLayer
 	[Export] private bool isPause;
 	[Export] private bool debugInputShow;
 	[Export] private AudioStream pauseSound;
+	[Export] private AudioStream cheatConfirm;
 
 	[Export] private Sprite2D leftPressed;
 	[Export] private Sprite2D upPressed;
@@ -34,10 +35,21 @@ public partial class Pause : CanvasLayer
 
 	[Export] private TextureRect weaponBox;
 
+	[Export]private string[] cheat;
+	[Export]private int cheatIndex;
+
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (debugInputShow)
+        if (cheatIndex == cheat.Length)
+        {
+            GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("cheatyertle", true);
+            cheatIndex = 0;
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = cheatConfirm;
+            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+        }
+
+        if (debugInputShow)
 		{
 			GetNode<Sprite2D>("ControllerSprite").Show();
 
@@ -177,7 +189,25 @@ public partial class Pause : CanvasLayer
 
     }
 
-	public void SetWeaponBox(string weapon)
+    public override void _Input(InputEvent @event)
+    {
+		if (@event.IsPressed() && isPause)
+		{
+			if (cheat[cheatIndex] == @event.AsText())
+			{
+                if (cheatIndex < cheat.Length)
+                {
+					cheatIndex++;
+				}
+			}
+			else
+			{
+				cheatIndex = 0;
+			}
+        }
+    }
+
+    public void SetWeaponBox(string weapon)
 	{
 		weaponBox.Texture = (Texture2D)GD.Load($"res://Sprites/Weapons/{weapon}.png");
 	}

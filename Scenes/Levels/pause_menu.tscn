@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=9 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
 [ext_resource type="Texture2D" uid="uid://h00vam768x5w" path="res://Sprites/controller.png" id="3_1fui5"]
+[ext_resource type="AudioStream" uid="uid://d3wrpg1e0eq0x" path="res://SoundEffects/cheatconfirm.wav" id="3_3lp1k"]
 
 [sub_resource type="FontVariation" id="FontVariation_iow7y"]
 
@@ -40,6 +41,7 @@ process_mode = 3
 layer = 99
 script = ExtResource("1_jdcu6")
 pauseSound = ExtResource("2_cks8p")
+cheatConfirm = ExtResource("3_3lp1k")
 leftPressed = NodePath("ControllerSprite/Buttons_Arrow/Left")
 upPressed = NodePath("ControllerSprite/Buttons_Arrow/Up")
 rightPressed = NodePath("ControllerSprite/Buttons_Arrow/Right")
@@ -53,6 +55,7 @@ startPressed = NodePath("ControllerSprite/Start/Start_Pressed")
 lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
 rShoulderPressed = NodePath("ControllerSprite/RShoulder/RShoulder_Pressed")
 weaponBox = NodePath("Control/TextureRect")
+cheat = PackedStringArray("Y", "E", "R", "T", "L", "E")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3

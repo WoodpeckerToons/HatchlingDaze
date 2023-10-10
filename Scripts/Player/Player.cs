@@ -83,7 +83,7 @@ public partial class Player : CharacterBody2D
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
-    private bool cheatyertle = true;
+    private bool cheatyertle;
 
     public override void _Ready()
 	{
