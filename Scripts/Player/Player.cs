@@ -100,6 +100,7 @@ public partial class Player : CharacterBody2D
 			animationPlayer.Play("pattycake_hold");
 			isSliding = false;
 			sitting = false;
+			turnaround = false;
 			velocity.X = 0;
 			if (Input.IsActionJustPressed(INPUT_DOWN))
 			{
@@ -118,9 +119,9 @@ public partial class Player : CharacterBody2D
         }
 		else
 		{
+            Attack();
             if (attack)
             {
-                Attack();
                 return;
             }
 
