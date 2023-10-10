@@ -8,12 +8,6 @@ public partial class pattycake_springboard : StaticBody2D
     [Export] private AudioStream sound;
     [Export] private AudioStreamPlayer audioPlayer;
 
-    public override void _Ready()
-    {
-        audioPlayer.Stream = sound;
-        audioPlayer.Play();
-    }
-
     public override void _PhysicsProcess(double delta)
     {
         if(player != null)
@@ -35,6 +29,9 @@ public partial class pattycake_springboard : StaticBody2D
                 player = other;
             }
             playerOnHead = true;
+            audioPlayer.Stream = sound;
+            audioPlayer.Play();
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
         }
     }
 
@@ -43,6 +40,7 @@ public partial class pattycake_springboard : StaticBody2D
         if (other.Name == "Player")
         {
             playerOnHead = false;
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
         }
     }
 
