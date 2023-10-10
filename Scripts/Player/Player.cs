@@ -80,8 +80,9 @@ public partial class Player : CharacterBody2D
 
 	[Export] private int tapToRun;
 	[Export] private float resetTapToRun;
+    private bool pattyHolding;
 
-	public override void _Ready()
+    public override void _Ready()
 	{
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
@@ -95,19 +96,32 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 
-		if (Input.IsActionPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
-			animationPlayer.Play("pattycake_hold");
-			isSliding = false;
-			sitting = false;
-			turnaround = false;
-			velocity.X = 0;
-			if (Input.IsActionJustPressed(INPUT_DOWN))
-			{
-				onPatty = !onPatty;
-			}
-			return;
+			pattyHolding = !pattyHolding;
 		}
+
+		if (pattyHolding)
+		{
+            animationPlayer.Play("pattycake_hold");
+            velocity.X = 0;
+            if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)) && !onPatty)
+            {
+                onPatty = true;
+				pattyHolding = false;
+            }
+
+			if(Input.IsActionJustPressed(INPUT_DOWN) && onPatty)
+			{
+                onPatty = false;
+                pattyHolding = false;
+            }
+            isSliding = false;
+            sitting = false;
+            turnaround = false;
+            return;
+        }
+
 		FloorConstantSpeed = isSliding;
 
 		DirectionInput();
