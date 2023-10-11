@@ -28,6 +28,7 @@ public partial class pattycake_springboard : StaticBody2D
                 if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
                 {
                     GetNode<Sprite2D>("Pattycake").FlipH = true;
+                    GetNode<Sprite2D>("Pattycake").Position = new Vector2(7, GetNode<Sprite2D>("Pattycake").Position.Y);
                     GetNode<Sprite2D>("PattycakeTail").FlipH = true;
                     GetNode<Sprite2D>("PattycakeTail").Position = new Vector2(23f, GetNode<Sprite2D>("PattycakeTail").Position.Y);
                 }
