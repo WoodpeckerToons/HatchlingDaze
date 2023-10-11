@@ -213,29 +213,6 @@ public partial class Player : CharacterBody2D
 
 	}
 
-	private void Sounds()
-	{
-		if (isSliding)
-		{
-			if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-			{
-				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
-			}
-
-			if (MathF.Abs(velocity.X) <= 301)
-			{
-				AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
-			}
-		}
-		else
-		{
-			if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-			{
-				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
-			}
-		}
-	}
-
 	private void Attack()
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
@@ -650,7 +627,18 @@ public partial class Player : CharacterBody2D
 
 		if (isSliding)
 		{
-			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
+
+            if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+            {
+                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
+            }
+
+            if (MathF.Abs(velocity.X) <= 301)
+            {
+                AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+            }
+
+            if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
 			{
 				if(Velocity.X == 0)
 				{
@@ -703,7 +691,7 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
+        if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
 			if (sprite.FlipH)
 			{
@@ -1007,7 +995,12 @@ public partial class Player : CharacterBody2D
 
 	private void Animations()
 	{
-		if (!turnaround)
+        if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+        {
+            GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
+        }
+
+        if (!turnaround)
 		{
 			if (direction.X > 0)
 			{
