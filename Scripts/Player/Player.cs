@@ -182,6 +182,7 @@ public partial class Player : CharacterBody2D
 		{
 			animationPlayer.Play("pattycake_hold");
 			velocity.X = 0;
+			Velocity = velocity;
 			if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
 			{
 				onPatty = true;
