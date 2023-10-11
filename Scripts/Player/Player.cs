@@ -159,10 +159,10 @@ public partial class Player : CharacterBody2D
 				velocity.Y = -500;
 				Velocity = velocity;
 				PlaySound(springJumpSound);
-                springJump = false;
-            }
+				springJump = false;
+			}
 
-        }
+		}
 
 		MoveAndSlide();
 	}
@@ -631,17 +631,17 @@ public partial class Player : CharacterBody2D
 		if (isSliding)
 		{
 
-            if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-            {
-                GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
-            }
+			if (!GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+			{
+				GetNode<AudioStreamPlayer>("SlideAudioPlayer").Play();
+			}
 
-            if (MathF.Abs(velocity.X) <= 301)
-            {
-                AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
-            }
+			if (MathF.Abs(velocity.X) <= 301)
+			{
+				AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+			}
 
-            if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
+			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
 			{
 				if(Velocity.X == 0)
 				{
@@ -694,7 +694,7 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-        if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
+		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
 			if (sprite.FlipH)
 			{
@@ -922,7 +922,7 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
 			if (IsOnFloor() && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
-            {
+			{
 			  cancelSliding = false;
 			  velocity.Y = JumpVelocity;
 			  PlaySound(jumpSound);
@@ -998,12 +998,12 @@ public partial class Player : CharacterBody2D
 
 	private void Animations()
 	{
-        if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
-        {
-            GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
-        }
+		if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+		{
+			GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
+		}
 
-        if (!turnaround)
+		if (!turnaround)
 		{
 			if (direction.X > 0)
 			{
