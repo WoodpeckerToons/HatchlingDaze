@@ -14,7 +14,7 @@ size = Vector2(42, 12)
 size = Vector2(23, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ixuh6"]
-size = Vector2(42, 10)
+size = Vector2(42, 16)
 
 [sub_resource type="Animation" id="Animation_njmca"]
 resource_name = "Idle"
@@ -248,6 +248,7 @@ position = Vector2(0, -12)
 collision_mask = 5
 
 [node name="PlayerStillOnHead" type="CollisionShape2D" parent="PlayerOnHeadDetect"]
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ixuh6")
 debug_color = Color(0.662745, 0.317647, 1, 0.419608)
 
