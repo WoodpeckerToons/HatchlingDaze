@@ -674,6 +674,7 @@ size = Vector2(23, 8)
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
+srpingboardJumpVelocity = -600.0
 jumpSound = ExtResource("2_r1wjm")
 springJumpSound = ExtResource("3_o4ttw")
 doubleJumpSound = ExtResource("3_04bu5")
