@@ -29,6 +29,7 @@ public partial class Player : CharacterBody2D
 	AudioStreamPlayer audioPlayer;
 
 	[Export] AudioStream jumpSound;
+	[Export] AudioStream springJumpSound;
 	[Export] AudioStream doubleJumpSound;
 	[Export] AudioStream groundPoundEndSound;
 	[Export] AudioStream sittingSound;
@@ -157,9 +158,11 @@ public partial class Player : CharacterBody2D
 			{
 				velocity.Y = -500;
 				Velocity = velocity;
-				springJump = false;
-			}
-		}
+				PlaySound(springJumpSound);
+                springJump = false;
+            }
+
+        }
 
 		MoveAndSlide();
 	}
@@ -918,8 +921,8 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
-			if (IsOnFloor())
-			{
+			if (IsOnFloor() && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
+            {
 			  cancelSliding = false;
 			  velocity.Y = JumpVelocity;
 			  PlaySound(jumpSound);

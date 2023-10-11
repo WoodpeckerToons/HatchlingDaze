@@ -1,10 +1,11 @@
-[gd_scene load_steps=51 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=52 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
 [ext_resource type="AudioStream" uid="uid://yihr3pmoxfrs" path="res://SoundEffects/jump.wav" id="2_r1wjm"]
 [ext_resource type="AudioStream" uid="uid://641gxjcty6ps" path="res://SoundEffects/jump2.wav" id="3_04bu5"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerCamera.cs" id="3_026jt"]
+[ext_resource type="AudioStream" uid="uid://n2renaj08aem" path="res://SoundEffects/spring.wav" id="3_o4ttw"]
 [ext_resource type="AudioStream" uid="uid://cbg45fwphdu2w" path="res://SoundEffects/crinkle.wav" id="4_07j71"]
 [ext_resource type="Texture2D" uid="uid://cn371je8doxu4" path="res://Sprites/Particles/Slide_Dust.png" id="4_luqvh"]
 [ext_resource type="AudioStream" uid="uid://j8kqammp541s" path="res://SoundEffects/B01_00_01.WAV" id="5_3i2lq"]
@@ -674,6 +675,7 @@ size = Vector2(23, 8)
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
 jumpSound = ExtResource("2_r1wjm")
+springJumpSound = ExtResource("3_o4ttw")
 doubleJumpSound = ExtResource("3_04bu5")
 groundPoundEndSound = ExtResource("4_07j71")
 sittingSound = ExtResource("4_07j71")
