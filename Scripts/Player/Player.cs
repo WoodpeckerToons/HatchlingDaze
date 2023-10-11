@@ -25,6 +25,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float gravityModifier = 1f;
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
+	[Export] public float srpingboardJumpVelocity = -500f;
 
 	AudioStreamPlayer audioPlayer;
 
@@ -156,7 +157,7 @@ public partial class Player : CharacterBody2D
 
 			if (springJump)
 			{
-				velocity.Y = -500;
+				velocity.Y = srpingboardJumpVelocity;
 				Velocity = velocity;
 				PlaySound(springJumpSound);
 				springJump = false;
