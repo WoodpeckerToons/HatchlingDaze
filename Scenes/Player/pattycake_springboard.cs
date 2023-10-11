@@ -40,7 +40,6 @@ public partial class pattycake_springboard : StaticBody2D
             {
                 if (!(bool)player.Get("groundPound") && !(bool)player.Get("sitting"))
                 {
-                    GD.Print("Jump");
                     player.Set("springJump", true);
                     squish = false;
                 }

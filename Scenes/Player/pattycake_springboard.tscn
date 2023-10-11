@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=3 uid="uid://dswsdsse2n82p"]
+[gd_scene load_steps=19 format=3 uid="uid://dswsdsse2n82p"]
 
 [ext_resource type="Script" path="res://Scenes/Player/pattycake_springboard.cs" id="1_8xyor"]
 [ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="1_kty2o"]
 [ext_resource type="AudioStream" uid="uid://betqsryonalbh" path="res://SoundEffects/Honkey_Sound.wav" id="2_62osj"]
 [ext_resource type="AudioStream" uid="uid://b3lclevwxcf23" path="res://SoundEffects/super-stomp.wav" id="3_i54rr"]
 [ext_resource type="Texture2D" uid="uid://e2idr85o6wli" path="res://Sprites/Player/Pattycake Tail.png" id="4_u87nr"]
+[ext_resource type="AudioStream" uid="uid://nq7q5fb1i0ww" path="res://SoundEffects/smoke.wav" id="6_wr154"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3alqi"]
 size = Vector2(42, 12)
@@ -125,6 +126,21 @@ tracks/2/keys = {
 "update": 1,
 "values": [Vector2i(0, 0), Vector2i(3, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)]
 }
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("6_wr154")
+}],
+"times": PackedFloat32Array(0.2)
+}
+tracks/3/use_blend = true
 
 [sub_resource type="Animation" id="Animation_xovkx"]
 resource_name = "Squish"
