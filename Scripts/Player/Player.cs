@@ -101,22 +101,22 @@ public partial class Player : CharacterBody2D
 	{
 		int posMargin = 0;
 
-        for (int i = 0; i < pattyStack.Count; i++)
+		for (int i = 0; i < pattyStack.Count; i++)
 		{
-            pattyStack[i].GetNode<StaticBody2D>(".").Set("stack", true);
-            pattyStack[i].GetNode<StaticBody2D>(".").Position = new Vector2(pattyStack[i].GetNode<StaticBody2D>(".").Position.X, pattyStack[i].GetNode<StaticBody2D>(".").Position.Y + posMargin);
-            posMargin += 9;
+			pattyStack[i].GetNode<StaticBody2D>(".").Set("stack", true);
+			pattyStack[i].GetNode<StaticBody2D>(".").Position = new Vector2(pattyStack[i].GetNode<StaticBody2D>(".").Position.X, pattyStack[i].GetNode<StaticBody2D>(".").Position.Y + posMargin);
+			posMargin += 9;
 		}
 	}
 
 	public void ClearPattycakeStack()
 	{
-        for (int i = 0; i < pattyStack.Count; i++)
-        {
-            pattyStack[i].QueueFree();
-        }
+		for (int i = 0; i < pattyStack.Count; i++)
+		{
+			pattyStack[i].QueueFree();
+		}
 		pattyStack.Clear();
-    }
+	}
 
 	public override void _Ready()
 	{
@@ -134,15 +134,15 @@ public partial class Player : CharacterBody2D
 	{
 		if(animationPlayer.CurrentAnimation == "Stuff")
 		{
-            pattyHolding = false;
-            return;
+			pattyHolding = false;
+			return;
 		}
 
 		SummonPattycake();
 
 		if (pattyHolding)
 		{
-            return;
+			return;
 		}
 
 		FloorConstantSpeed = isSliding;

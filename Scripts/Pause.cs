@@ -41,15 +41,15 @@ public partial class Pause : CanvasLayer
 
 	public override void _PhysicsProcess(double delta)
 	{
-        if (cheatIndex == cheat.Length)
-        {
-            GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("cheatyertle", true);
-            cheatIndex = 0;
-            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = cheatConfirm;
-            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
-        }
+		if (cheatIndex == cheat.Length)
+		{
+			GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("cheatyertle", true);
+			cheatIndex = 0;
+			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = cheatConfirm;
+			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+		}
 
-        if (debugInputShow)
+		if (debugInputShow)
 		{
 			GetNode<Sprite2D>("ControllerSprite").Show();
 
@@ -159,44 +159,44 @@ public partial class Pause : CanvasLayer
 			GetNode<Sprite2D>("ControllerSprite").Hide();
 		}
 
-        if (Input.IsActionJustPressed(INPUT_PAUSE))
-        {
-            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
-            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
-            isPause = !isPause;
-            GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
-            GetTree().Paused = isPause;
-        }
+		if (Input.IsActionJustPressed(INPUT_PAUSE))
+		{
+			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+			isPause = !isPause;
+			GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+			GetTree().Paused = isPause;
+		}
 
-        if (isPause)
-        {
-            if (Input.IsActionJustPressed(INPUT_DEBUG1))
-            {
-                GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible;
-            }
-            else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible)
-            {
-                GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
-            }
-        }
-        else
-        {
-            if (Input.IsActionJustPressed(INPUT_DEBUG1))
-            {
-                debugInputShow = !debugInputShow;
-            }
-        }
+		if (isPause)
+		{
+			if (Input.IsActionJustPressed(INPUT_DEBUG1))
+			{
+				GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible;
+			}
+			else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible)
+			{
+				GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
+			}
+		}
+		else
+		{
+			if (Input.IsActionJustPressed(INPUT_DEBUG1))
+			{
+				debugInputShow = !debugInputShow;
+			}
+		}
 
-    }
+	}
 
-    public override void _Input(InputEvent @event)
-    {
+	public override void _Input(InputEvent @event)
+	{
 		if (@event.IsPressed() && isPause)
 		{
 			if (cheat[cheatIndex] == @event.AsText())
 			{
-                if (cheatIndex < cheat.Length)
-                {
+				if (cheatIndex < cheat.Length)
+				{
 					cheatIndex++;
 				}
 			}
@@ -204,10 +204,10 @@ public partial class Pause : CanvasLayer
 			{
 				cheatIndex = 0;
 			}
-        }
-    }
+		}
+	}
 
-    public void SetWeaponBox(string weapon)
+	public void SetWeaponBox(string weapon)
 	{
 		weaponBox.Texture = (Texture2D)GD.Load($"res://Sprites/Weapons/{weapon}.png");
 	}
