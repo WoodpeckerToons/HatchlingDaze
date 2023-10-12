@@ -130,6 +130,13 @@ public partial class pattycake_springboard : StaticBody2D
     private void OnSmokeDone()
     {
         player.Set("pattySpringSpawned", false);
-        QueueFree();
+        if ((bool)player.Get("cheatyertle"))
+        {
+            player.Call("ClearPattycakeStack");
+        }
+        else
+        {
+            QueueFree();
+        }
     }
 }
