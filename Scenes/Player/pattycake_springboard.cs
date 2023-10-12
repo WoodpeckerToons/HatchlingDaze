@@ -19,13 +19,14 @@ public partial class pattycake_springboard : StaticBody2D
     {
         if (player != null)
         {
+
             if (stack)
             {
                 CallDeferred("DisableCollision");
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
             }
 
-            if (!playerOnHead && !stack && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
+            if (!playerOnHead && !stack && !squish && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("smoke");
                 disapear = true;
@@ -65,7 +66,7 @@ public partial class pattycake_springboard : StaticBody2D
     }
     private void _on_PlayerDetect_body_entered(Node other)
     {
-        if (other.Name == "Player" && !disapear && !pattyOnHead)
+        if (other.Name == "Player" && !disapear && !pattyOnHead && !squish)
         {
             if(player == null)
             {
@@ -88,7 +89,7 @@ public partial class pattycake_springboard : StaticBody2D
     }
     private void _on_PlayerDetect_body_exited(Node other)
     {
-        if (other.Name == "Player" && !disapear)
+        if (other.Name == "Player" && !disapear && !(bool)other.Get("groundPound"))
         {
             playerOnHead = false;
             if (!pattyOnHead)

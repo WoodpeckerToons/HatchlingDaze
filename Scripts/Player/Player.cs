@@ -132,11 +132,17 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if(animationPlayer.CurrentAnimation == "Stuff")
+		{
+            pattyHolding = false;
+            return;
+		}
+
 		SummonPattycake();
 
 		if (pattyHolding)
 		{
-			return;
+            return;
 		}
 
 		FloorConstantSpeed = isSliding;
@@ -225,10 +231,10 @@ public partial class Player : CharacterBody2D
 				pattyHolding = false;
 			}
 
-			/*if(Input.IsActionJustPressed(INPUT_DOWN))
+			if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
-
-			}*/
+				animationPlayer.Play("Stuff");
+			}
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
