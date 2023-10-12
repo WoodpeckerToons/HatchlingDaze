@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using static Godot.Image;
 
 public partial class Player : CharacterBody2D
@@ -87,6 +88,36 @@ public partial class Player : CharacterBody2D
 	public bool springJump;
 	private bool cheatyertle;
 
+	public List<Node> pattyStack = new List<Node>();
+
+
+	public void AddToPattyStack(Node node)
+	{
+		pattyStack.Add(node);
+		GD.Print(pattyStack.Count);
+	}
+
+	public void StackThePattycakes()
+	{
+		int posMargin = 0;
+
+        for (int i = 0; i < pattyStack.Count; i++)
+		{
+            pattyStack[i].GetNode<StaticBody2D>(".").Set("stack", true);
+            pattyStack[i].GetNode<StaticBody2D>(".").Position = new Vector2(pattyStack[i].GetNode<StaticBody2D>(".").Position.X, pattyStack[i].GetNode<StaticBody2D>(".").Position.Y + posMargin);
+            posMargin += 9;
+		}
+	}
+
+	public void ClearPattycakeStack()
+	{
+        for (int i = 0; i < pattyStack.Count; i++)
+        {
+            pattyStack[i].QueueFree();
+        }
+		pattyStack.Clear();
+    }
+
 	public override void _Ready()
 	{
 		SetMeta("type", "player");
@@ -160,6 +191,7 @@ public partial class Player : CharacterBody2D
 				velocity.Y = srpingboardJumpVelocity;
 				Velocity = velocity;
 				PlaySound(springJumpSound);
+				ClearPattycakeStack();
 				springJump = false;
 			}
 

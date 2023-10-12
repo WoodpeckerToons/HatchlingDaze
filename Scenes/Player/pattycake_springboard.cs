@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class pattycake_springboard : StaticBody2D
 {
@@ -8,6 +9,7 @@ public partial class pattycake_springboard : StaticBody2D
     [Export]private bool pattyOnHead;
     private bool disapear;
     private bool squish;
+    private bool stack;
     private bool onSpawn = true;
     [Export] private AudioStream sound;
     [Export] private AudioStream squishpSound;
@@ -17,7 +19,13 @@ public partial class pattycake_springboard : StaticBody2D
     {
         if (player != null)
         {
-            if (!playerOnHead && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
+            if (stack)
+            {
+                CallDeferred("DisableCollision");
+                GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
+            }
+
+            if (!playerOnHead && !stack && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
             {
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("smoke");
                 disapear = true;
@@ -62,10 +70,15 @@ public partial class pattycake_springboard : StaticBody2D
             if(player == null)
             {
                 player = other;
+
+                if ((bool)other.Get("cheatyertle"))
+                {
+                    other.Call("AddToPattyStack", GetNode<Node>("."));
+                }
             }
 
             playerOnHead = true;
-            if (!(bool)other.Get("groundPound"))
+            if (!(bool)other.Get("groundPound") && !stack)
             {
                 audioPlayer.Stream = sound;
                 audioPlayer.Play();
@@ -89,7 +102,7 @@ public partial class pattycake_springboard : StaticBody2D
 
         private void Squish(Node body)
     {
-        if(body.Name == "Player" && !pattyOnHead)
+        if(body.Name == "Player" && !pattyOnHead && !stack)
         {
             if ((bool)body.Get("groundPound"))
             {
@@ -98,6 +111,10 @@ public partial class pattycake_springboard : StaticBody2D
                 body.Set("groundPoundEnemyHit", true);
                 body.Call("PlaySound", squishpSound);
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
+                if ((bool)body.Get("cheatyertle"))
+                {
+                    body.Call("StackThePattycakes");
+                }
                 squish = true;
             }
         }

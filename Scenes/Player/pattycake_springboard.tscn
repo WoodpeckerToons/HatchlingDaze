@@ -203,7 +203,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pq2ya"]
-size = Vector2(42, 4)
+size = Vector2(42, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f0w8p"]
 size = Vector2(42, 6)
@@ -265,6 +265,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="PlayerGroundPound" type="CollisionShape2D" parent="PlayerGroundPoundCheck"]
+position = Vector2(0, -9.5)
 shape = SubResource("RectangleShape2D_pq2ya")
 debug_color = Color(0, 0.643137, 0.282353, 0.419608)
 
