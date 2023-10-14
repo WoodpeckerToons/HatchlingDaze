@@ -210,7 +210,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
-			if(!pattySpringSpawned || cheatyertle)
+            if (!pattyHolding)
+            {
+                animationPlayer.Play("pattycake_hold");
+            }
+            if (!pattySpringSpawned || cheatyertle)
 			{
 				if (pattyHolding && onPatty)
 				{
@@ -222,7 +226,6 @@ public partial class Player : CharacterBody2D
 
 		if (pattyHolding)
 		{
-			animationPlayer.Play("pattycake_hold");
 			velocity.X = 0;
 			Velocity = velocity;
 			if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
@@ -234,7 +237,8 @@ public partial class Player : CharacterBody2D
 			if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
 				animationPlayer.Play("Stuff");
-			}
+                onPatty = false;
+            }
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
