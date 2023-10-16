@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=56 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://bboqkiidjrdsi" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -665,6 +665,22 @@ tracks/0/keys = {
 "values": [Vector2i(2, 16)]
 }
 
+[sub_resource type="Animation" id="Animation_iea6h"]
+resource_name = "pattycake_hide"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(3, 11), Vector2i(2, 11), Vector2i(1, 11), Vector2i(0, 11)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -698,6 +714,7 @@ _data = {
 "Stuff_Idle": SubResource("Animation_3c6ca"),
 "TurnAround": SubResource("Animation_omajo"),
 "Walk": SubResource("Animation_j6sje"),
+"pattycake_hide": SubResource("Animation_iea6h"),
 "pattycake_hold": SubResource("Animation_hk01r"),
 "pattycake_hold_ride": SubResource("Animation_q65ac")
 }

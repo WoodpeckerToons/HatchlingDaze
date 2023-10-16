@@ -222,6 +222,12 @@ public partial class Player : CharacterBody2D
                     animationPlayer.Play("pattycake_hold");
                 }
 			}
+
+			if(pattyHolding)
+			{
+                animationPlayer.Play("pattycake_hide");
+            }
+
 			if (!pattySpringSpawned || cheatyertle)
 			{
 				if (pattyHolding && onPatty)
@@ -1135,7 +1141,7 @@ public partial class Player : CharacterBody2D
 				{
 					animationPlayer.Play("Run");
 				}
-				else if (direction.X == 0 && !turnaround)
+				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "pattycake_hide")
 				{
 					if (stuff)
 					{
