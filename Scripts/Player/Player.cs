@@ -215,18 +215,18 @@ public partial class Player : CharacterBody2D
 			{
 				if (onPatty)
 				{
-                    animationPlayer.Play("pattycake_hold_ride");
-                }
+					animationPlayer.Play("pattycake_hold_ride");
+				}
 				else
 				{
-                    animationPlayer.Play("pattycake_hold");
-                }
+					animationPlayer.Play("pattycake_hold");
+				}
 			}
 
 			if(pattyHolding)
 			{
-                animationPlayer.Play("pattycake_hide");
-            }
+				animationPlayer.Play("pattycake_hide");
+			}
 
 			if (!pattySpringSpawned || cheatyertle)
 			{
@@ -253,8 +253,8 @@ public partial class Player : CharacterBody2D
 			{
 				animationPlayer.Play("Stuff");
 				onPatty = false;
-                stuff = true;
-            }
+				stuff = true;
+			}
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
@@ -1145,8 +1145,8 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        animationPlayer.Play("Stuff_Idle");
-                    }
+						animationPlayer.Play("Stuff_Idle");
+					}
 					else
 					{
 						animationPlayer.Play("Idle");
