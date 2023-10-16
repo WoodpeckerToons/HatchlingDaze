@@ -86,6 +86,7 @@ public partial class Player : CharacterBody2D
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
+	private bool stuff;
 	private bool cheatyertle;
 
 	public List<Node> pattyStack = new List<Node>();
@@ -212,7 +213,14 @@ public partial class Player : CharacterBody2D
 		{
 			if (!pattyHolding)
 			{
-				animationPlayer.Play("pattycake_hold");
+				if (onPatty)
+				{
+                    animationPlayer.Play("pattycake_hold_ride");
+                }
+				else
+				{
+                    animationPlayer.Play("pattycake_hold");
+                }
 			}
 			if (!pattySpringSpawned || cheatyertle)
 			{
@@ -222,6 +230,7 @@ public partial class Player : CharacterBody2D
 				}
 				pattyHolding = !pattyHolding;
 			}
+			stuff = false;
 		}
 
 		if (pattyHolding)
@@ -238,7 +247,8 @@ public partial class Player : CharacterBody2D
 			{
 				animationPlayer.Play("Stuff");
 				onPatty = false;
-			}
+                stuff = true;
+            }
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
@@ -1127,7 +1137,14 @@ public partial class Player : CharacterBody2D
 				}
 				else if (direction.X == 0 && !turnaround)
 				{
-					animationPlayer.Play("Idle");
+					if (stuff)
+					{
+                        animationPlayer.Play("Stuff_Idle");
+                    }
+					else
+					{
+						animationPlayer.Play("Idle");
+					}
 				}
 
 				if (Input.IsActionJustPressed(INPUT_JUMP) && !sittingAnim)
