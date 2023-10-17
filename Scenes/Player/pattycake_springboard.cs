@@ -10,6 +10,7 @@ public partial class pattycake_springboard : StaticBody2D
     private bool disapear;
     private bool squish;
     private bool stack;
+    private bool laugh;
     private bool onSpawn = true;
     [Export] private AudioStream sound;
     [Export] private AudioStream squishpSound;
@@ -109,7 +110,11 @@ public partial class pattycake_springboard : StaticBody2D
             {
                 CallDeferred("DisableCollision");
                 body.Set("groundPoundHit", true);
-                body.Set("groundPoundEnemyHit", true);
+                if (!laugh)
+                {
+                    body.Set("groundPoundEnemyHit", true);
+                    laugh = true;
+                }
                 body.Call("PlaySound", squishpSound);
                 GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
                 if ((bool)body.Get("cheatyertle"))

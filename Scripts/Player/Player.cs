@@ -217,6 +217,10 @@ public partial class Player : CharacterBody2D
 				{
 					animationPlayer.Play("pattycake_hold_ride");
 				}
+				else if (stuff)
+				{
+                    animationPlayer.Play("pattycake_hold_stuff");
+                }
 				else
 				{
 					animationPlayer.Play("pattycake_hold");
