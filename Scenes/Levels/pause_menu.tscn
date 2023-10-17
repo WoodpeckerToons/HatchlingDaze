@@ -1,15 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=8 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
 [ext_resource type="Texture2D" uid="uid://h00vam768x5w" path="res://Sprites/controller.png" id="3_1fui5"]
 [ext_resource type="AudioStream" uid="uid://d3wrpg1e0eq0x" path="res://SoundEffects/cheatconfirm.wav" id="3_3lp1k"]
-
-[sub_resource type="FontVariation" id="FontVariation_iow7y"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_o5kjc"]
-font = SubResource("FontVariation_iow7y")
-font_size = 35
+[ext_resource type="Texture2D" uid="uid://b5k776hrysdb7" path="res://Sprites/pause.png" id="4_7nejr"]
 
 [sub_resource type="Animation" id="Animation_ca6so"]
 resource_name = "DebugFrame"
@@ -58,6 +53,7 @@ weaponBox = NodePath("Control/TextureRect")
 cheat = PackedStringArray("Y", "E", "R", "T", "L", "E")
 
 [node name="Control" type="Control" parent="."]
+layout_direction = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,17 +71,67 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0784314, 0.0784314, 0.0784314, 0.588235)
 
-[node name="Label" type="Label" parent="Control/PauseMenu"]
+[node name="ResumeButton" type="Button" parent="Control/PauseMenu"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -21.0
+offset_right = 26.0
+offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Game Paused"
-label_settings = SubResource("LabelSettings_o5kjc")
-horizontal_alignment = 1
-vertical_alignment = 1
+action_mode = 0
+text = "Resume"
+
+[node name="OptionsButton" type="Button" parent="Control/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = 27.0
+offset_right = 26.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+action_mode = 0
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="Control/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = 77.0
+offset_right = 26.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+action_mode = 0
+text = "Quit"
+
+[node name="TextureRect2" type="TextureRect" parent="Control/PauseMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_top = 8.0
+offset_right = 338.0
+offset_bottom = 159.0
+grow_horizontal = 2
+scale = Vector2(0.519999, 0.52)
+texture = ExtResource("4_7nejr")
+stretch_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="Control"]
 layout_mode = 1
@@ -229,3 +275,7 @@ position = Vector2(-10, 0)
 texture = ExtResource("3_1fui5")
 region_enabled = true
 region_rect = Rect2(107, 99, 11, 10)
+
+[connection signal="pressed" from="Control/PauseMenu/ResumeButton" to="." method="ResumeButton"]
+[connection signal="pressed" from="Control/PauseMenu/OptionsButton" to="." method="OptionsButton"]
+[connection signal="pressed" from="Control/PauseMenu/QuitButton" to="." method="QuitButton"]

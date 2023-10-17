@@ -166,6 +166,7 @@ public partial class Pause : CanvasLayer
 			isPause = !isPause;
 			GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
 			GetTree().Paused = isPause;
+			GetNode<Button>("Control/PauseMenu/ResumeButton").GrabFocus();
 		}
 
 		if (isPause)
@@ -216,4 +217,23 @@ public partial class Pause : CanvasLayer
 	{
 		GetTree().Paused = pause;
 	}
+
+	public void ResumeButton()
+	{
+        GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+        GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+        isPause = !isPause;
+        GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+        GetTree().Paused = isPause;
+    }
+
+    public void OptionsButton()
+    {
+
+    }
+
+    public void QuitButton()
+    {
+		GetTree().Quit();
+    }
 }
