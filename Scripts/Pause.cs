@@ -220,20 +220,20 @@ public partial class Pause : CanvasLayer
 
 	public void ResumeButton()
 	{
-        GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
-        GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
-        isPause = !isPause;
-        GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
-        GetTree().Paused = isPause;
-    }
+		GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+		GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
+		isPause = !isPause;
+		GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+		GetTree().Paused = isPause;
+	}
 
-    public void OptionsButton()
-    {
+	public void OptionsButton()
+	{
 
-    }
+	}
 
-    public void QuitButton()
-    {
+	public void QuitButton()
+	{
 		GetTree().Quit();
-    }
+	}
 }
