@@ -18,7 +18,7 @@ config/icon="res://Sprites/Tina Icon.png"
 [display]
 
 window/size/viewport_width=768
-window/size/viewport_height=432
+window/size/viewport_height=448
 window/stretch/mode="viewport"
 window/stretch/scale=2.0
 window/snap/snap_2d_transforms_to_pixel=false
