@@ -799,7 +799,6 @@ libraries = {
 }
 
 [node name="Camera2D" type="Camera2D" parent="."]
-offset = Vector2(0, -32)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 script = ExtResource("3_026jt")
