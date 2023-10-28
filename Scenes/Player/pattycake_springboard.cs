@@ -79,7 +79,7 @@ public partial class pattycake_springboard : StaticBody2D
                 }
             }
 
-            playerOnHead = true;
+            
             if (!(bool)other.Get("groundPound") && !stack)
             {
                 audioPlayer.Stream = sound;
@@ -92,7 +92,7 @@ public partial class pattycake_springboard : StaticBody2D
     {
         if (other.Name == "Player" && !disapear && !(bool)other.Get("groundPound"))
         {
-            playerOnHead = false;
+            
             if (!pattyOnHead)
             {
                 CallDeferred("EnableCollision");
@@ -101,8 +101,15 @@ public partial class pattycake_springboard : StaticBody2D
         }
 
     }
-
-        private void Squish(Node body)
+    private void DetectPlayerBufferEnter(Node other)
+    {
+        playerOnHead = true;
+    }
+    private void DetectPlayerBufferExit(Node other)
+    {
+        playerOnHead = false;
+    }
+    private void Squish(Node body)
     {
         if(body.Name == "Player" && !pattyOnHead && !stack)
         {

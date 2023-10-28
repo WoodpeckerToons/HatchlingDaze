@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dswsdsse2n82p"]
+[gd_scene load_steps=20 format=3 uid="uid://dswsdsse2n82p"]
 
 [ext_resource type="Script" path="res://Scenes/Player/pattycake_springboard.cs" id="1_8xyor"]
 [ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="1_kty2o"]
@@ -211,6 +211,9 @@ size = Vector2(42, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhs1v"]
 size = Vector2(42, 5.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6el1d"]
+size = Vector2(42, 67)
+
 [node name="PattycakeSpringboard" type="StaticBody2D" node_paths=PackedStringArray("audioPlayer")]
 collision_layer = 5
 script = ExtResource("1_8xyor")
@@ -285,6 +288,17 @@ collision_mask = 0
 position = Vector2(0, 6.25)
 shape = SubResource("RectangleShape2D_uhs1v")
 
+[node name="MakeSurePlayerIsDetect" type="Area2D" parent="."]
+collision_layer = 5
+
+[node name="MakeSurePlayerIsDetectColl" type="CollisionShape2D" parent="MakeSurePlayerIsDetect"]
+z_index = -1
+position = Vector2(0, -23.5)
+shape = SubResource("RectangleShape2D_6el1d")
+debug_color = Color(0.952941, 0.223529, 0, 0.419608)
+
 [connection signal="body_entered" from="PlayerOnHeadDetect" to="." method="_on_PlayerDetect_body_entered"]
 [connection signal="body_exited" from="PlayerOnHeadDetect" to="." method="_on_PlayerDetect_body_exited"]
 [connection signal="body_entered" from="PlayerGroundPoundCheck" to="." method="Squish"]
+[connection signal="body_entered" from="MakeSurePlayerIsDetect" to="." method="DetectPlayerBufferEnter"]
+[connection signal="body_exited" from="MakeSurePlayerIsDetect" to="." method="DetectPlayerBufferExit"]
