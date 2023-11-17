@@ -48,10 +48,23 @@ public partial class pattycake_springboard : StaticBody2D
 
             if (squish && !pattyOnHead)
             {
-                if (!(bool)player.Get("groundPound") && !(bool)player.Get("sitting"))
+                if (!(bool)player.Get("groundPound"))
                 {
-                    player.Set("springJump", true);
-                    squish = false;
+                    if ((bool)player.Get("sitting"))
+                    {
+                        if(player.GetNode<CharacterBody2D>(".").Position.X != Position.X)
+                        {
+                            player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X, player.GetNode<CharacterBody2D>(".").Position.Y);
+                        }
+                        AnimationPlayer playerAnim = (AnimationPlayer)player.Get("animationPlayer");
+                        playerAnim.Play("SpringJump");
+                        //GetNode<AnimationPlayer>("AnimationPlayer").Play("SpringJump");
+                    }
+                    else
+                    {
+                        player.Set("springJump", true);
+                        squish = false;
+                    }
                 }
 
             }
