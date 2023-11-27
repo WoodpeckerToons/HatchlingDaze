@@ -63,9 +63,9 @@ public partial class pattycake_springboard : StaticBody2D
                                 player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X - 5, player.GetNode<CharacterBody2D>(".").Position.Y);
                             }
                         }
-                        AnimationPlayer playerAnim = (AnimationPlayer)player.Get("animationPlayer");
-                        playerAnim.Play("SpringJump");
-                        GetNode<AnimationPlayer>("AnimationPlayer").Play("SpringJump");
+                        //AnimationPlayer playerAnim = (AnimationPlayer)player.Get("animationPlayer");
+                        //playerAnim.Play("SpringJump");
+                        //GetNode<AnimationPlayer>("AnimationPlayer").Play("SpringJump");
                     }
                     else
                     {

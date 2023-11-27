@@ -133,7 +133,7 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if(animationPlayer.CurrentAnimation == "Stuff")
+		if(animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
 			return;
@@ -247,7 +247,7 @@ public partial class Player : CharacterBody2D
 		{
 			velocity.X = 0;
 			Velocity = velocity;
-			if ((Input.IsActionJustPressed(INPUT_LEFT) || Input.IsActionJustPressed(INPUT_RIGHT)))
+			if ((Input.IsActionJustPressed(INPUT_ATTACK)))
 			{
 				onPatty = true;
 				pattyHolding = false;
@@ -262,14 +262,7 @@ public partial class Player : CharacterBody2D
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
-				PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
-				Node newPattySpring = (Node)pattySpring.Instantiate();
-				GetTree().Root.GetChild(0).AddChild(newPattySpring);
-				newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 15f);
-				Position = new Vector2(Position.X, Position.Y - 10f);
-				pattySpringSpawned = true;
-				onPatty = false;
-				pattyHolding = false;
+				animationPlayer.Play("Spawn_Pattycake");
 			}
 
 			isSliding = false;
@@ -278,6 +271,18 @@ public partial class Player : CharacterBody2D
 		}
 
 	}
+
+	public void SpawnPattycake()
+	{
+        PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
+        Node newPattySpring = (Node)pattySpring.Instantiate();
+        GetTree().Root.GetChild(0).AddChild(newPattySpring);
+        newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 15f);
+        Position = new Vector2(Position.X, Position.Y - 10f);
+        pattySpringSpawned = true;
+        onPatty = false;
+        pattyHolding = false;
+    }
 
 	private void Attack()
 	{
