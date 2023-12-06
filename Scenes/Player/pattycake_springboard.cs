@@ -103,9 +103,9 @@ public partial class pattycake_springboard : StaticBody2D
 				audioPlayer.Play();
 			}
 			GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle");
-            AnimationPlayer playerAnim = (AnimationPlayer)player.Get("animationPlayer");
-            playerAnim.Play("Pattycake_Landing");
-        }
+			AnimationPlayer playerAnim = (AnimationPlayer)player.Get("animationPlayer");
+			playerAnim.Play("Pattycake_Landing");
+		}
 	}
 	private void _on_PlayerDetect_body_exited(Node other)
 	{
@@ -116,8 +116,8 @@ public partial class pattycake_springboard : StaticBody2D
 			{
 				CallDeferred("EnableCollision");
 				GetNode<AnimationPlayer>("AnimationPlayer").Play("Idle_2");
-            }
-        }
+			}
+		}
 
 	}
 	private void DetectPlayerBufferEnter(Node other)
