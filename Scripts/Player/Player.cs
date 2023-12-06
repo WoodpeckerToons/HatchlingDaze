@@ -1158,7 +1158,10 @@ public partial class Player : CharacterBody2D
 					}
 					else
 					{
-						animationPlayer.Play("Idle");
+						if(animationPlayer.CurrentAnimation != "Pattycake_Landing")
+						{
+							animationPlayer.Play("Idle");
+						}
 					}
 				}
 
@@ -1178,7 +1181,10 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-					animationPlayer.Play("Fall");
+					if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+					{
+						animationPlayer.Play("Fall");
+					}
 					sittingAnim = false;
 				}
 			}
@@ -1186,7 +1192,10 @@ public partial class Player : CharacterBody2D
 			{
 				if (Velocity.Y >= 0.1f)
 				{
-					animationPlayer.Play("Fall");
+					if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+					{
+						animationPlayer.Play("Fall");
+					}
 				}
 				else if (Velocity.Y <= 0.1f && !sittingAnim)
 				{

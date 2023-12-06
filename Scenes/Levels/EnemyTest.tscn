@@ -319,10 +319,10 @@ position = Vector2(8.49945, 0)
 shape = SubResource("1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "Idle"
 libraries = {
 "": SubResource("AnimationLibrary_b4lpc")
 }
+autoplay = "Idle"
 
 [node name="SquishHitbox" type="CharacterBody2D" parent="."]
 collision_layer = 5

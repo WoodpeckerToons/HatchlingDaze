@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=60 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -552,7 +552,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_vkep7"]
 resource_name = "Spawn_Pattycake"
-length = 0.4
+length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -560,10 +560,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [50, 51, 52]
+"values": [50, 51, 52, 53]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -749,6 +749,22 @@ tracks/0/keys = {
 "values": [66, 65, 64, 63, 62, 61, 60]
 }
 
+[sub_resource type="Animation" id="Animation_sp3lv"]
+resource_name = "Pattycake_Landing"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [53]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -763,6 +779,7 @@ _data = {
 "Jump": SubResource("Animation_167bu"),
 "PattyIdle": SubResource("Animation_pohnw"),
 "PattyWalk": SubResource("Animation_2get8"),
+"Pattycake_Landing": SubResource("Animation_sp3lv"),
 "RESET": SubResource("Animation_tnrpk"),
 "Roll": SubResource("Animation_rkdlb"),
 "Run": SubResource("Animation_625j2"),
