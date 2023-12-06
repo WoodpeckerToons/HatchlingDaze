@@ -21,6 +21,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float walkSpeed = 200f;
 	[Export] public float runSpeed = 250f;
 	[Export] public float pattyStuffSpdModif;
+	[Export] public float pattyStuffJmpModif;
 	[Export] public float pattyStuffSlideModif;
 	[Export] private float speedSlopeModifier = 20f;
 
@@ -552,7 +553,7 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-				velocity.X = Mathf.MoveToward(velocity.X, (700 * pattyStuffSlideModif) * GetSlopeDirection(), (3 * pattyStuffSlideModif) * (1 + GetSlopeAngle()));
+				velocity.X = Mathf.MoveToward(velocity.X, 1250 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()) * pattyStuffSlideModif);
 			}
 		}
 		else
@@ -1017,7 +1018,7 @@ public partial class Player : CharacterBody2D
 
 	private void TapToRun(double delta)
 	{
-		if(Input.IsActionJustPressed(INPUT_RIGHT))
+		if(Input.IsActionJustPressed(INPUT_RIGHT) && !stuff)
 		{
 			if (tapToRun == 0)
 			{
@@ -1106,10 +1107,17 @@ public partial class Player : CharacterBody2D
 			if (IsOnFloor() && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
 			{
 			  cancelSliding = false;
-			  velocity.Y = JumpVelocity;
+				if (stuff)
+				{
+					velocity.Y = JumpVelocity * pattyStuffJmpModif;
+				}
+				else
+				{
+                    velocity.Y = JumpVelocity;
+                }
 			  PlaySound(jumpSound);
 			}
-			if (!IsOnFloor() && doubleJump)
+			if (!IsOnFloor() && doubleJump && !stuff)
 			{
 				PlaySound(doubleJumpSound);
 
