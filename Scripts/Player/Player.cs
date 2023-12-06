@@ -20,7 +20,9 @@ public partial class Player : CharacterBody2D
 	public float maxSpeed = 250f;
 	[Export] public float walkSpeed = 200f;
 	[Export] public float runSpeed = 250f;
-	[Export] private float speedSlopeModifier = 20f;
+	[Export] public float pattyStuffSpdModif;
+    [Export] public float pattyStuffSlideModif;
+    [Export] private float speedSlopeModifier = 20f;
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
 	[Export] public float gravityModifier = 1f;
@@ -530,7 +532,14 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor())
 		{
-			velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+			if (!stuff)
+			{
+				velocity.X = Mathf.MoveToward(velocity.X, 700 * GetSlopeDirection(), 3 * (1 + GetSlopeAngle()));
+			}
+			else
+			{
+                velocity.X = Mathf.MoveToward(velocity.X, (700 * pattyStuffSlideModif) * GetSlopeDirection(), (3 * pattyStuffSlideModif) * (1 + GetSlopeAngle()));
+            }
 		}
 		else
 		{
@@ -929,7 +938,7 @@ public partial class Player : CharacterBody2D
 		}
 
 
-		if (Input.IsActionJustPressed(INPUT_LEFT))
+		if (Input.IsActionJustPressed(INPUT_LEFT) && !stuff)
 		{
 			if (tapToRun == 0)
 			{
@@ -966,7 +975,14 @@ public partial class Player : CharacterBody2D
 
 		if (tapToRun < 2)
 		{
-			maxSpeed = walkSpeed;
+			if (!stuff)
+			{
+				maxSpeed = walkSpeed;
+			}
+			else
+			{
+                maxSpeed = walkSpeed * pattyStuffSpdModif;
+            }
 		}
 		else
 		{
