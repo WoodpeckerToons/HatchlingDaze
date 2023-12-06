@@ -1335,7 +1335,14 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Fall_Back_Stuff");
+						if(velocity.Y < 0)
+						{
+                            animationPlayer.Play("Slide_Flat_Back_Jump_Stuff");
+                        }
+						else
+						{
+							animationPlayer.Play("Fall_Back_Stuff");
+						}
 					}
 					else
 					{
@@ -1348,7 +1355,14 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Fall_Stuff");
+                            if (velocity.Y < 0)
+                            {
+                                animationPlayer.Play("Slide_Flat_Jump_Stuff");
+                            }
+                            else
+                            {
+                                animationPlayer.Play("Fall_Stuff");
+                            }
 						}
 						else
 						{
