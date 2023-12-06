@@ -250,10 +250,10 @@ tracks/1/path = NodePath("Sprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.5, 0.65),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.5, 0.65, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [31, 32, 33, 32, 31]
+"values": [31, 32, 33, 32, 31, 34]
 }
 
 [sub_resource type="Animation" id="Animation_vgttd"]
@@ -613,6 +613,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [55]
+}
+
+[sub_resource type="Animation" id="Animation_rjk5b"]
+resource_name = "Slide_Flat_Jump_Stuff"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [28]
 }
 
 [sub_resource type="Animation" id="Animation_1hxlw"]
@@ -1069,21 +1084,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [87, 86, 85, 84, 83, 82, 81]
-}
-
-[sub_resource type="Animation" id="Animation_rjk5b"]
-resource_name = "Slide_Flat_Jump_Stuff"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [58]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
