@@ -220,7 +220,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [58, 59, 58]
+"values": [60, 61, 60]
 }
 
 [sub_resource type="Animation" id="Animation_rsaye"]
@@ -1167,9 +1167,9 @@ size = Vector2(23, 8)
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
-pattyStuffSpdModif = 0.5
+pattyStuffSpdModif = 0.4
 pattyStuffJmpModif = 0.8
-pattyStuffSlideModif = 1.7
+pattyStuffSlideModif = 1.8
 srpingboardJumpVelocity = -700.0
 jumpSound = ExtResource("2_r1wjm")
 springJumpSound = ExtResource("3_o4ttw")
