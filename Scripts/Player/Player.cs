@@ -1113,8 +1113,8 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-                    velocity.Y = JumpVelocity;
-                }
+					velocity.Y = JumpVelocity;
+				}
 			  PlaySound(jumpSound);
 			}
 			if (!IsOnFloor() && doubleJump && !stuff)
