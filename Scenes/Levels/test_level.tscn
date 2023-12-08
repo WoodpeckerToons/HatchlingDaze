@@ -95,7 +95,6 @@ tile_size = Vector2i(32, 32)
 
 [node name="Player" parent="." instance=ExtResource("1_1xo6h")]
 position = Vector2(79, 326)
-ladderEndSound = null
 
 [node name="LadderEnd" parent="." instance=ExtResource("5_rsof0")]
 position = Vector2(224, 192)

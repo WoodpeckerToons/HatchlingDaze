@@ -19,7 +19,7 @@
 size = Vector2(12.6667, 47.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s2pi6"]
-size = Vector2(10, 47.6269)
+size = Vector2(10, 46.8134)
 
 [sub_resource type="Animation" id="Animation_ryhyp"]
 resource_name = "Attack"
@@ -1201,7 +1201,7 @@ collision_mask = 2
 
 [node name="LadderCollider" type="CollisionShape2D" parent="LadderCheck"]
 z_index = 99
-position = Vector2(0, -1.19209e-07)
+position = Vector2(0, -0.406725)
 shape = SubResource("RectangleShape2D_s2pi6")
 debug_color = Color(0.870588, 0.133333, 0, 0.419608)
 

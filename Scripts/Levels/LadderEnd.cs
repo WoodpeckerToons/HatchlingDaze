@@ -39,11 +39,13 @@ public partial class LadderEnd : StaticBody2D
             return;
         }
         player = other;
+        player.Set("onLadderEnd", true);
     }
 
     private void _on_Area2D_body_exited(Node other)
     {
         player.GetNode<CharacterBody2D>(".").GetNode<CharacterBody2D>(".").CollisionMask = 1;
+        player.Set("onLadderEnd", false);
         player = null;
     }
 }

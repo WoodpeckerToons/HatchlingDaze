@@ -45,6 +45,7 @@ public partial class Player : CharacterBody2D
 
 	private bool doubleJump;
 	private bool onLadder;
+	private bool onLadderEnd;
 	private bool ladderClimb;
 	[Export]private bool ladderClimbEnd;
 	[Export]private bool isSliding;
@@ -819,7 +820,7 @@ public partial class Player : CharacterBody2D
 
 			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
 			{
-				if(Velocity.X == 0)
+				if(Velocity.X == 0 && !onLadderEnd)
 				{
 					sitting = true;
 				}
@@ -1129,12 +1130,12 @@ public partial class Player : CharacterBody2D
 
 	private void LadderMovment()
 	{
-		if (!onLadder || groundPound || keepMomentum || isSliding || sitting)
+		if (!onLadder || groundPound || keepMomentum && !onLadderEnd || isSliding || sitting && !onLadderEnd)
 		{
 			return;
 		}
 
-		if (direction.Y > 0 && onLadder && !ladderClimbEnd)
+		if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
 		{
 			ladderClimbEnd = true;
 		}
@@ -1215,10 +1216,11 @@ public partial class Player : CharacterBody2D
 		{
 			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP) && !cancelSliding)
 			{
-				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0)
+				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0 && !onLadderEnd && !ladderClimbEnd)
 				{
 					PlaySound(sittingSound);
-				}else if (ladderClimbEnd)
+				}
+				if (ladderClimbEnd)
 				{
 					PlaySound(ladderEndSound);
 					ladderClimbEnd = false;
@@ -1229,7 +1231,7 @@ public partial class Player : CharacterBody2D
 					animationPlayer.Play("GroundPoundEnd_EnemyHit");
 				}
 
-				if(velocity.Y == 0)
+				if(velocity.Y == 0 && !onLadderEnd)
 				{
 					sitting = true;
 				}
