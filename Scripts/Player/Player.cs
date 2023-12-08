@@ -200,10 +200,10 @@ public partial class Player : CharacterBody2D
 			{
 				if(GetNode<CharacterBody2D>(".").CollisionLayer == 4 && stuff)
 				{
-                    velocity.Y += gravity * gravityModifier * (float)delta;
-                    Velocity = velocity;
-                }
-            }
+					velocity.Y += gravity * gravityModifier * (float)delta;
+					Velocity = velocity;
+				}
+			}
 
 			if (springJump)
 			{
