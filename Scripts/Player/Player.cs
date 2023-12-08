@@ -196,6 +196,14 @@ public partial class Player : CharacterBody2D
 				Animations();
 				GroundPoundStart();
 			}
+			else
+			{
+				if(GetNode<CharacterBody2D>(".").CollisionLayer == 4 && stuff)
+				{
+                    velocity.Y += gravity * gravityModifier * (float)delta;
+                    Velocity = velocity;
+                }
+            }
 
 			if (springJump)
 			{
