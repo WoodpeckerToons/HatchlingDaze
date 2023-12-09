@@ -229,11 +229,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
-            if (turnaround)
-            {
-                turnaround = false;
-            }
-            if (!pattyHolding)
+			if (turnaround)
+			{
+				turnaround = false;
+			}
+			if (!pattyHolding)
 			{
 				if (onPatty)
 				{
@@ -289,7 +289,7 @@ public partial class Player : CharacterBody2D
 
 			isSliding = false;
 			sitting = false;
-        }
+		}
 
 	}
 
@@ -309,11 +309,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
-            if (turnaround)
-            {
-                turnaround = false;
-            }
-            if (attack)
+			if (turnaround)
+			{
+				turnaround = false;
+			}
+			if (attack)
 			{
 				multiAttack = true;
 			}
@@ -339,7 +339,7 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			MoveAndSlide();
 		}
-    }
+	}
 
 	private void PeckAttack()
 	{
@@ -912,11 +912,11 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
 		{
-            if (turnaround)
-            {
-                turnaround = false;
-            }
-            direction.X = 0;
+			if (turnaround)
+			{
+				turnaround = false;
+			}
+			direction.X = 0;
 			velocity.X = velocity.X * 0.25f;
 			Velocity = velocity;
 			if (!isSliding && !sitting)
@@ -1305,11 +1305,11 @@ public partial class Player : CharacterBody2D
 						{
 							animationPlayer.Play("Sit");
 						}
-                        if (turnaround)
-                        {
-                            turnaround = false;
-                        }
-                    }
+						if (turnaround)
+						{
+							turnaround = false;
+						}
+					}
 					sittingAnim = true;
 				}
 			}
@@ -1363,11 +1363,11 @@ public partial class Player : CharacterBody2D
 					{
 						animationPlayer.Play("Jump");
 					}
-                    if (turnaround)
-                    {
-                        turnaround = false;
-                    }
-                }
+					if (turnaround)
+					{
+						turnaround = false;
+					}
+				}
 			}
 		}
 		else
@@ -1509,7 +1509,7 @@ public partial class Player : CharacterBody2D
 		groundPoundEnd = true;
 		groundPound = false;
 		groundPoundCancel = false;
-        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
 

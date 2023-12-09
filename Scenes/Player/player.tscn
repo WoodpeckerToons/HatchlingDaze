@@ -67,7 +67,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.12, 0.2, 0.32),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [64, 65, 66, 65, 64]
+"values": [41, 43, 44, 45, 44]
 }
 
 [sub_resource type="Animation" id="Animation_bf62a"]
@@ -82,7 +82,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [23]
+"values": [22]
 }
 
 [sub_resource type="Animation" id="Animation_cn0kk"]
@@ -157,7 +157,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [23, 24, 23, 24, 23, 24, 23, 24, 23, 24, 23, 24, 23, 24, 23]
+"values": [22, 23, 22, 23, 22, 23, 22, 23, 22, 23, 22, 23, 22, 23, 22]
 }
 
 [sub_resource type="Animation" id="Animation_p4x74"]
@@ -190,7 +190,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.5, 0.65),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [25, 26, 27, 26, 25]
+"values": [24, 25, 26, 25, 24]
 }
 
 [sub_resource type="Animation" id="Animation_25w4s"]
@@ -220,7 +220,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [60, 61, 60]
+"values": [39, 40, 39]
 }
 
 [sub_resource type="Animation" id="Animation_rsaye"]
@@ -253,7 +253,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.5, 0.65, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [31, 32, 33, 32, 31, 34]
+"values": [95, 96, 97, 96, 95, 98]
 }
 
 [sub_resource type="Animation" id="Animation_vgttd"]
@@ -283,7 +283,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(-0.000221506, 0.03, 0.0597785, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29]
+"values": [93, 94, 93, 94, 93, 94, 93, 94, 93, 94, 93, 94, 93, 94, 93]
 }
 
 [sub_resource type="Animation" id="Animation_epxam"]
@@ -301,7 +301,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.03),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [62, 63]
+"values": [41, 42]
 }
 
 [sub_resource type="Animation" id="Animation_1gmll"]
@@ -394,7 +394,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [22]
+"values": [91]
 }
 
 [sub_resource type="Animation" id="Animation_pohnw"]
@@ -472,7 +472,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [62]
+"values": [41]
 }
 
 [sub_resource type="Animation" id="Animation_625j2"]
@@ -503,10 +503,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.02, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.02, 0.04, 0.18, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [25, 26, 25]
+"values": [24, 25, 26, 25, 24]
 }
 
 [sub_resource type="Animation" id="Animation_uqru5"]
@@ -519,10 +519,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.02, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.18, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [31, 32, 31, 34]
+"values": [95, 96, 97, 98, 98, 98]
 }
 
 [sub_resource type="Animation" id="Animation_pyeok"]
@@ -552,7 +552,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [43]
+"values": [36]
 }
 
 [sub_resource type="Animation" id="Animation_viej0"]
@@ -567,7 +567,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [57]
+"values": [133]
 }
 
 [sub_resource type="Animation" id="Animation_8kt5r"]
@@ -582,7 +582,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [46]
+"values": [38]
 }
 
 [sub_resource type="Animation" id="Animation_d53cq"]
@@ -597,7 +597,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [59]
+"values": [131]
 }
 
 [sub_resource type="Animation" id="Animation_k6yc5"]
@@ -612,7 +612,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [55]
+"values": [132]
 }
 
 [sub_resource type="Animation" id="Animation_rjk5b"]
@@ -627,7 +627,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [28]
+"values": [93]
 }
 
 [sub_resource type="Animation" id="Animation_1hxlw"]
@@ -642,7 +642,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [34]
+"values": [95]
 }
 
 [sub_resource type="Animation" id="Animation_os7of"]
@@ -657,11 +657,13 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [42]
+"values": [34]
 }
 
 [sub_resource type="Animation" id="Animation_k8rrp"]
 resource_name = "Slope_Back_High_Stuff"
+length = 0.3
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -669,10 +671,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [54]
+"values": [127, 128, 129, 130]
 }
 
 [sub_resource type="Animation" id="Animation_qt8wj"]
@@ -687,11 +689,13 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [40]
+"values": [31]
 }
 
 [sub_resource type="Animation" id="Animation_c607b"]
 resource_name = "Slope_Back_Low_Stuff"
+length = 0.3
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -699,10 +703,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [52]
+"values": [119, 120, 121, 122]
 }
 
 [sub_resource type="Animation" id="Animation_an0i1"]
@@ -717,7 +721,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [37]
+"values": [29]
 }
 
 [sub_resource type="Animation" id="Animation_a7gn4"]
@@ -732,7 +736,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [38]
+"values": [33]
 }
 
 [sub_resource type="Animation" id="Animation_suar4"]
@@ -928,7 +932,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]
+"values": [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
 }
 
 [sub_resource type="Animation" id="Animation_3c6ca"]
@@ -945,7 +949,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [93, 94, 95, 94, 93, 94, 95, 94, 93, 94, 95, 94, 93]
+"values": [72, 73, 74, 73, 72, 73, 74, 73, 72, 73, 74, 73, 72]
 }
 
 [sub_resource type="Animation" id="Animation_omajo"]
@@ -1021,7 +1025,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111]
+"values": [75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]
 }
 
 [sub_resource type="Animation" id="Animation_iea6h"]
@@ -1037,7 +1041,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [70, 69, 68, 67]
+"values": [49, 48, 47, 46]
 }
 
 [sub_resource type="Animation" id="Animation_hk01r"]
@@ -1052,7 +1056,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [67, 68, 69, 70]
+"values": [46, 47, 48, 49]
 }
 
 [sub_resource type="Animation" id="Animation_q65ac"]
@@ -1193,7 +1197,7 @@ z_index = 1
 position = Vector2(0, -14)
 texture = ExtResource("2_66kmj")
 hframes = 10
-vframes = 12
+vframes = 16
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
