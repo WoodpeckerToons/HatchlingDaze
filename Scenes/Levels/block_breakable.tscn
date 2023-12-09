@@ -8,7 +8,7 @@
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tljsf"]
-size = Vector2(32, 9)
+size = Vector2(30, 9)
 
 [node name="BlockBreakable" type="Node2D"]
 
