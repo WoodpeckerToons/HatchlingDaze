@@ -9,10 +9,19 @@ public partial class BreakableBlock : StaticBody2D
 
     private void GroundPoundCheck(Node other)
 	{
-        if (!(bool)other.Get("stuff"))
+        if (Input.IsActionPressed("Down"))
+        {
+            other.Set("groundPoundCancel", false);
+        }
+
+        if (!(bool)other.Get("stuff") || (bool)other.Get("groundPoundCancel"))
         {
             other.GetNode<CharacterBody2D>(".").CollisionLayer = 1;
             other.GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            if ((bool)other.Get("groundPoundHit"))
+            {
+                other.Set("groundPoundCancel", false);
+            }
             return;
         }
 
@@ -20,6 +29,7 @@ public partial class BreakableBlock : StaticBody2D
         {
             other.Set("groundPoundCancel", true);
         }
+
         other.Set("groundPoundHit", true);
         other.Set("velocity", Vector2.Zero);
         other.GetNode<CharacterBody2D>(".").Velocity = (Vector2)other.Get("velocity");

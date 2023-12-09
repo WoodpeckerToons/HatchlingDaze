@@ -116,13 +116,13 @@ position = Vector2(366, 342)
 weaponDropName = "Hammer"
 
 [node name="BlockBreakable" parent="." instance=ExtResource("6_k26xg")]
-position = Vector2(160, 321)
+position = Vector2(96, 320)
 
 [node name="BlockBreakable2" parent="." instance=ExtResource("6_k26xg")]
 position = Vector2(64, 192)
 
 [node name="BlockBreakable3" parent="." instance=ExtResource("6_k26xg")]
-position = Vector2(64, 224)
+position = Vector2(32, 320)
 
 [node name="BlockBreakable4" parent="." instance=ExtResource("6_k26xg")]
 position = Vector2(64, 320)

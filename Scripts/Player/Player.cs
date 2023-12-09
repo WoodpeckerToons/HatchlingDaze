@@ -47,10 +47,10 @@ public partial class Player : CharacterBody2D
 	private bool onLadder;
 	private bool onLadderEnd;
 	private bool ladderClimb;
-	[Export]private bool ladderClimbEnd;
-	[Export]private bool isSliding;
-	[Export]private bool cancelSliding;
-	[Export]private bool slideAfterJump;
+	private bool ladderClimbEnd;
+	private bool isSliding;
+	private bool cancelSliding;
+	private bool slideAfterJump;
 
 
 	[Export]private bool keepMomentum;
@@ -59,8 +59,8 @@ public partial class Player : CharacterBody2D
 	private Sprite2D sprite;
 
 	private bool groundPoundHit;
-	[Export]private bool groundPound;
-	[Export]private bool groundPoundEnd;
+	private bool groundPound;
+	private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
 
@@ -141,6 +141,12 @@ public partial class Player : CharacterBody2D
 		{
 			pattyHolding = false;
 			return;
+		}
+
+		if (IsOnCeiling())
+		{
+			velocity.Y = 0;
+			Velocity = velocity;
 		}
 
 		SummonPattycake();
@@ -1483,7 +1489,8 @@ public partial class Player : CharacterBody2D
 		keepMomentum = false;
 		groundPoundEnd = true;
 		groundPound = false;
-		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+		groundPoundCancel = false;
+        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 		GetNode<CharacterBody2D>(".").CollisionMask = 1;
 	}
 
