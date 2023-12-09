@@ -519,7 +519,7 @@ public partial class Player : CharacterBody2D
 		{
 			groundPound = true;
 			sitting = false;
-			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1f, 1f);
+			GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.2f, 1f);
 			Velocity = Vector2.Zero;
 			if (stuff)
 			{
