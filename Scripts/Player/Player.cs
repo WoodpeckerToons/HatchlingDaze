@@ -229,7 +229,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
 		{
-			if (!pattyHolding)
+            if (turnaround)
+            {
+                turnaround = false;
+            }
+            if (!pattyHolding)
 			{
 				if (onPatty)
 				{
@@ -285,8 +289,7 @@ public partial class Player : CharacterBody2D
 
 			isSliding = false;
 			sitting = false;
-			turnaround = false;
-		}
+        }
 
 	}
 
@@ -306,7 +309,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
-			if (attack)
+            if (turnaround)
+            {
+                turnaround = false;
+            }
+            if (attack)
 			{
 				multiAttack = true;
 			}
@@ -332,7 +339,7 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			MoveAndSlide();
 		}
-	}
+    }
 
 	private void PeckAttack()
 	{
@@ -834,7 +841,7 @@ public partial class Player : CharacterBody2D
 
 			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
 			{
-				if(Velocity.X == 0 && !onLadderEnd)
+				if(Velocity.X == 0 && !onLadderEnd && !turnaround)
 				{
 					sitting = true;
 				}
@@ -905,7 +912,11 @@ public partial class Player : CharacterBody2D
 
 		if (IsOnFloor() && Input.IsActionPressed(INPUT_DOWN) && !isSliding && !keepMomentum && GetSlopeAngle() != 0 && !onLadder && !cancelSliding)
 		{
-			direction.X = 0;
+            if (turnaround)
+            {
+                turnaround = false;
+            }
+            direction.X = 0;
 			velocity.X = velocity.X * 0.25f;
 			Velocity = velocity;
 			if (!isSliding && !sitting)
@@ -1230,7 +1241,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (direction.Y > 0 || Input.IsActionPressed(INPUT_JUMP) && !cancelSliding)
 			{
-				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0 && !onLadderEnd && !ladderClimbEnd)
+				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0 && !onLadderEnd && !ladderClimbEnd && !turnaround)
 				{
 					PlaySound(sittingSound);
 				}
@@ -1245,7 +1256,7 @@ public partial class Player : CharacterBody2D
 					animationPlayer.Play("GroundPoundEnd_EnemyHit");
 				}
 
-				if(velocity.Y == 0 && !onLadderEnd)
+				if(velocity.Y == 0 && !onLadderEnd && !turnaround)
 				{
 					sitting = true;
 				}
@@ -1294,7 +1305,11 @@ public partial class Player : CharacterBody2D
 						{
 							animationPlayer.Play("Sit");
 						}
-					}
+                        if (turnaround)
+                        {
+                            turnaround = false;
+                        }
+                    }
 					sittingAnim = true;
 				}
 			}
@@ -1348,7 +1363,11 @@ public partial class Player : CharacterBody2D
 					{
 						animationPlayer.Play("Jump");
 					}
-				}
+                    if (turnaround)
+                    {
+                        turnaround = false;
+                    }
+                }
 			}
 		}
 		else
