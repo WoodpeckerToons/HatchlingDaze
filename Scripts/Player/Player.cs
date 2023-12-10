@@ -603,11 +603,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_Low_Stuff");
+						animationPlayer.Play("Slope_22.5_FD_Stuff");
 					}
 					else
 					{
-						animationPlayer.Play("Slope_Low");
+						animationPlayer.Play("Slope_22.5_FD");
 					}
 					if (sprite.FlipH)
 					{
@@ -623,11 +623,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_High_Stuff");
+						animationPlayer.Play("Slope_45_FD_Stuff");
 					}
 					else
 					{
-						animationPlayer.Play("Slope_High");
+						animationPlayer.Play("Slope_45_FD");
 					}
 					if (sprite.FlipH)
 					{
@@ -646,11 +646,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_Low_Back_Stuff");
+						animationPlayer.Play("Slope_22.5_BD_Stuff");
 					}
 					else
 					{
-						animationPlayer.Play("Slope_Low_Back");
+						animationPlayer.Play("Slope_22.5_BD");
 					}
 					if (sprite.FlipH)
 					{
@@ -666,11 +666,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_High_Back_Stuff");
+						animationPlayer.Play("Slope_45_BD_Stuff");
 					}
 					else
 					{
-						animationPlayer.Play("Slope_High_Back");
+						animationPlayer.Play("Slope_45_BD");
 					}
 					if (sprite.FlipH)
 					{
@@ -691,11 +691,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_Back_Low_Stuff");
+							animationPlayer.Play("Slope_22.5_BU_Stuff");
 						}
 						else
 						{
-							animationPlayer.Play("Slope_Back_Low");
+							animationPlayer.Play("Slope_22.5_BU");
 						}
 						if (sprite.FlipH)
 						{
@@ -711,11 +711,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_Back_High_Stuff");
+							animationPlayer.Play("Slope_45_BU_Stuff");
 						}
 						else
 						{
-							animationPlayer.Play("Slope_Back_High");
+							animationPlayer.Play("Slope_45_BU");
 						}
 						if (sprite.FlipH)
 						{
@@ -734,11 +734,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_Low_Up_Stuff");
+							animationPlayer.Play("Slope_22.5_FU_Stuff");
 						}
 						else
 						{
-							animationPlayer.Play("Slope_Low_Up");
+							animationPlayer.Play("Slope_22.5_FU");
 						}
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(0, 23);
 					}
@@ -750,11 +750,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_Flat_Stuff");
+									animationPlayer.Play("Slide_0_For_Stuff");
 								}
 								else
 								{
-									animationPlayer.Play("Slide_Flat");
+									animationPlayer.Play("Slide_0_For");
 								}
 								keepBackAnim = false;
 							}
@@ -762,11 +762,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_Flat_Back_Stuff");
+									animationPlayer.Play("Slide_0_Bac_Stuff");
 								}
 								else
 								{
-									animationPlayer.Play("Slide_Flat_Back");
+									animationPlayer.Play("Slide_0_Bac");
 								}
 								keepBackAnim = true;
 							}
@@ -778,11 +778,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_Flat_Stuff");
+									animationPlayer.Play("Slide_0_For_Stuff");
 								}
 								else
 								{
-									animationPlayer.Play("Slide_Flat");
+									animationPlayer.Play("Slide_0_For");
 								}
 								keepBackAnim = false;
 							}
@@ -790,11 +790,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_Flat_Back_Stuff");
+									animationPlayer.Play("Slide_0_Bac_Stuff");
 								}
 								else
 								{
-									animationPlayer.Play("Slide_Flat_Back");
+									animationPlayer.Play("Slide_0_Bac");
 								}
 								keepBackAnim = true;
 							}
@@ -805,11 +805,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_High_Up_Stuff");
+							animationPlayer.Play("Slope_45_FU_Stuff");
 						}
 						else
 						{
-							animationPlayer.Play("Slope_High_Up");
+							animationPlayer.Play("Slope_45_FU");
 						}
 						if (sprite.FlipH)
 						{
@@ -1277,7 +1277,7 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slide_Flat_Stuff");
+							animationPlayer.Play("Slide_Flat_Stop_Stuff");
 						}
 						else
 						{
