@@ -143,6 +143,11 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		if (!isSliding && !keepMomentum)
+		{
+            animationPlayer.SpeedScale = 1;
+        }
+
 		if (IsOnCeiling())
 		{
 			velocity.Y = 0;
@@ -182,7 +187,7 @@ public partial class Player : CharacterBody2D
 			if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
 			{
 				cancelSliding = false;
-			}
+            }
 
 			GroundPoundToSlide();
 
@@ -288,7 +293,7 @@ public partial class Player : CharacterBody2D
 			}
 
 			isSliding = false;
-			sitting = false;
+            sitting = false;
 		}
 
 	}
@@ -837,6 +842,7 @@ public partial class Player : CharacterBody2D
 			if (MathF.Abs(velocity.X) <= 301)
 			{
 				AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Slide sfx"), Mathf.LinearToDb(MathF.Abs(velocity.X) / 300));
+				animationPlayer.SpeedScale = MathF.Abs(velocity.X / 300);
 			}
 
 			if ((Input.IsActionPressed(INPUT_UP) || velocity.X == 0 && GetSlopeAngle() == 0))
@@ -1281,7 +1287,7 @@ public partial class Player : CharacterBody2D
 						}
 						else
 						{
-							animationPlayer.Play("Slide_Flat");
+							animationPlayer.Play("Slide_Flat_Stop");
 						}
 					}
 					else if (groundPoundEnd)
