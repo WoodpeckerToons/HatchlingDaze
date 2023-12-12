@@ -145,8 +145,8 @@ public partial class Player : CharacterBody2D
 
 		if (!isSliding && !keepMomentum)
 		{
-            animationPlayer.SpeedScale = 1;
-        }
+			animationPlayer.SpeedScale = 1;
+		}
 
 		if (IsOnCeiling())
 		{
@@ -187,7 +187,7 @@ public partial class Player : CharacterBody2D
 			if (Input.IsActionJustReleased(INPUT_UP) && cancelSliding)
 			{
 				cancelSliding = false;
-            }
+			}
 
 			GroundPoundToSlide();
 
@@ -293,7 +293,7 @@ public partial class Player : CharacterBody2D
 			}
 
 			isSliding = false;
-            sitting = false;
+			sitting = false;
 		}
 
 	}
