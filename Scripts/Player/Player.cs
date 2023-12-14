@@ -387,7 +387,7 @@ public partial class Player : CharacterBody2D
 
 	private void Guarding(double delta)
 	{
-		if ((Input.IsActionPressed(INPUT_GUARD) || (Input.IsActionPressed(INPUT_GUARD2)) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
+		if ((Input.IsActionPressed(INPUT_GUARD) || Input.IsActionPressed(INPUT_GUARD2)) && guardingCooldown == 0 && IsOnFloor() && !groundPound && !keepMomentum)
 		{
 			if (!guarding)
 			{
@@ -399,7 +399,7 @@ public partial class Player : CharacterBody2D
 			sittingAnim = false;
 			slidingAnim = false;
 		}
-		else if ((!Input.IsActionPressed(INPUT_GUARD) && (!Input.IsActionPressed(INPUT_GUARD2)) && !isRolling)
+		else if ((!Input.IsActionPressed(INPUT_GUARD) && !Input.IsActionPressed(INPUT_GUARD)) && !isRolling)
 		{
 			if (guarding)
 			{
