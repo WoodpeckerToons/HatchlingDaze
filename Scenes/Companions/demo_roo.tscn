@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3 uid="uid://lcpugjj0g7m5"]
+
+[ext_resource type="Texture2D" uid="uid://cw8hshhyyohtx" path="res://Sprites/Player/Demo.png" id="1_0csyh"]
+[ext_resource type="Script" path="res://Scripts/Companions/demo_roo.cs" id="1_jcvb0"]
+
+[sub_resource type="Animation" id="Animation_la5oa"]
+resource_name = "WaitForRide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ykfa8"]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_kg6q7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j2fep"]
+_data = {
+"Idle": SubResource("Animation_ykfa8"),
+"RESET": SubResource("Animation_kg6q7"),
+"WaitForRide": SubResource("Animation_la5oa")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tagxq"]
+size = Vector2(36, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehr8m"]
+size = Vector2(21, 20)
+
+[node name="DemoRoo" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "anim")]
+script = ExtResource("1_jcvb0")
+sprite = NodePath("DemoRooSprite")
+anim = NodePath("AnimationPlayer")
+
+[node name="DemoRooSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_0csyh")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../DemoRooSprite")
+libraries = {
+"": SubResource("AnimationLibrary_j2fep")
+}
+
+[node name="DemoRooCollision" type="CollisionShape2D" parent="."]
+position = Vector2(2, 27)
+shape = SubResource("RectangleShape2D_tagxq")
+
+[node name="DemoRooRideArea" type="Area2D" parent="."]
+
+[node name="DemoRooRideShape" type="CollisionShape2D" parent="DemoRooRideArea"]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_ehr8m")
+debug_color = Color(0, 0.635294, 0.411765, 0.419608)
+
+[connection signal="body_entered" from="DemoRooRideArea" to="." method="OnRideEnter"]

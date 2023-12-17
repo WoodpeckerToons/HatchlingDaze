@@ -93,6 +93,8 @@ public partial class Player : CharacterBody2D
 	public bool springJump;
 	private bool stuff;
 	private bool cheatyertle;
+	public bool onCompanion;
+	public bool isFalling;
 
 	public List<Node> pattyStack = new List<Node>();
 
@@ -138,6 +140,8 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (onCompanion) return;
+
 		if(animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
@@ -899,7 +903,10 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
+		isPlayerFalling();
+
+
+        if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
 			if (sprite.FlipH)
 			{
@@ -1482,6 +1489,18 @@ public partial class Player : CharacterBody2D
 	{
 		audioPlayer.Stream = sound;
 		audioPlayer.Play();
+	}
+
+	public void isPlayerFalling()
+	{
+		if (velocity.Y > 0)
+		{
+            isFalling = true;
+		}
+		else
+		{
+            isFalling = false;
+        }
 	}
 
 	#region Function Triggered Outside Script
