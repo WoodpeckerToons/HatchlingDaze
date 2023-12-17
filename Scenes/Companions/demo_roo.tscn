@@ -3,21 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cw8hshhyyohtx" path="res://Sprites/Player/Demo.png" id="1_0csyh"]
 [ext_resource type="Script" path="res://Scripts/Companions/demo_roo.cs" id="1_jcvb0"]
 
-[sub_resource type="Animation" id="Animation_la5oa"]
-resource_name = "WaitForRide"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
 [sub_resource type="Animation" id="Animation_ykfa8"]
 resource_name = "Idle"
 tracks/0/type = "value"
@@ -35,6 +20,21 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_kg6q7"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_la5oa"]
+resource_name = "WaitForRide"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -81,6 +81,7 @@ position = Vector2(2, 27)
 shape = SubResource("RectangleShape2D_tagxq")
 
 [node name="DemoRooRideArea" type="Area2D" parent="."]
+collision_mask = 5
 
 [node name="DemoRooRideShape" type="CollisionShape2D" parent="DemoRooRideArea"]
 position = Vector2(0.5, 1)
