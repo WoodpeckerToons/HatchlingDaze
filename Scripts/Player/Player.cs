@@ -906,7 +906,7 @@ public partial class Player : CharacterBody2D
 		isPlayerFalling();
 
 
-        if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
+		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{
 			if (sprite.FlipH)
 			{
@@ -1495,12 +1495,12 @@ public partial class Player : CharacterBody2D
 	{
 		if (velocity.Y > 0)
 		{
-            isFalling = true;
+			isFalling = true;
 		}
 		else
 		{
-            isFalling = false;
-        }
+			isFalling = false;
+		}
 	}
 
 	#region Function Triggered Outside Script

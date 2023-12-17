@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bv7jk84g7bjh0" path="res://Scenes/Levels/LadderEnd.tscn" id="5_futhn"]
 [ext_resource type="Texture2D" uid="uid://rdsi50r64iax" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderBackground.png" id="5_hb05v"]
 [ext_resource type="PackedScene" uid="uid://cx6b1qbl84y4q" path="res://Scenes/Levels/block_breakable.tscn" id="6_tbn4y"]
-[ext_resource type="PackedScene" uid="uid://x6kuji8hk08u" path="res://Scenes/Companions/demo_roo.tscn" id="7_vyldo"]
+[ext_resource type="PackedScene" uid="uid://lcpugjj0g7m5" path="res://Scenes/Companions/demo_roo.tscn" id="7_vyldo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fqd4k"]
 texture = ExtResource("2_aypii")
@@ -184,4 +184,4 @@ position = Vector2(768, 352)
 position = Vector2(576, -320)
 
 [node name="DemoRoo" parent="." instance=ExtResource("7_vyldo")]
-position = Vector2(641, 508)
+position = Vector2(782, 533)
