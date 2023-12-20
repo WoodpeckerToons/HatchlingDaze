@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=82 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -69,6 +69,9 @@ tracks/2/keys = {
 "update": 1,
 "values": [41, 43, 44, 45, 44]
 }
+
+[sub_resource type="Animation" id="Animation_m1r3t"]
+resource_name = "DashAttack"
 
 [sub_resource type="Animation" id="Animation_bf62a"]
 resource_name = "Fall"
@@ -1145,6 +1148,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
+"DashAttack": SubResource("Animation_m1r3t"),
 "Fall": SubResource("Animation_bf62a"),
 "Fall_Back": SubResource("Animation_cn0kk"),
 "Fall_Back_Stuff": SubResource("Animation_4a7o3"),

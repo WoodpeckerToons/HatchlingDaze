@@ -94,7 +94,7 @@ public partial class Player : CharacterBody2D
 	private bool stuff;
 	private bool cheatyertle;
 	public bool onCompanion;
-	public bool isFalling;
+	[Export]public bool isFalling;
 
 	public List<Node> pattyStack = new List<Node>();
 
@@ -142,7 +142,9 @@ public partial class Player : CharacterBody2D
 	{
 		if (onCompanion) return;
 
-		if(animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
+        isPlayerFalling();
+
+        if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
 			return;
@@ -319,10 +321,12 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
+
 			if (turnaround)
 			{
 				turnaround = false;
 			}
+
 			if (attack)
 			{
 				multiAttack = true;
@@ -336,7 +340,14 @@ public partial class Player : CharacterBody2D
 
 		if (attack)
 		{
-			if (equippedWeapon == "None")
+
+            if (velocity.X > 0)
+            {
+
+				return;
+            }
+
+            if (equippedWeapon == "None")
 			{
 				animationPlayer.Play("Attack");
 			}
@@ -349,6 +360,7 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			MoveAndSlide();
 		}
+
 	}
 
 	private void PeckAttack()
@@ -903,8 +915,6 @@ public partial class Player : CharacterBody2D
 
 	private void Movement(double delta)
 	{
-		isPlayerFalling();
-
 
 		if (sitting && velocity.X != 0 && direction.X == 0 && IsOnFloor())
 		{

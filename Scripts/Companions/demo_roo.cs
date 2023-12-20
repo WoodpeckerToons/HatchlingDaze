@@ -19,6 +19,7 @@ public partial class demo_roo : CharacterBody2D
     [Export] private AnimationPlayer anim;
 
     [Export]private bool isRiding;
+    [Export]private bool stuff;
 
     public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
 
@@ -126,12 +127,20 @@ public partial class demo_roo : CharacterBody2D
     private void OnRideEnter(Node2D body)
     {
         if (body.Name != "Player") return;
+        if (player != null) return;
 
         if (!(bool)body.Get("isFalling")) return;
-
+        stuff = (bool)body.Get("stuff");
         player = body;
-        anim.Play("Idle");
-        isRiding = true;
+        if (stuff)
+        {
+            anim.Play("MountGroundpoundStuff");
+        }
+        else
+        {
+            anim.Play("MountGroundpound");
+        }
+//        isRiding = true;
         body.Set("onCompanion",true);
         body.GetNode<CharacterBody2D>(".").Visible = false;
     }

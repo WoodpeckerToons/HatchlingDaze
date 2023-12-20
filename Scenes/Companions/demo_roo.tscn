@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://lcpugjj0g7m5"]
+[gd_scene load_steps=12 format=3 uid="uid://lcpugjj0g7m5"]
 
 [ext_resource type="Texture2D" uid="uid://cw8hshhyyohtx" path="res://Sprites/Player/Demo.png" id="1_0csyh"]
 [ext_resource type="Script" path="res://Scripts/Companions/demo_roo.cs" id="1_jcvb0"]
@@ -15,7 +15,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [6]
 }
 
 [sub_resource type="Animation" id="Animation_kg6q7"]
@@ -48,9 +48,83 @@ tracks/0/keys = {
 "values": [0]
 }
 
+[sub_resource type="Animation" id="Animation_x4n2w"]
+resource_name = "MountGroundpound"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:isRiding")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bi2sv"]
+resource_name = "MountGroundpoundStuff"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:isRiding")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bgoid"]
+resource_name = "Idle_Stuff"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j2fep"]
 _data = {
 "Idle": SubResource("Animation_ykfa8"),
+"Idle_Stuff": SubResource("Animation_bgoid"),
+"MountGroundpound": SubResource("Animation_x4n2w"),
+"MountGroundpoundStuff": SubResource("Animation_bi2sv"),
 "RESET": SubResource("Animation_kg6q7"),
 "WaitForRide": SubResource("Animation_la5oa")
 }
@@ -59,7 +133,7 @@ _data = {
 size = Vector2(36, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ehr8m"]
-size = Vector2(21, 20)
+size = Vector2(33, 8.5)
 
 [node name="DemoRoo" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "anim")]
 script = ExtResource("1_jcvb0")
@@ -68,7 +142,8 @@ anim = NodePath("AnimationPlayer")
 
 [node name="DemoRooSprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_0csyh")
-hframes = 2
+hframes = 10
+vframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../DemoRooSprite")
@@ -81,10 +156,11 @@ position = Vector2(2, 27)
 shape = SubResource("RectangleShape2D_tagxq")
 
 [node name="DemoRooRideArea" type="Area2D" parent="."]
+collision_layer = 0
 collision_mask = 5
 
 [node name="DemoRooRideShape" type="CollisionShape2D" parent="DemoRooRideArea"]
-position = Vector2(0.5, 1)
+position = Vector2(2, 7.25)
 shape = SubResource("RectangleShape2D_ehr8m")
 debug_color = Color(0, 0.635294, 0.411765, 0.419608)
 
