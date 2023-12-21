@@ -142,9 +142,9 @@ public partial class Player : CharacterBody2D
 	{
 		if (onCompanion) return;
 
-        isPlayerFalling();
+		isPlayerFalling();
 
-        if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
+		if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
 			return;
@@ -341,13 +341,13 @@ public partial class Player : CharacterBody2D
 		if (attack)
 		{
 
-            if (velocity.X > 0)
-            {
+			if (velocity.X > 0)
+			{
 
 				return;
-            }
+			}
 
-            if (equippedWeapon == "None")
+			if (equippedWeapon == "None")
 			{
 				animationPlayer.Play("Attack");
 			}
