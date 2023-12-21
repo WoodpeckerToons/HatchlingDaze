@@ -197,7 +197,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Vector2i(5, 0)]
+"values": [Vector2i(1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -315,8 +315,8 @@ metadata/type = "patty"
 visible = false
 position = Vector2(-7, -31)
 texture = ExtResource("1_kty2o")
-hframes = 10
-vframes = 2
+hframes = 4
+vframes = 3
 frame = 1
 region_rect = Rect2(183, 64, 47, 20)
 
