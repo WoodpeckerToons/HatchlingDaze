@@ -1255,7 +1255,7 @@ z_index = 1
 position = Vector2(0, -14)
 texture = ExtResource("2_66kmj")
 hframes = 10
-vframes = 16
+vframes = 17
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
