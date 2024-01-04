@@ -34,8 +34,9 @@ public partial class BreakableBlock : StaticBody2D
         other.Set("velocity", Vector2.Zero);
         other.GetNode<CharacterBody2D>(".").Velocity = (Vector2)other.Get("velocity");
         audioPlayer.Stream = breakingSound;
+        GetNode<CollisionShape2D>("CollisionShape2D").SetDeferred("Disabled", false);
+        GetNode<AnimationPlayer>("AnimationPlayer").Play("break");
         audioPlayer.Play();
-        QueueFree();
 	}
 
 }
