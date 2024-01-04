@@ -1,4 +1,4 @@
-[gd_scene load_steps=82 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=85 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -1145,6 +1145,55 @@ tracks/0/keys = {
 "values": [81, 80, 79, 78, 77, 76, 75]
 }
 
+[sub_resource type="Animation" id="Animation_r57bv"]
+resource_name = "Ladder_Up"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [46, 47, 48, 49, 50, 51]
+}
+
+[sub_resource type="Animation" id="Animation_ldkxc"]
+resource_name = "Ladder_Down"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [52, 53, 54]
+}
+
+[sub_resource type="Animation" id="Animation_m421v"]
+resource_name = "Ladder_End"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [55, 56, 57, 58, 59, 60]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -1163,6 +1212,9 @@ _data = {
 "Idle": SubResource("Animation_j588y"),
 "Jump": SubResource("Animation_167bu"),
 "Jump_Stuff": SubResource("Animation_ulxp0"),
+"Ladder_Down": SubResource("Animation_ldkxc"),
+"Ladder_End": SubResource("Animation_m421v"),
+"Ladder_Up": SubResource("Animation_r57bv"),
 "PattyIdle": SubResource("Animation_pohnw"),
 "PattyWalk": SubResource("Animation_2get8"),
 "Pattycake_Landing": SubResource("Animation_sp3lv"),

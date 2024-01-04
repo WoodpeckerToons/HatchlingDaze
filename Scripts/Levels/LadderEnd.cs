@@ -21,7 +21,7 @@ public partial class LadderEnd : StaticBody2D
         }
 
 
-        if (Input.IsActionPressed("Down") && player.GetNode<CharacterBody2D>(".").IsOnFloor())
+        if (Input.IsActionPressed("Down") && player.GetNode<CharacterBody2D>(".").IsOnFloor() && !(bool)player.Get("isSliding") && !(bool)player.Get("sitting"))
         {
             player.Set("ladderPosX", posCorrectionX);
             player.GetNode<CharacterBody2D>(".").Position = new Vector2(posCorrectionX, player.GetNode<CharacterBody2D>(".").Position.Y);

@@ -28,7 +28,7 @@ public partial class demo_roo : CharacterBody2D
 		if (isRiding)
 		{
 			DirectionInput();
-			player.Position = new Vector2(Position.X, Position.Y - 20);
+			if(player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
 		}
 		Movment(delta);
 		Velocity = velocity;
