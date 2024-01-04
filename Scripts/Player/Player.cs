@@ -49,7 +49,7 @@ public partial class Player : CharacterBody2D
 	private bool onLadderEnd;
 	private bool onLadderEndanim;
 	private bool ladderClimb;
-    private bool ladderClimbEnd;
+	private bool ladderClimbEnd;
 	private bool isSliding;
 	private bool cancelSliding;
 	private bool slideAfterJump;
@@ -1292,7 +1292,7 @@ public partial class Player : CharacterBody2D
 				if (ladderClimbEnd)
 				{
 					PlaySound(ladderEndSound);
-                    ladderClimbEnd = false;
+					ladderClimbEnd = false;
 				}
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
@@ -1353,7 +1353,7 @@ public partial class Player : CharacterBody2D
 						{
 							animationPlayer.Play("Ladder_End");
 							onLadderEndanim = true;
-                        }
+						}
 
 						if (turnaround)
 						{
@@ -1402,7 +1402,7 @@ public partial class Player : CharacterBody2D
 						{
 							animationPlayer.Play("Idle");
 							onLadderEndanim = false;
-                        }
+						}
 					}
 				}
 
@@ -1470,49 +1470,49 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-                if (ladderClimb)
-                {
-                    if (velocity.Y < 0)
-                    {
-                        animationPlayer.Play("Ladder_Up");
-                    }
-                    else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
-                    {
-                        animationPlayer.Play("Ladder_Down");
-                    }
-                    else if(velocity.Y == 0)
-                    {
-                        animationPlayer.SpeedScale = 0;
-                    }
+				if (ladderClimb)
+				{
+					if (velocity.Y < 0)
+					{
+						animationPlayer.Play("Ladder_Up");
+					}
+					else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
+					{
+						animationPlayer.Play("Ladder_Down");
+					}
+					else if(velocity.Y == 0)
+					{
+						animationPlayer.SpeedScale = 0;
+					}
 				}
 				else
 				{
-                    if (Velocity.Y >= 0.1f)
-                    {
-                        if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
-                        {
-                            if (stuff)
-                            {
-                                animationPlayer.Play("Fall_Stuff");
-                            }
-                            else
-                            {
-                                animationPlayer.Play("Fall");
-                            }
-                        }
-                    }
-                    else if (Velocity.Y <= 0.1f && !sittingAnim)
-                    {
-                        if (stuff)
-                        {
-                            animationPlayer.Play("Jump_Stuff");
-                        }
-                        else
-                        {
-                            animationPlayer.Play("Jump");
-                        }
-                    }
-                }
+					if (Velocity.Y >= 0.1f)
+					{
+						if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+						{
+							if (stuff)
+							{
+								animationPlayer.Play("Fall_Stuff");
+							}
+							else
+							{
+								animationPlayer.Play("Fall");
+							}
+						}
+					}
+					else if (Velocity.Y <= 0.1f && !sittingAnim)
+					{
+						if (stuff)
+						{
+							animationPlayer.Play("Jump_Stuff");
+						}
+						else
+						{
+							animationPlayer.Play("Jump");
+						}
+					}
+				}
 			}
 		}
 	}
