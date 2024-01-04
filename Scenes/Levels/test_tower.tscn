@@ -185,3 +185,4 @@ position = Vector2(576, -320)
 
 [node name="DemoRoo" parent="." instance=ExtResource("7_vyldo")]
 position = Vector2(782, 533)
+isRiding = false
