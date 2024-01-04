@@ -672,7 +672,8 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_d53cq"]
 resource_name = "Slide_Flat_Back_Stop_Stuff"
-length = 0.001
+length = 3.2
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
