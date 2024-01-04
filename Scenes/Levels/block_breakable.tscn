@@ -1,8 +1,75 @@
-[gd_scene load_steps=6 format=3 uid="uid://cx6b1qbl84y4q"]
+[gd_scene load_steps=10 format=3 uid="uid://cx6b1qbl84y4q"]
 
 [ext_resource type="Script" path="res://Scripts/Levels/BreakableBlock.cs" id="1_2v5u2"]
-[ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="1_o56vs"]
 [ext_resource type="AudioStream" uid="uid://cnfu8yy38eve1" path="res://SoundEffects/bam.wav" id="2_m8u2p"]
+[ext_resource type="Texture2D" uid="uid://dwt07dp6smqxs" path="res://Sprites/LevelTiles/PlaceHolderLevel/Blocks.png" id="3_eeiqg"]
+
+[sub_resource type="Animation" id="Animation_6qajo"]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ia3ik"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_jmh2a"]
+resource_name = "break"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffgwx"]
+_data = {
+"Idle": SubResource("Animation_6qajo"),
+"RESET": SubResource("Animation_ia3ik"),
+"break": SubResource("Animation_jmh2a")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ym3h3"]
 size = Vector2(32, 32)
@@ -20,10 +87,16 @@ script = ExtResource("1_2v5u2")
 breakingSound = ExtResource("2_m8u2p")
 audioPlayer = NodePath("../AudioStreamPlayer")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Block"]
+libraries = {
+"": SubResource("AnimationLibrary_ffgwx")
+}
+
 [node name="BlockSprite" type="Sprite2D" parent="Block"]
 position = Vector2(16, 16)
-texture = ExtResource("1_o56vs")
-region_enabled = true
+texture = ExtResource("3_eeiqg")
+hframes = 3
+vframes = 2
 region_rect = Rect2(32, 0, 32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Block"]
