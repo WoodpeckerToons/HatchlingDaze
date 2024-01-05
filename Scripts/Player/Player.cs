@@ -1224,10 +1224,25 @@ public partial class Player : CharacterBody2D
 
 		if (direction.Y > 0)
 		{
-			velocity.Y = direction.Y * maxSpeed;
+			if (stuff)
+			{
+                velocity.Y = direction.Y * (maxSpeed * 3f);
+            }
+			else
+			{
+				velocity.Y = direction.Y * maxSpeed;
+			}
+
 		}else if(direction.Y < 0)
 		{
-			velocity.Y = direction.Y * (maxSpeed / 2);
+			if (stuff)
+			{
+                velocity.Y = direction.Y * (maxSpeed / 1.2f);
+            }
+			else
+			{
+				velocity.Y = direction.Y * (maxSpeed / 2);
+			}
 		}
 		else
 		{
@@ -1343,16 +1358,33 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Sit_Stuff");
-						}
-						else if (!stuff && !onLadder)
+                            if (onLadder)
+                            {
+								if (!onLadderEndanim)
+								{
+                                    animationPlayer.Play("Ladder_End_Stuff");
+                                    onLadderEndanim = true;
+                                }
+                            }
+                            else
+                            {
+                                animationPlayer.Play("Sit_Stuff");
+                            }
+                        }
+						else if (!stuff)
 						{
-							animationPlayer.Play("Sit");
-						}
-						else if (!onLadderEndanim)
-						{
-							animationPlayer.Play("Ladder_End");
-							onLadderEndanim = true;
+							if(onLadder)
+							{
+                                if (!onLadderEndanim)
+                                {
+                                    animationPlayer.Play("Ladder_End");
+                                    onLadderEndanim = true;
+                                }
+                            }
+							else
+							{
+								animationPlayer.Play("Sit");
+							}
 						}
 
 						if (turnaround)
@@ -1395,7 +1427,8 @@ public partial class Player : CharacterBody2D
 					if (stuff)
 					{
 						animationPlayer.Play("Stuff_Idle");
-					}
+                        onLadderEndanim = false;
+                    }
 					else
 					{
 						if(animationPlayer.CurrentAnimation != "Pattycake_Landing")
@@ -1474,11 +1507,25 @@ public partial class Player : CharacterBody2D
 				{
 					if (velocity.Y < 0)
 					{
-						animationPlayer.Play("Ladder_Up");
+						if (stuff)
+						{
+                            animationPlayer.Play("Ladder_Up_Stuff");
+                        }
+						else
+						{
+							animationPlayer.Play("Ladder_Up");
+						}
 					}
 					else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
 					{
-						animationPlayer.Play("Ladder_Down");
+						if (stuff)
+						{
+                            animationPlayer.Play("Ladder_Down_Stuff");
+                        }
+						else
+						{
+							animationPlayer.Play("Ladder_Down");
+						}
 					}
 					else if(velocity.Y == 0)
 					{
