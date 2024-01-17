@@ -75,7 +75,7 @@ resource_name = "DashAttack"
 
 [sub_resource type="Animation" id="Animation_bf62a"]
 resource_name = "Fall"
-length = 0.2
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -91,7 +91,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_cn0kk"]
 resource_name = "Fall_Back"
-length = 0.2
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -107,7 +107,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4a7o3"]
 resource_name = "Fall_Back_Stuff"
-length = 0.3
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -118,12 +118,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [173, 172, 171, 170, 169, 168, 167]
+"values": [172, 171, 170, 169, 168, 167, 166]
 }
 
 [sub_resource type="Animation" id="Animation_sqnwf"]
 resource_name = "Fall_Stuff"
-length = 0.3
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -697,7 +697,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_viej0"]
 resource_name = "Slide_Flat_Back_Jump_Stuff"
-length = 0.3
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
