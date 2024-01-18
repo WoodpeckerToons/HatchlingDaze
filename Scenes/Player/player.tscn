@@ -1,4 +1,4 @@
-[gd_scene load_steps=89 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=91 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -754,10 +754,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [123]
+"values": [124, 123]
 }
 
 [sub_resource type="Animation" id="Animation_2ibtv"]
@@ -1247,6 +1247,36 @@ tracks/0/keys = {
 "values": [98, 97, 96, 95, 94, 93, 92]
 }
 
+[sub_resource type="Animation" id="Animation_a8rqo"]
+resource_name = "Slide_Flat_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [22, 21]
+}
+
+[sub_resource type="Animation" id="Animation_5bffp"]
+resource_name = "Slide_Flat_Back_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [42, 41, 40]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -1283,9 +1313,11 @@ _data = {
 "Slide_0_Bac_Stuff": SubResource("Animation_k6yc5"),
 "Slide_0_For": SubResource("Animation_pyeok"),
 "Slide_0_For_Stuff": SubResource("Animation_1hxlw"),
+"Slide_Flat_Back_Jump": SubResource("Animation_5bffp"),
 "Slide_Flat_Back_Jump_Stuff": SubResource("Animation_viej0"),
 "Slide_Flat_Back_Stop": SubResource("Animation_8kt5r"),
 "Slide_Flat_Back_Stop_Stuff": SubResource("Animation_d53cq"),
+"Slide_Flat_Jump": SubResource("Animation_a8rqo"),
 "Slide_Flat_Jump_Stuff": SubResource("Animation_rjk5b"),
 "Slide_Flat_Stop": SubResource("Animation_2ibtv"),
 "Slide_Flat_Stop_Stuff": SubResource("Animation_2jn7v"),
