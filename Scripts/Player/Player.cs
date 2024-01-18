@@ -1475,8 +1475,15 @@ public partial class Player : CharacterBody2D
 					}
 					else
 					{
-						animationPlayer.Play("Fall_Back");
-					}
+                        if (velocity.Y < 0)
+                        {
+                            animationPlayer.Play("Slide_Flat_Back_Jump");
+                        }
+                        else
+                        {
+                            animationPlayer.Play("Fall_Back");
+                        }
+                    }
 				}
 				else
 				{
@@ -1495,8 +1502,15 @@ public partial class Player : CharacterBody2D
 						}
 						else
 						{
-							animationPlayer.Play("Fall");
-						}
+                            if (velocity.Y < 0)
+                            {
+                                animationPlayer.Play("Slide_Flat_Jump");
+                            }
+                            else
+                            {
+                                animationPlayer.Play("Fall");
+                            }
+                        }
 					}
 					sittingAnim = false;
 				}
