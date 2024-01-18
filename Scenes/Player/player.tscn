@@ -103,7 +103,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [40, 41, 42]
+"values": [42, 41, 40]
 }
 
 [sub_resource type="Animation" id="Animation_4a7o3"]
@@ -695,6 +695,21 @@ tracks/0/keys = {
 "values": [134, 137, 138, 139]
 }
 
+[sub_resource type="Animation" id="Animation_5bffp"]
+resource_name = "Slide_Flat_Back_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [40, 41, 42]
+}
+
 [sub_resource type="Animation" id="Animation_viej0"]
 resource_name = "Slide_Flat_Back_Jump_Stuff"
 length = 2.0
@@ -743,6 +758,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [168, 169, 170, 169, 171, 172, 173, 168, 169, 170, 169, 168, 169, 170, 169, 168, 171, 172, 173, 168, 171, 172, 173, 168]
+}
+
+[sub_resource type="Animation" id="Animation_a8rqo"]
+resource_name = "Slide_Flat_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [22, 21]
 }
 
 [sub_resource type="Animation" id="Animation_rjk5b"]
@@ -1245,36 +1275,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [98, 97, 96, 95, 94, 93, 92]
-}
-
-[sub_resource type="Animation" id="Animation_a8rqo"]
-resource_name = "Slide_Flat_Jump"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [22, 21]
-}
-
-[sub_resource type="Animation" id="Animation_5bffp"]
-resource_name = "Slide_Flat_Back_Jump"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [42, 41, 40]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
