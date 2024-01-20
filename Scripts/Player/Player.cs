@@ -1275,7 +1275,7 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if(turnaround && currentAnim != "TurnAround")
+		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
             PlayNewAnimation("TurnAround",false);
 		}
@@ -1406,7 +1406,7 @@ public partial class Player : CharacterBody2D
 				{
                     PlayNewAnimation("Run",true);
 				}
-				else if (direction.X == 0 && !turnaround && currentAnim != "pattycake_hide")
+				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "pattycake_hide")
 				{
 					if (stuff)
 					{
@@ -1414,7 +1414,7 @@ public partial class Player : CharacterBody2D
 					}
 					else
 					{
-						if(currentAnim != "Pattycake_Landing")
+						if(animationPlayer.CurrentAnimation != "Pattycake_Landing")
 						{
                             PlayNewAnimation("Idle",true);
 						}
@@ -1469,7 +1469,7 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-					if (currentAnim != "Pattycake_Landing")
+					if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
 					{
 						if (stuff)
 						{
@@ -1512,7 +1512,7 @@ public partial class Player : CharacterBody2D
                             PlayNewAnimation("Ladder_Up",true);
 						}
 					}
-					else if (velocity.Y > 0 && currentAnim != "Ladder_Down")
+					else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
 					{
 						if (stuff)
 						{
@@ -1532,7 +1532,7 @@ public partial class Player : CharacterBody2D
 				{
 					if (Velocity.Y >= 0.1f)
 					{
-						if (currentAnim != "Pattycake_Landing")
+						if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
 						{
 							if (stuff)
 							{
