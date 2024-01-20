@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=90 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -14,7 +14,6 @@
 [ext_resource type="AudioStream" uid="uid://qluda2v7cwaf" path="res://SoundEffects/ladder bump.wav" id="7_ts6gg"]
 [ext_resource type="AudioStream" uid="uid://c8cf7h5vocjbn" path="res://SoundEffects/start_run.wav" id="8_aoef6"]
 [ext_resource type="AudioStream" uid="uid://cf2pw12y4n84h" path="res://SoundEffects/peck.wav" id="8_mchmr"]
-[ext_resource type="Script" path="res://Scenes/Player/Animation.cs" id="12_75308"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(12.6667, 47.5)
@@ -76,7 +75,7 @@ resource_name = "DashAttack"
 
 [sub_resource type="Animation" id="Animation_bf62a"]
 resource_name = "Fall"
-length = 2.0
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -92,7 +91,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_cn0kk"]
 resource_name = "Fall_Back"
-length = 2.0
+length = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -108,7 +107,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4a7o3"]
 resource_name = "Fall_Back_Stuff"
-length = 2.0
+length = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -124,7 +123,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_sqnwf"]
 resource_name = "Fall_Stuff"
-length = 2.0
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1078,7 +1077,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_vkep7"]
 resource_name = "Spawn_Pattycake"
-length = 0.22
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1411,7 +1410,6 @@ debug_color = Color(0.870588, 0.133333, 0, 0.419608)
 libraries = {
 "": SubResource("AnimationLibrary_aosmg")
 }
-script = ExtResource("12_75308")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 drag_horizontal_enabled = true

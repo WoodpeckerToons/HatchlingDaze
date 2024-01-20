@@ -47,15 +47,16 @@ public partial class Player : CharacterBody2D
 	private bool doubleJump;
 	private bool onLadder;
 	private bool onLadderEnd;
-	private bool onLadderEndanim;
 	private bool ladderClimb;
 	private bool ladderClimbEnd;
 	private bool isSliding;
 	private bool cancelSliding;
-	private bool slideAfterJump;
+
+    public string currentAnim;
+    public bool shouldLoop;
 
 
-	[Export]private bool keepMomentum;
+    [Export]private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -250,21 +251,21 @@ public partial class Player : CharacterBody2D
 			{
 				if (onPatty)
 				{
-					animationPlayer.Play("pattycake_hold_ride");
+                    PlayNewAnimation("pattycake_hold_ride",false);
 				}
 				else if (stuff)
 				{
-					animationPlayer.Play("pattycake_hold_stuff");
+                    PlayNewAnimation("pattycake_hold_stuff",false);
 				}
 				else
 				{
-					animationPlayer.Play("pattycake_hold");
+                    PlayNewAnimation("pattycake_hold",false);
 				}
 			}
 
 			if(pattyHolding)
 			{
-				animationPlayer.Play("pattycake_hide");
+                PlayNewAnimation("pattycake_hide",false);
 			}
 
 			if (!pattySpringSpawned || cheatyertle)
@@ -290,14 +291,14 @@ public partial class Player : CharacterBody2D
 
 			if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
-				animationPlayer.Play("Stuff");
+                PlayNewAnimation("Stuff",false);
 				onPatty = false;
 				stuff = true;
 			}
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
-				animationPlayer.Play("Spawn_Pattycake");
+                PlayNewAnimation("Spawn_Pattycake",false);
 			}
 
 			isSliding = false;
@@ -316,22 +317,35 @@ public partial class Player : CharacterBody2D
 		pattySpringSpawned = true;
 		onPatty = false;
 		pattyHolding = false;
+
 	}
 
 	private void Attack()
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
+            if (equippedWeapon == "None")
+            {
+                PlayNewAnimation("Attack", false);
+            }
+            else
+            {
+                PlayNewAnimation(equippedWeapon, false);
+            }
 
-			if (turnaround)
+            velocity.X = 0;
+            Velocity = velocity;
+            MoveAndSlide();
+
+            if (turnaround)
 			{
 				turnaround = false;
 			}
 
-			if (attack)
-			{
-				multiAttack = true;
-			}
+			//if (attack)
+			//{
+			//	multiAttack = true;
+			//}
 
 			if (!multiAttack)
 			{
@@ -339,28 +353,6 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if (attack)
-		{
-
-			if (velocity.X > 0)
-			{
-
-				return;
-			}
-
-			if (equippedWeapon == "None")
-			{
-				animationPlayer.Play("Attack");
-			}
-			else
-			{
-				animationPlayer.Play(equippedWeapon);
-			}
-
-			velocity.X = 0;
-			Velocity = velocity;
-			MoveAndSlide();
-		}
 
 	}
 
@@ -447,8 +439,8 @@ public partial class Player : CharacterBody2D
 				else
 				{
 					velocity = Vector2.Zero;
-					//guardingTime -= (float)delta;
-					animationPlayer.Play("Guard");
+                    //guardingTime -= (float)delta;
+                    PlayNewAnimation("Guard",true);
 					if (Input.IsActionJustPressed(INPUT_LEFT))
 					{
 						if (sprite.FlipH)
@@ -457,7 +449,7 @@ public partial class Player : CharacterBody2D
 						}
 						isRolling = true;
 						velocity.X = -450;
-						animationPlayer.Play("Roll");
+                        PlayNewAnimation("Roll",false);
 						//guardingTime -= 1.5f;
 					}
 					else if (Input.IsActionJustPressed(INPUT_RIGHT))
@@ -468,7 +460,7 @@ public partial class Player : CharacterBody2D
 						}
 						isRolling = true;
 						velocity.X = 450;
-						animationPlayer.Play("Roll");
+                        PlayNewAnimation("Roll",false);
 						//guardingTime -= 1.5f;
 					}
 				}
@@ -517,11 +509,11 @@ public partial class Player : CharacterBody2D
 			}
 			if (stuff)
 			{
-				animationPlayer.Play("GroundPoundEnd_Stuff");
+                PlayNewAnimation("GroundPoundEnd_Stuff",false);
 			}
 			else
 			{
-				animationPlayer.Play("GroundPoundEnd");
+                PlayNewAnimation("GroundPoundEnd",false);
 			}
 		}
 
@@ -546,11 +538,11 @@ public partial class Player : CharacterBody2D
 			Velocity = Vector2.Zero;
 			if (stuff)
 			{
-				animationPlayer.Play("GroundPound_Stuff");
+                PlayNewAnimation("GroundPound_Stuff",false);
 			}
 			else
 			{
-				animationPlayer.Play("GroundPound");
+                PlayNewAnimation("GroundPound",false);
 			}
 		}
 	}
@@ -582,7 +574,7 @@ public partial class Player : CharacterBody2D
 			groundPoundEnd = false;
 			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 			GetNode<CharacterBody2D>(".").CollisionMask = 1;
-			animationPlayer.Play("Fall");
+            PlayNewAnimation("Fall",false);
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
@@ -626,11 +618,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_22.5_FD_Stuff");
+                        PlayNewAnimation("Slope_22.5_FD_Stuff",true);
 					}
 					else
 					{
-						animationPlayer.Play("Slope_22.5_FD");
+                        PlayNewAnimation("Slope_22.5_FD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -646,11 +638,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_45_FD_Stuff");
+                        PlayNewAnimation("Slope_45_FD_Stuff",true);
 					}
 					else
 					{
-						animationPlayer.Play("Slope_45_FD");
+                        PlayNewAnimation("Slope_45_FD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -669,11 +661,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_22.5_BD_Stuff");
+                        PlayNewAnimation("Slope_22.5_BD_Stuff",true);
 					}
 					else
 					{
-						animationPlayer.Play("Slope_22.5_BD");
+                        PlayNewAnimation("Slope_22.5_BD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -689,11 +681,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Slope_45_BD_Stuff");
+                        PlayNewAnimation("Slope_45_BD_Stuff",true);
 					}
 					else
 					{
-						animationPlayer.Play("Slope_45_BD");
+                        PlayNewAnimation("Slope_45_BD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -714,11 +706,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_22.5_BU_Stuff");
+                            PlayNewAnimation("Slope_22.5_BU_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Slope_22.5_BU");
+                            PlayNewAnimation("Slope_22.5_BU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -734,11 +726,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_45_BU_Stuff");
+                            PlayNewAnimation("Slope_45_BU_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Slope_45_BU");
+                            PlayNewAnimation("Slope_45_BU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -757,11 +749,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_22.5_FU_Stuff");
+                            PlayNewAnimation("Slope_22.5_FU_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Slope_22.5_FU");
+                            PlayNewAnimation("Slope_22.5_FU",false);
 						}
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(0, 23);
 					}
@@ -773,11 +765,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_0_For_Stuff");
+                                    PlayNewAnimation("Slide_0_For_Stuff",true);
 								}
 								else
 								{
-									animationPlayer.Play("Slide_0_For");
+                                    PlayNewAnimation("Slide_0_For",false);
 								}
 								keepBackAnim = false;
 							}
@@ -785,11 +777,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_0_Bac_Stuff");
+                                    PlayNewAnimation("Slide_0_Bac_Stuff",true);
 								}
 								else
 								{
-									animationPlayer.Play("Slide_0_Bac");
+                                    PlayNewAnimation("Slide_0_Bac",false);
 								}
 								keepBackAnim = true;
 							}
@@ -801,11 +793,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_0_For_Stuff");
+                                    PlayNewAnimation("Slide_0_For_Stuff",true);
 								}
 								else
 								{
-									animationPlayer.Play("Slide_0_For");
+                                    PlayNewAnimation("Slide_0_For",false);
 								}
 								keepBackAnim = false;
 							}
@@ -813,11 +805,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									animationPlayer.Play("Slide_0_Bac_Stuff");
+                                    PlayNewAnimation("Slide_0_Bac_Stuff",true);
 								}
 								else
 								{
-									animationPlayer.Play("Slide_0_Bac");
+                                    PlayNewAnimation("Slide_0_Bac",false);
 								}
 								keepBackAnim = true;
 							}
@@ -828,11 +820,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slope_45_FU_Stuff");
+                            PlayNewAnimation("Slope_45_FU_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Slope_45_FU");
+                            PlayNewAnimation("Slope_45_FU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -1283,9 +1275,9 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
+		if(turnaround && currentAnim != "TurnAround")
 		{
-			animationPlayer.Play("TurnAround");
+            PlayNewAnimation("TurnAround",false);
 		}
 
 
@@ -1312,7 +1304,7 @@ public partial class Player : CharacterBody2D
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
-					animationPlayer.Play("GroundPoundEnd_EnemyHit");
+                    PlayNewAnimation("GroundPoundEnd_EnemyHit",false);
 				}
 
 				if(velocity.Y == 0 && !onLadderEnd && !turnaround)
@@ -1326,32 +1318,32 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slide_Flat_Back_Stop_Stuff");
+                            PlayNewAnimation("Slide_Flat_Back_Stop_Stuff",false);
 						}
 						else
 						{
-							animationPlayer.Play("Slide_Flat_Back_Stop");
+                            PlayNewAnimation("Slide_Flat_Back_Stop",false);
 						}
 					}else if (slidingAnim)
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Slide_Flat_Stop_Stuff");
+                            PlayNewAnimation("Slide_Flat_Stop_Stuff",false);
 						}
 						else
 						{
-							animationPlayer.Play("Slide_Flat_Stop");
+                            PlayNewAnimation("Slide_Flat_Stop",false);
 						}
 					}
 					else if (groundPoundEnd)
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("GroundPoundEnd_Stuff");
+                            PlayNewAnimation("GroundPoundEnd_Stuff",false);
 						}
 						else
 						{
-							animationPlayer.Play("GroundPoundEnd");
+                            PlayNewAnimation("GroundPoundEnd",false);
 						}
 					}
 					else
@@ -1360,30 +1352,22 @@ public partial class Player : CharacterBody2D
 						{
 							if (onLadder)
 							{
-								if (!onLadderEndanim)
-								{
-									animationPlayer.Play("Ladder_End_Stuff");
-									onLadderEndanim = true;
-								}
+								PlayNewAnimation("Ladder_End_Stuff", false);
 							}
 							else
 							{
-								animationPlayer.Play("Sit_Stuff");
+								PlayNewAnimation("Sit_Stuff", false);
 							}
 						}
 						else if (!stuff)
 						{
 							if(onLadder)
 							{
-								if (!onLadderEndanim)
-								{
-									animationPlayer.Play("Ladder_End");
-									onLadderEndanim = true;
-								}
+								PlayNewAnimation("Ladder_End",false);
 							}
 							else
 							{
-								animationPlayer.Play("Sit");
+                                PlayNewAnimation("Sit",false);
 							}
 						}
 
@@ -1412,29 +1396,27 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Walk_Stuff");
+                        PlayNewAnimation("Walk_Stuff",true);
 					}
 					else
 					{
-						animationPlayer.Play("Walk");
+                        PlayNewAnimation("Walk",true);
 					}
 				}else if (direction.X != 0 && !turnaround && tapToRun == 2)
 				{
-					animationPlayer.Play("Run");
+                    PlayNewAnimation("Run",true);
 				}
-				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "pattycake_hide")
+				else if (direction.X == 0 && !turnaround && currentAnim != "pattycake_hide")
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Stuff_Idle");
-						onLadderEndanim = false;
+                        PlayNewAnimation("Stuff_Idle",true);
 					}
 					else
 					{
-						if(animationPlayer.CurrentAnimation != "Pattycake_Landing")
+						if(currentAnim != "Pattycake_Landing")
 						{
-							animationPlayer.Play("Idle");
-							onLadderEndanim = false;
+                            PlayNewAnimation("Idle",true);
 						}
 					}
 				}
@@ -1443,11 +1425,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						animationPlayer.Play("Jump_Stuff");
+                        PlayNewAnimation("Jump_Stuff",false);
 					}
 					else
 					{
-						animationPlayer.Play("Jump");
+                        PlayNewAnimation("Jump",false);
 					}
 					if (turnaround)
 					{
@@ -1466,49 +1448,49 @@ public partial class Player : CharacterBody2D
 					{
 						if(velocity.Y < 0)
 						{
-							animationPlayer.Play("Slide_Flat_Back_Jump_Stuff");
+                            PlayNewAnimation("Slide_Flat_Back_Jump_Stuff",false);
 						}
 						else
 						{
-							animationPlayer.Play("Fall_Back_Stuff");
+                            PlayNewAnimation("Fall_Back_Stuff",false);
 						}
 					}
 					else
 					{
 						if (velocity.Y < 0)
 						{
-							animationPlayer.Play("Slide_Flat_Back_Jump");
+                            PlayNewAnimation("Slide_Flat_Back_Jump",false);
 						}
 						else
 						{
-							animationPlayer.Play("Fall_Back");
+                            PlayNewAnimation("Fall_Back",false);
 						}
 					}
 				}
 				else
 				{
-					if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+					if (currentAnim != "Pattycake_Landing")
 					{
 						if (stuff)
 						{
 							if (velocity.Y < 0)
 							{
-								animationPlayer.Play("Slide_Flat_Jump_Stuff");
+                                PlayNewAnimation("Slide_Flat_Jump_Stuff",false);
 							}
 							else
 							{
-								animationPlayer.Play("Fall_Stuff");
+                                PlayNewAnimation("Fall_Stuff",false);
 							}
 						}
 						else
 						{
 							if (velocity.Y < 0)
 							{
-								animationPlayer.Play("Slide_Flat_Jump");
+                                PlayNewAnimation("Slide_Flat_Jump",false);
 							}
 							else
 							{
-								animationPlayer.Play("Fall");
+                                PlayNewAnimation("Fall",false);
 							}
 						}
 					}
@@ -1523,22 +1505,22 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Ladder_Up_Stuff");
+                            PlayNewAnimation("Ladder_Up_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Ladder_Up");
+                            PlayNewAnimation("Ladder_Up",true);
 						}
 					}
-					else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
+					else if (velocity.Y > 0 && currentAnim != "Ladder_Down")
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Ladder_Down_Stuff");
+                            PlayNewAnimation("Ladder_Down_Stuff",true);
 						}
 						else
 						{
-							animationPlayer.Play("Ladder_Down");
+                            PlayNewAnimation("Ladder_Down",true);
 						}
 					}
 					else if(velocity.Y == 0)
@@ -1550,15 +1532,15 @@ public partial class Player : CharacterBody2D
 				{
 					if (Velocity.Y >= 0.1f)
 					{
-						if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+						if (currentAnim != "Pattycake_Landing")
 						{
 							if (stuff)
 							{
-								animationPlayer.Play("Fall_Stuff");
+                                PlayNewAnimation("Fall_Stuff",false);
 							}
 							else
 							{
-								animationPlayer.Play("Fall");
+                                PlayNewAnimation("Fall",false);
 							}
 						}
 					}
@@ -1566,11 +1548,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							animationPlayer.Play("Jump_Stuff");
+                            PlayNewAnimation("Jump_Stuff",false);
 						}
 						else
 						{
-							animationPlayer.Play("Jump");
+                            PlayNewAnimation("Jump",false);
 						}
 					}
 				}
@@ -1593,17 +1575,33 @@ public partial class Player : CharacterBody2D
 
 			if (direction.X != 0)
 			{
-				animationPlayer.Play("PattyWalk");
+                PlayNewAnimation("PattyWalk",true);
 			}
 			else if (direction.X == 0)
 			{
-				animationPlayer.Play("PattyIdle");
+                PlayNewAnimation("PattyIdle",true);
 			}
 		}
 
 	}
 
-	public void PlaySound(AudioStream sound)
+    public void PlayNewAnimation(string anim, bool loop)
+    {
+		if(currentAnim != anim)
+		{
+			shouldLoop = true;
+		}
+
+        if (shouldLoop)
+        {
+            animationPlayer.Play(anim);
+        }
+
+        shouldLoop = loop;
+        currentAnim = anim;
+    }
+
+    public void PlaySound(AudioStream sound)
 	{
 		audioPlayer.Stream = sound;
 		audioPlayer.Play();
