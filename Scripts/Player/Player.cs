@@ -52,11 +52,11 @@ public partial class Player : CharacterBody2D
 	private bool isSliding;
 	private bool cancelSliding;
 
-    public string currentAnim;
-    public bool shouldLoop;
+	public string currentAnim;
+	public bool shouldLoop;
 
 
-    [Export]private bool keepMomentum;
+	[Export]private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -251,21 +251,21 @@ public partial class Player : CharacterBody2D
 			{
 				if (onPatty)
 				{
-                    PlayNewAnimation("pattycake_hold_ride",false);
+					PlayNewAnimation("pattycake_hold_ride",false);
 				}
 				else if (stuff)
 				{
-                    PlayNewAnimation("pattycake_hold_stuff",false);
+					PlayNewAnimation("pattycake_hold_stuff",false);
 				}
 				else
 				{
-                    PlayNewAnimation("pattycake_hold",false);
+					PlayNewAnimation("pattycake_hold",false);
 				}
 			}
 
 			if(pattyHolding)
 			{
-                PlayNewAnimation("pattycake_hide",false);
+				PlayNewAnimation("pattycake_hide",false);
 			}
 
 			if (!pattySpringSpawned || cheatyertle)
@@ -291,14 +291,14 @@ public partial class Player : CharacterBody2D
 
 			if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
-                PlayNewAnimation("Stuff",false);
+				PlayNewAnimation("Stuff",false);
 				onPatty = false;
 				stuff = true;
 			}
 
 			if (Input.IsActionJustPressed(INPUT_UP))
 			{
-                PlayNewAnimation("Spawn_Pattycake",false);
+				PlayNewAnimation("Spawn_Pattycake",false);
 			}
 
 			isSliding = false;
@@ -324,20 +324,20 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
 		{
-            if (equippedWeapon == "None")
-            {
-                PlayNewAnimation("Attack", false);
-            }
-            else
-            {
-                PlayNewAnimation(equippedWeapon, false);
-            }
+			if (equippedWeapon == "None")
+			{
+				PlayNewAnimation("Attack", false);
+			}
+			else
+			{
+				PlayNewAnimation(equippedWeapon, false);
+			}
 
-            velocity.X = 0;
-            Velocity = velocity;
-            MoveAndSlide();
+			velocity.X = 0;
+			Velocity = velocity;
+			MoveAndSlide();
 
-            if (turnaround)
+			if (turnaround)
 			{
 				turnaround = false;
 			}
@@ -439,8 +439,8 @@ public partial class Player : CharacterBody2D
 				else
 				{
 					velocity = Vector2.Zero;
-                    //guardingTime -= (float)delta;
-                    PlayNewAnimation("Guard",true);
+					//guardingTime -= (float)delta;
+					PlayNewAnimation("Guard",true);
 					if (Input.IsActionJustPressed(INPUT_LEFT))
 					{
 						if (sprite.FlipH)
@@ -449,7 +449,7 @@ public partial class Player : CharacterBody2D
 						}
 						isRolling = true;
 						velocity.X = -450;
-                        PlayNewAnimation("Roll",false);
+						PlayNewAnimation("Roll",false);
 						//guardingTime -= 1.5f;
 					}
 					else if (Input.IsActionJustPressed(INPUT_RIGHT))
@@ -460,7 +460,7 @@ public partial class Player : CharacterBody2D
 						}
 						isRolling = true;
 						velocity.X = 450;
-                        PlayNewAnimation("Roll",false);
+						PlayNewAnimation("Roll",false);
 						//guardingTime -= 1.5f;
 					}
 				}
@@ -509,11 +509,11 @@ public partial class Player : CharacterBody2D
 			}
 			if (stuff)
 			{
-                PlayNewAnimation("GroundPoundEnd_Stuff",false);
+				PlayNewAnimation("GroundPoundEnd_Stuff",false);
 			}
 			else
 			{
-                PlayNewAnimation("GroundPoundEnd",false);
+				PlayNewAnimation("GroundPoundEnd",false);
 			}
 		}
 
@@ -538,11 +538,11 @@ public partial class Player : CharacterBody2D
 			Velocity = Vector2.Zero;
 			if (stuff)
 			{
-                PlayNewAnimation("GroundPound_Stuff",false);
+				PlayNewAnimation("GroundPound_Stuff",false);
 			}
 			else
 			{
-                PlayNewAnimation("GroundPound",false);
+				PlayNewAnimation("GroundPound",false);
 			}
 		}
 	}
@@ -574,7 +574,7 @@ public partial class Player : CharacterBody2D
 			groundPoundEnd = false;
 			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
 			GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            PlayNewAnimation("Fall",false);
+			PlayNewAnimation("Fall",false);
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
@@ -618,11 +618,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Slope_22.5_FD_Stuff",true);
+						PlayNewAnimation("Slope_22.5_FD_Stuff",true);
 					}
 					else
 					{
-                        PlayNewAnimation("Slope_22.5_FD",false);
+						PlayNewAnimation("Slope_22.5_FD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -638,11 +638,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Slope_45_FD_Stuff",true);
+						PlayNewAnimation("Slope_45_FD_Stuff",true);
 					}
 					else
 					{
-                        PlayNewAnimation("Slope_45_FD",false);
+						PlayNewAnimation("Slope_45_FD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -661,11 +661,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Slope_22.5_BD_Stuff",true);
+						PlayNewAnimation("Slope_22.5_BD_Stuff",true);
 					}
 					else
 					{
-                        PlayNewAnimation("Slope_22.5_BD",false);
+						PlayNewAnimation("Slope_22.5_BD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -681,11 +681,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Slope_45_BD_Stuff",true);
+						PlayNewAnimation("Slope_45_BD_Stuff",true);
 					}
 					else
 					{
-                        PlayNewAnimation("Slope_45_BD",false);
+						PlayNewAnimation("Slope_45_BD",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -706,11 +706,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slope_22.5_BU_Stuff",true);
+							PlayNewAnimation("Slope_22.5_BU_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Slope_22.5_BU",false);
+							PlayNewAnimation("Slope_22.5_BU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -726,11 +726,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slope_45_BU_Stuff",true);
+							PlayNewAnimation("Slope_45_BU_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Slope_45_BU",false);
+							PlayNewAnimation("Slope_45_BU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -749,11 +749,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slope_22.5_FU_Stuff",true);
+							PlayNewAnimation("Slope_22.5_FU_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Slope_22.5_FU",false);
+							PlayNewAnimation("Slope_22.5_FU",false);
 						}
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(0, 23);
 					}
@@ -765,11 +765,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-                                    PlayNewAnimation("Slide_0_For_Stuff",true);
+									PlayNewAnimation("Slide_0_For_Stuff",true);
 								}
 								else
 								{
-                                    PlayNewAnimation("Slide_0_For",false);
+									PlayNewAnimation("Slide_0_For",false);
 								}
 								keepBackAnim = false;
 							}
@@ -777,11 +777,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-                                    PlayNewAnimation("Slide_0_Bac_Stuff",true);
+									PlayNewAnimation("Slide_0_Bac_Stuff",true);
 								}
 								else
 								{
-                                    PlayNewAnimation("Slide_0_Bac",false);
+									PlayNewAnimation("Slide_0_Bac",false);
 								}
 								keepBackAnim = true;
 							}
@@ -793,11 +793,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-                                    PlayNewAnimation("Slide_0_For_Stuff",true);
+									PlayNewAnimation("Slide_0_For_Stuff",true);
 								}
 								else
 								{
-                                    PlayNewAnimation("Slide_0_For",false);
+									PlayNewAnimation("Slide_0_For",false);
 								}
 								keepBackAnim = false;
 							}
@@ -805,11 +805,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-                                    PlayNewAnimation("Slide_0_Bac_Stuff",true);
+									PlayNewAnimation("Slide_0_Bac_Stuff",true);
 								}
 								else
 								{
-                                    PlayNewAnimation("Slide_0_Bac",false);
+									PlayNewAnimation("Slide_0_Bac",false);
 								}
 								keepBackAnim = true;
 							}
@@ -820,11 +820,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slope_45_FU_Stuff",true);
+							PlayNewAnimation("Slope_45_FU_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Slope_45_FU",false);
+							PlayNewAnimation("Slope_45_FU",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -1277,7 +1277,7 @@ public partial class Player : CharacterBody2D
 
 		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
 		{
-            PlayNewAnimation("TurnAround",false);
+			PlayNewAnimation("TurnAround",false);
 		}
 
 
@@ -1304,7 +1304,7 @@ public partial class Player : CharacterBody2D
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
-                    PlayNewAnimation("GroundPoundEnd_EnemyHit",false);
+					PlayNewAnimation("GroundPoundEnd_EnemyHit",false);
 				}
 
 				if(velocity.Y == 0 && !onLadderEnd && !turnaround)
@@ -1318,32 +1318,32 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slide_Flat_Back_Stop_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Back_Stop_Stuff",false);
 						}
 						else
 						{
-                            PlayNewAnimation("Slide_Flat_Back_Stop",false);
+							PlayNewAnimation("Slide_Flat_Back_Stop",false);
 						}
 					}else if (slidingAnim)
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Slide_Flat_Stop_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Stop_Stuff",false);
 						}
 						else
 						{
-                            PlayNewAnimation("Slide_Flat_Stop",false);
+							PlayNewAnimation("Slide_Flat_Stop",false);
 						}
 					}
 					else if (groundPoundEnd)
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("GroundPoundEnd_Stuff",false);
+							PlayNewAnimation("GroundPoundEnd_Stuff",false);
 						}
 						else
 						{
-                            PlayNewAnimation("GroundPoundEnd",false);
+							PlayNewAnimation("GroundPoundEnd",false);
 						}
 					}
 					else
@@ -1367,7 +1367,7 @@ public partial class Player : CharacterBody2D
 							}
 							else
 							{
-                                PlayNewAnimation("Sit",false);
+								PlayNewAnimation("Sit",false);
 							}
 						}
 
@@ -1396,27 +1396,27 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Walk_Stuff",true);
+						PlayNewAnimation("Walk_Stuff",true);
 					}
 					else
 					{
-                        PlayNewAnimation("Walk",true);
+						PlayNewAnimation("Walk",true);
 					}
 				}else if (direction.X != 0 && !turnaround && tapToRun == 2)
 				{
-                    PlayNewAnimation("Run",true);
+					PlayNewAnimation("Run",true);
 				}
 				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "pattycake_hide")
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Stuff_Idle",true);
+						PlayNewAnimation("Stuff_Idle",true);
 					}
 					else
 					{
 						if(animationPlayer.CurrentAnimation != "Pattycake_Landing")
 						{
-                            PlayNewAnimation("Idle",true);
+							PlayNewAnimation("Idle",true);
 						}
 					}
 				}
@@ -1425,11 +1425,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("Jump_Stuff",false);
+						PlayNewAnimation("Jump_Stuff",false);
 					}
 					else
 					{
-                        PlayNewAnimation("Jump",false);
+						PlayNewAnimation("Jump",false);
 					}
 					if (turnaround)
 					{
@@ -1448,22 +1448,22 @@ public partial class Player : CharacterBody2D
 					{
 						if(velocity.Y < 0)
 						{
-                            PlayNewAnimation("Slide_Flat_Back_Jump_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Back_Jump_Stuff",false);
 						}
 						else
 						{
-                            PlayNewAnimation("Fall_Back_Stuff",false);
+							PlayNewAnimation("Fall_Back_Stuff",false);
 						}
 					}
 					else
 					{
 						if (velocity.Y < 0)
 						{
-                            PlayNewAnimation("Slide_Flat_Back_Jump",false);
+							PlayNewAnimation("Slide_Flat_Back_Jump",false);
 						}
 						else
 						{
-                            PlayNewAnimation("Fall_Back",false);
+							PlayNewAnimation("Fall_Back",false);
 						}
 					}
 				}
@@ -1475,22 +1475,22 @@ public partial class Player : CharacterBody2D
 						{
 							if (velocity.Y < 0)
 							{
-                                PlayNewAnimation("Slide_Flat_Jump_Stuff",false);
+								PlayNewAnimation("Slide_Flat_Jump_Stuff",false);
 							}
 							else
 							{
-                                PlayNewAnimation("Fall_Stuff",false);
+								PlayNewAnimation("Fall_Stuff",false);
 							}
 						}
 						else
 						{
 							if (velocity.Y < 0)
 							{
-                                PlayNewAnimation("Slide_Flat_Jump",false);
+								PlayNewAnimation("Slide_Flat_Jump",false);
 							}
 							else
 							{
-                                PlayNewAnimation("Fall",false);
+								PlayNewAnimation("Fall",false);
 							}
 						}
 					}
@@ -1505,22 +1505,22 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Ladder_Up_Stuff",true);
+							PlayNewAnimation("Ladder_Up_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Ladder_Up",true);
+							PlayNewAnimation("Ladder_Up",true);
 						}
 					}
 					else if (velocity.Y > 0 && animationPlayer.CurrentAnimation != "Ladder_Down")
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Ladder_Down_Stuff",true);
+							PlayNewAnimation("Ladder_Down_Stuff",true);
 						}
 						else
 						{
-                            PlayNewAnimation("Ladder_Down",true);
+							PlayNewAnimation("Ladder_Down",true);
 						}
 					}
 					else if(velocity.Y == 0)
@@ -1536,11 +1536,11 @@ public partial class Player : CharacterBody2D
 						{
 							if (stuff)
 							{
-                                PlayNewAnimation("Fall_Stuff",false);
+								PlayNewAnimation("Fall_Stuff",false);
 							}
 							else
 							{
-                                PlayNewAnimation("Fall",false);
+								PlayNewAnimation("Fall",false);
 							}
 						}
 					}
@@ -1548,11 +1548,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-                            PlayNewAnimation("Jump_Stuff",false);
+							PlayNewAnimation("Jump_Stuff",false);
 						}
 						else
 						{
-                            PlayNewAnimation("Jump",false);
+							PlayNewAnimation("Jump",false);
 						}
 					}
 				}
@@ -1575,33 +1575,33 @@ public partial class Player : CharacterBody2D
 
 			if (direction.X != 0)
 			{
-                PlayNewAnimation("PattyWalk",true);
+				PlayNewAnimation("PattyWalk",true);
 			}
 			else if (direction.X == 0)
 			{
-                PlayNewAnimation("PattyIdle",true);
+				PlayNewAnimation("PattyIdle",true);
 			}
 		}
 
 	}
 
-    public void PlayNewAnimation(string anim, bool loop)
-    {
+	public void PlayNewAnimation(string anim, bool loop)
+	{
 		if(currentAnim != anim)
 		{
 			shouldLoop = true;
 		}
 
-        if (shouldLoop)
-        {
-            animationPlayer.Play(anim);
-        }
+		if (shouldLoop)
+		{
+			animationPlayer.Play(anim);
+		}
 
-        shouldLoop = loop;
-        currentAnim = anim;
-    }
+		shouldLoop = loop;
+		currentAnim = anim;
+	}
 
-    public void PlaySound(AudioStream sound)
+	public void PlaySound(AudioStream sound)
 	{
 		audioPlayer.Stream = sound;
 		audioPlayer.Play();
