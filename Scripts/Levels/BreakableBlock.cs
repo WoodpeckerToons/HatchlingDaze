@@ -7,23 +7,23 @@ public partial class BreakableBlock : StaticBody2D
 	[Export] AudioStreamPlayer audioPlayer;
 	[Export] bool wood;
 
-    private void GroundPoundCheck(Node other)
+	private void GroundPoundCheck(Node other)
 	{
 		if (Input.IsActionPressed("Down"))
 		{
 			other.Set("groundPoundCancel", false);
 		}
 
-            if ((!(bool)other.Get("stuff") && !wood) || (bool)other.Get("groundPoundCancel"))
-            {
-                other.GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-                other.GetNode<CharacterBody2D>(".").CollisionMask = 1;
-                if ((bool)other.Get("groundPoundHit"))
-                {
-                    other.Set("groundPoundCancel", false);
-                }
-                return;
-            }
+			if ((!(bool)other.Get("stuff") && !wood) || (bool)other.Get("groundPoundCancel"))
+			{
+				other.GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+				other.GetNode<CharacterBody2D>(".").CollisionMask = 1;
+				if ((bool)other.Get("groundPoundHit"))
+				{
+					other.Set("groundPoundCancel", false);
+				}
+				return;
+			}
 
 
 
