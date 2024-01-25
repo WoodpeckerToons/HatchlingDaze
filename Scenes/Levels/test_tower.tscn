@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://6tp67gvcm4y4"]
+[gd_scene load_steps=15 format=3 uid="uid://6tp67gvcm4y4"]
 
 [ext_resource type="PackedScene" uid="uid://62c4c1tmmfn2" path="res://Scenes/Player/player.tscn" id="1_yyjgn"]
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderTiles.png" id="2_aypii"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://rdsi50r64iax" path="res://Sprites/LevelTiles/PlaceHolderLevel/PlaceHolderBackground.png" id="5_hb05v"]
 [ext_resource type="PackedScene" uid="uid://cx6b1qbl84y4q" path="res://Scenes/Levels/block_breakable.tscn" id="6_tbn4y"]
 [ext_resource type="PackedScene" uid="uid://lcpugjj0g7m5" path="res://Scenes/Companions/demo_roo.tscn" id="7_vyldo"]
+[ext_resource type="PackedScene" uid="uid://k53duuti3vrw" path="res://Scenes/Levels/wood_block_breakable.tscn" id="8_tqhsf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fqd4k"]
 texture = ExtResource("2_aypii")
@@ -162,12 +163,6 @@ position = Vector2(832, 96)
 [node name="BlockBreakable6" parent="." instance=ExtResource("6_tbn4y")]
 position = Vector2(672, 192)
 
-[node name="BlockBreakable7" parent="." instance=ExtResource("6_tbn4y")]
-position = Vector2(672, -704)
-
-[node name="BlockBreakable8" parent="." instance=ExtResource("6_tbn4y")]
-position = Vector2(672, -608)
-
 [node name="BlockBreakable9" parent="." instance=ExtResource("6_tbn4y")]
 position = Vector2(672, -512)
 
@@ -185,3 +180,9 @@ position = Vector2(576, -320)
 
 [node name="DemoRoo" parent="." instance=ExtResource("7_vyldo")]
 position = Vector2(782, 533)
+
+[node name="WoodBlockBreakable" parent="." instance=ExtResource("8_tqhsf")]
+position = Vector2(672, -704)
+
+[node name="WoodBlockBreakable2" parent="." instance=ExtResource("8_tqhsf")]
+position = Vector2(672, -608)

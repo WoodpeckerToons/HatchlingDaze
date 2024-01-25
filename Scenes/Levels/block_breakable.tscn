@@ -4,22 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://cnfu8yy38eve1" path="res://SoundEffects/bam.wav" id="2_m8u2p"]
 [ext_resource type="Texture2D" uid="uid://dwt07dp6smqxs" path="res://Sprites/LevelTiles/PlaceHolderLevel/Blocks.png" id="3_eeiqg"]
 
-[sub_resource type="Animation" id="Animation_6qajo"]
-resource_name = "Idle"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BlockSprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-
-[sub_resource type="Animation" id="Animation_ia3ik"]
+[sub_resource type="Animation" id="Animation_yfl0l"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -34,7 +19,23 @@ tracks/0/keys = {
 "values": [1]
 }
 
-[sub_resource type="Animation" id="Animation_jmh2a"]
+[sub_resource type="Animation" id="Animation_85cg4"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlockSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_rgs7d"]
 resource_name = "break"
 length = 0.5
 tracks/0/type = "value"
@@ -64,11 +65,11 @@ tracks/1/keys = {
 }]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffgwx"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vcoae"]
 _data = {
-"Idle": SubResource("Animation_6qajo"),
-"RESET": SubResource("Animation_ia3ik"),
-"break": SubResource("Animation_jmh2a")
+"RESET": SubResource("Animation_yfl0l"),
+"break": SubResource("Animation_rgs7d"),
+"idle": SubResource("Animation_85cg4")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ym3h3"]
@@ -87,11 +88,6 @@ script = ExtResource("1_2v5u2")
 breakingSound = ExtResource("2_m8u2p")
 audioPlayer = NodePath("../AudioStreamPlayer")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Block"]
-libraries = {
-"": SubResource("AnimationLibrary_ffgwx")
-}
-
 [node name="BlockSprite" type="Sprite2D" parent="Block"]
 position = Vector2(16, 16)
 texture = ExtResource("3_eeiqg")
@@ -99,6 +95,11 @@ hframes = 2
 vframes = 4
 frame = 1
 region_rect = Rect2(32, 0, 32, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Block"]
+libraries = {
+"": SubResource("AnimationLibrary_vcoae")
+}
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Block"]
 position = Vector2(16, 16)
