@@ -168,6 +168,7 @@ public partial class pattycake_springboard : StaticBody2D
 		}
 		else
 		{
+			player.GetNode<AnimationPlayer>("SmokeSFX/SmokeAnim").Play("smoke");
 			QueueFree();
 		}
 	}

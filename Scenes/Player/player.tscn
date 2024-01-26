@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=95 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://qluda2v7cwaf" path="res://SoundEffects/ladder bump.wav" id="7_ts6gg"]
 [ext_resource type="AudioStream" uid="uid://c8cf7h5vocjbn" path="res://SoundEffects/start_run.wav" id="8_aoef6"]
 [ext_resource type="AudioStream" uid="uid://cf2pw12y4n84h" path="res://SoundEffects/peck.wav" id="8_mchmr"]
+[ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="15_klgla"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(12.6667, 47.5)
@@ -1365,6 +1366,60 @@ size = Vector2(23, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00ogu"]
 
+[sub_resource type="Animation" id="Animation_x6m8g"]
+resource_name = "none"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [11]
+}
+
+[sub_resource type="Animation" id="Animation_76rwk"]
+resource_name = "smoke"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_lrkm5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xo676"]
+_data = {
+"RESET": SubResource("Animation_lrkm5"),
+"none": SubResource("Animation_x6m8g"),
+"smoke": SubResource("Animation_76rwk")
+}
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
@@ -1451,6 +1506,18 @@ z_index = 99
 position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_00ogu")
 debug_color = Color(0.4, 0.180392, 0.862745, 0.419608)
+
+[node name="SmokeSFX" type="Sprite2D" parent="."]
+position = Vector2(-8, -37)
+texture = ExtResource("15_klgla")
+hframes = 4
+vframes = 3
+frame = 11
+
+[node name="SmokeAnim" type="AnimationPlayer" parent="SmokeSFX"]
+libraries = {
+"": SubResource("AnimationLibrary_xo676")
+}
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]
