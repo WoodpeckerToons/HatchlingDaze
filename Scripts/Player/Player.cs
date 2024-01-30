@@ -78,9 +78,7 @@ public partial class Player : CharacterBody2D
 	private bool isRolling;
 	private bool guarding;
 	private bool onPatty;
-	[Export]private bool attack;
-	[Export]private bool multiAttack;
-	[Export]private int attackPos;
+	[Export] private bool attack;
 	[Export] string equippedWeapon;
 	[Export] Node weaponToPickUp;
 	private bool keepBackAnim;
@@ -96,7 +94,7 @@ public partial class Player : CharacterBody2D
 	private bool stuff;
 	private bool cheatyertle;
 	public bool onCompanion;
-	[Export]public bool isFalling;
+	public bool isFalling;
 
 	public List<Node> pattyStack = new List<Node>();
 
@@ -322,9 +320,9 @@ public partial class Player : CharacterBody2D
 
 	private void Attack()
 	{
-		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting)
+		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting && !attack)
 		{
-			if (equippedWeapon == "None")
+            if (equippedWeapon == "None")
 			{
 				PlayNewAnimation("Attack", false);
 			}
@@ -341,17 +339,8 @@ public partial class Player : CharacterBody2D
 			{
 				turnaround = false;
 			}
-
-			//if (attack)
-			//{
-			//	multiAttack = true;
-			//}
-
-			if (!multiAttack)
-			{
-				attack = true;
-			}
-		}
+            attack = true;
+        }
 
 
 	}
@@ -1705,19 +1694,10 @@ public partial class Player : CharacterBody2D
 
 	private void StopAttack()
 	{
-		if (multiAttack)
-		{
-			multiAttack = false;
-			attackPos++;
-			Attack();
-		}
-		else
-		{
-			attack = false;
-			attackPos = 0;
-		}
-		GetNode<Area2D>("AttackHitbox").Monitoring = false;
-
+		currentAnim = "";
+		PlayNewAnimation("Idle", true);
+        GetNode<Area2D>("AttackHitbox").Monitoring = false;
+        attack = false;
 	}
 
 	private void AttackHitbox(Node other)
