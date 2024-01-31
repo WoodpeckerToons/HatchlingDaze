@@ -322,7 +322,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting && !attack)
 		{
-            if (equippedWeapon == "None")
+			if (equippedWeapon == "None")
 			{
 				PlayNewAnimation("Attack", false);
 			}
@@ -339,8 +339,8 @@ public partial class Player : CharacterBody2D
 			{
 				turnaround = false;
 			}
-            attack = true;
-        }
+			attack = true;
+		}
 
 
 	}
@@ -1696,8 +1696,8 @@ public partial class Player : CharacterBody2D
 	{
 		currentAnim = "";
 		PlayNewAnimation("Idle", true);
-        GetNode<Area2D>("AttackHitbox").Monitoring = false;
-        attack = false;
+		GetNode<Area2D>("AttackHitbox").Monitoring = false;
+		attack = false;
 	}
 
 	private void AttackHitbox(Node other)
