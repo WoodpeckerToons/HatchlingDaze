@@ -58,7 +58,7 @@ script = ExtResource("1_m8jdt")
 posoffset = 8.0
 
 [node name="Dust" type="Sprite2D" parent="."]
-position = Vector2(4, 0)
+position = Vector2(2, -32)
 texture = ExtResource("1_6yjf7")
 vframes = 10
 
