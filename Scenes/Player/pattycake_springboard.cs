@@ -56,11 +56,11 @@ public partial class pattycake_springboard : StaticBody2D
 						{
 							if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
 							{
-								player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X + 5, player.GetNode<CharacterBody2D>(".").Position.Y);
+								//player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X + 5, player.GetNode<CharacterBody2D>(".").Position.Y);
 							}
 							else
 							{
-								player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X - 5, player.GetNode<CharacterBody2D>(".").Position.Y);
+								//player.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X - 5, player.GetNode<CharacterBody2D>(".").Position.Y);
 							}
 						}
 					}
