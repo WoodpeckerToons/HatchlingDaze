@@ -1523,7 +1523,7 @@ public partial class Player : CharacterBody2D
 							{
 								PlayNewAnimation("Ladder_Down_Stuff_Stop", false);
 							}
-                        }
+						}
 						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Stop")
 						{
 							animationPlayer.SpeedScale = 0;
