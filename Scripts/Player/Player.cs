@@ -1519,9 +1519,12 @@ public partial class Player : CharacterBody2D
 					{
 						if(animationPlayer.CurrentAnimation == "Ladder_Down_Stuff")
 						{
-							PlayNewAnimation("Ladder_Down_Stuff_Idle", true);
-						}
-						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle")
+							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle")
+							{
+								PlayNewAnimation("Ladder_Down_Stuff_Stop", false);
+							}
+                        }
+						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Stop")
 						{
 							animationPlayer.SpeedScale = 0;
 						}
