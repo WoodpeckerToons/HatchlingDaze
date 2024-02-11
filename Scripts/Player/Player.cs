@@ -31,6 +31,8 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
 	[Export] public float srpingboardJumpVelocity = -500f;
+	[Export] public float ladderDownModifier;
+	[Export] public float ladderStuffDownModifier;
 
 	AudioStreamPlayer audioPlayer;
 
@@ -1218,11 +1220,11 @@ public partial class Player : CharacterBody2D
 		{
 			if (stuff)
 			{
-				velocity.Y = direction.Y * (maxSpeed / 1.2f);
+				velocity.Y = direction.Y * (maxSpeed / ladderDownModifier);
 			}
 			else
 			{
-				velocity.Y = direction.Y * (maxSpeed / 2);
+				velocity.Y = direction.Y * (maxSpeed / ladderStuffDownModifier);
 			}
 		}
 		else
