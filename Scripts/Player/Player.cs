@@ -1341,7 +1341,10 @@ public partial class Player : CharacterBody2D
 						{
 							if (onLadder)
 							{
-								PlayNewAnimation("Ladder_End_Stuff", false);
+								if(animationPlayer.CurrentAnimation != "Ladder_End_Stuff_Idle")
+								{
+									PlayNewAnimation("Ladder_End_Stuff", false);
+								}
 							}
 							else
 							{
