@@ -1236,17 +1236,17 @@ public partial class Player : CharacterBody2D
 		{
 			ladderClimb = false;
 			gravityModifier = 1;
-            if (stuff)
-            {
-                velocity.Y = JumpVelocity * pattyStuffJmpModif;
-            }
-            else
-            {
-                velocity.Y = JumpVelocity;
-            }
-            PlaySound(jumpSound);
+			if (stuff)
+			{
+				velocity.Y = JumpVelocity * pattyStuffJmpModif;
+			}
+			else
+			{
+				velocity.Y = JumpVelocity;
+			}
+			PlaySound(jumpSound);
 			doubleJump = true;
-        }
+		}
 
 
 	}
@@ -1682,15 +1682,15 @@ public partial class Player : CharacterBody2D
 		if (groundPound)
 		{
 			PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
-            Node newDustParticules = (Node)dustParticules.Instantiate();
-            GetTree().Root.GetChild(0).AddChild(newDustParticules);
-        }
+			Node newDustParticules = (Node)dustParticules.Instantiate();
+			GetTree().Root.GetChild(0).AddChild(newDustParticules);
+		}
 		else
 		{
-            PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticuleLadder.tscn");
-            Node newDustParticules = (Node)dustParticules.Instantiate();
-            GetTree().Root.GetChild(0).AddChild(newDustParticules);
-        }
+			PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticuleLadder.tscn");
+			Node newDustParticules = (Node)dustParticules.Instantiate();
+			GetTree().Root.GetChild(0).AddChild(newDustParticules);
+		}
 
 		if (groundPoundHit)
 		{
