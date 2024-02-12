@@ -1682,8 +1682,8 @@ public partial class Player : CharacterBody2D
 		{
 			if (groundPound)
 			{
-                PlaySound(groundPoundEndSound);
-            }
+				PlaySound(groundPoundEndSound);
+			}
 		}
 	}
 
