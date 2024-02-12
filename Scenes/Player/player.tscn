@@ -531,6 +531,20 @@ tracks/0/keys = {
 "update": 1,
 "values": [72, 73, 74, 75, 76, 77]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_s3m2j"]
 resource_name = "Ladder_End_Stuff"
@@ -554,9 +568,12 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1.1),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
 "args": ["Ladder_End_Stuff_Idle", false],
 "method": &"PlayNewAnimation"
 }]
