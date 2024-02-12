@@ -12,7 +12,7 @@ public partial class DustParticule : Node2D
 		playerpos = player.Position;
 		playerpos.Y += 16;
 
-		if (player.GetNode<Sprite2D>("Sprite2D").FlipH)
+		if (player.GetNode<Sprite2D>("Sprite2D").FlipH && (bool)player.Get("groundPound"))
 		{
 			playerpos.X -= posoffset;
 		}
