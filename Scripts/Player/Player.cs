@@ -1209,22 +1209,22 @@ public partial class Player : CharacterBody2D
 		{
 			if (stuff)
 			{
-				velocity.Y = direction.Y * (maxSpeed * 3f);
+				velocity.Y = direction.Y * (maxSpeed * ladderStuffDownModifier);
 			}
 			else
 			{
-				velocity.Y = direction.Y * maxSpeed;
+				velocity.Y = direction.Y * (maxSpeed * ladderDownModifier);
 			}
 
 		}else if(direction.Y < 0)
 		{
 			if (stuff)
 			{
-				velocity.Y = direction.Y * (maxSpeed / ladderDownModifier);
+				velocity.Y = direction.Y * (maxSpeed / 1.2f);
 			}
 			else
 			{
-				velocity.Y = direction.Y * (maxSpeed / ladderStuffDownModifier);
+				velocity.Y = direction.Y * (maxSpeed / 2f);
 			}
 		}
 		else
