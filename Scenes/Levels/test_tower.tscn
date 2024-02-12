@@ -115,7 +115,6 @@ position = Vector2(90, -127)
 runSpeed = 280.0
 JumpVelocity = -400.0
 doubleJumpVelocity = -340.0
-ladderDownModifier = 2.0
 
 [node name="Ladder" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_b0m86")
