@@ -467,10 +467,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [184, 185, 180]
+"values": [183]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -479,7 +479,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0.04),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["Ladder_Down_Stuff", true],
@@ -497,10 +497,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [180, 185, 184]
+"values": [183]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -509,7 +509,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0.04),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["Ladder_Down_Stuff_Idle", true],
@@ -1554,7 +1554,7 @@ pattyStuffJmpModif = 0.9
 pattyStuffSlideModif = 1.8
 srpingboardJumpVelocity = -700.0
 ladderDownModifier = 1.2
-ladderStuffDownModifier = 4.2
+ladderStuffDownModifier = 3.2
 jumpSound = ExtResource("2_r1wjm")
 springJumpSound = ExtResource("3_o4ttw")
 doubleJumpSound = ExtResource("3_04bu5")
