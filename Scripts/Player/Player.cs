@@ -1510,7 +1510,10 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Ladder_Down_Stuff",true);
+							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuff")
+							{
+								PlayNewAnimation("Ladder_Down_Stuff_Start", true);
+							}
 						}
 						else
 						{
@@ -1526,7 +1529,7 @@ public partial class Player : CharacterBody2D
 								PlayNewAnimation("Ladder_Down_Stuff_Stop", false);
 							}
 						}
-						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Stop")
+						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Stop"&& animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Start")
 						{
 							animationPlayer.SpeedScale = 0;
 						}
