@@ -1133,7 +1133,7 @@ public partial class Player : CharacterBody2D
 
 	private void Jump()
 	{
-		if (IsOnFloor())
+		if (IsOnFloor() || ladderClimb)
 		{
 			doubleJump = true;
 
@@ -1145,7 +1145,7 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
-			if (IsOnFloor() && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
+			if ((IsOnFloor()) && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
 			{
 			  cancelSliding = false;
 				if (stuff)
@@ -1158,7 +1158,7 @@ public partial class Player : CharacterBody2D
 				}
 			  PlaySound(jumpSound);
 			}
-			if (!IsOnFloor() && doubleJump && !stuff)
+			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
 				PlaySound(doubleJumpSound);
 
@@ -1236,8 +1236,17 @@ public partial class Player : CharacterBody2D
 		{
 			ladderClimb = false;
 			gravityModifier = 1;
-			velocity.Y = JumpVelocity;
-		}
+            if (stuff)
+            {
+                velocity.Y = JumpVelocity * pattyStuffJmpModif;
+            }
+            else
+            {
+                velocity.Y = JumpVelocity;
+            }
+            PlaySound(jumpSound);
+			doubleJump = true;
+        }
 
 
 	}
