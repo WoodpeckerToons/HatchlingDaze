@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=100 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -1354,6 +1354,36 @@ tracks/0/keys = {
 "values": [98, 97, 96, 95, 94, 93, 92]
 }
 
+[sub_resource type="Animation" id="Animation_87sy1"]
+resource_name = "Ladder_Down_Stuff_Start"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [184, 185, 180]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["Ladder_Down_Stuff_Idle", true],
+"method": &"PlayNewAnimation"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -1375,6 +1405,7 @@ _data = {
 "Ladder_Down": SubResource("Animation_ldkxc"),
 "Ladder_Down_Stuff": SubResource("Animation_jsj51"),
 "Ladder_Down_Stuff_Idle": SubResource("Animation_5bxd8"),
+"Ladder_Down_Stuff_Start": SubResource("Animation_87sy1"),
 "Ladder_Down_Stuff_Stop": SubResource("Animation_c7p2l"),
 "Ladder_End": SubResource("Animation_m421v"),
 "Ladder_End_Stuff": SubResource("Animation_s3m2j"),
