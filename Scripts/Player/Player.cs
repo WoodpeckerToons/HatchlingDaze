@@ -225,9 +225,9 @@ public partial class Player : CharacterBody2D
 					velocity.Y += gravity * gravityModifier * (float)delta;
 					Velocity = velocity;
 				}
-                groundPoundDistance = groundPoundDistanceStart - Position.Y;
+				groundPoundDistance = groundPoundDistanceStart - Position.Y;
 
-            }
+			}
 
 			if (springJump)
 			{
@@ -546,7 +546,7 @@ public partial class Player : CharacterBody2D
 			}
 			groundPoundDistanceStart = Position.Y;
 
-        }
+		}
 	}
 
 	private void Slinding(double delta)
@@ -1186,10 +1186,10 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-        tapToRun = 0;
+		tapToRun = 0;
 		maxSpeed = walkSpeed;
 
-        if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
+		if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
 		{
 			ladderClimbEnd = true;
 		}
@@ -1680,7 +1680,7 @@ public partial class Player : CharacterBody2D
 	{
 		groundPoundDistance = 0f;
 		groundPoundDistanceStart = 0f;
-        keepMomentum = false;
+		keepMomentum = false;
 		groundPoundEnd = true;
 		groundPound = false;
 		groundPoundCancel = false;
