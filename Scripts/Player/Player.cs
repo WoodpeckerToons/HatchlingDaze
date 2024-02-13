@@ -68,6 +68,8 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
+	[Export] public float groundPoundDistanceStart;
+	[Export] public float groundPoundDistance;
 
 
 	private float maxFallSpeed = 600;
@@ -157,7 +159,7 @@ public partial class Player : CharacterBody2D
 			animationPlayer.SpeedScale = 1;
 		}
 
-		if (IsOnCeiling())
+		if (IsOnCeiling() && !groundPound)
 		{
 			velocity.Y = 0;
 			Velocity = velocity;
@@ -223,7 +225,9 @@ public partial class Player : CharacterBody2D
 					velocity.Y += gravity * gravityModifier * (float)delta;
 					Velocity = velocity;
 				}
-			}
+                groundPoundDistance = groundPoundDistanceStart - Position.Y;
+
+            }
 
 			if (springJump)
 			{
@@ -535,7 +539,9 @@ public partial class Player : CharacterBody2D
 			{
 				PlayNewAnimation("GroundPound",false);
 			}
-		}
+			groundPoundDistanceStart = Position.Y;
+
+        }
 	}
 
 	private void Slinding(double delta)
@@ -1664,7 +1670,9 @@ public partial class Player : CharacterBody2D
 
 	private void GroundPoundEnd()
 	{
-		keepMomentum = false;
+		groundPoundDistance = 0f;
+		groundPoundDistanceStart = 0f;
+        keepMomentum = false;
 		groundPoundEnd = true;
 		groundPound = false;
 		groundPoundCancel = false;

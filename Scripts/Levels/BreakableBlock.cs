@@ -14,6 +14,11 @@ public partial class BreakableBlock : StaticBody2D
 			other.Set("groundPoundCancel", false);
 		}
 
+		if((float)other.Get("groundPoundDistance") < -125f)
+		{
+			wood = true;
+		}
+
 			if ((!(bool)other.Get("stuff") && !wood) || (bool)other.Get("groundPoundCancel"))
 			{
 				other.GetNode<CharacterBody2D>(".").CollisionLayer = 1;
