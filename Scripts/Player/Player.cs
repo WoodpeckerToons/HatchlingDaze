@@ -326,6 +326,11 @@ public partial class Player : CharacterBody2D
 
 	private void Attack()
 	{
+		if (groundPound)
+		{
+			return;
+		}
+
 		if (Input.IsActionJustPressed(INPUT_ATTACK) && IsOnFloor() && !isSliding && !ladderClimb && !sitting && !attack)
 		{
 			if (equippedWeapon == "None")
