@@ -228,7 +228,14 @@ public partial class Player : CharacterBody2D
 				groundPoundDistance = groundPoundDistanceStart - Position.Y;
 				if (groundPoundDistance < -125f && !IsOnFloor())
 				{
-					PlayNewAnimation("GroundPoundHigh", false);
+					if (stuff)
+					{
+                        PlayNewAnimation("GroundPoundHigh_Stuff", false);
+                    }
+					else
+					{
+                        PlayNewAnimation("GroundPoundHigh", false);
+                    }
 				}
 
 			}
