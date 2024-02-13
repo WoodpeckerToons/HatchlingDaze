@@ -1,4 +1,4 @@
-[gd_scene load_steps=100 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=101 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -1401,6 +1401,22 @@ tracks/0/keys = {
 "values": [99, 98, 97, 96, 95, 94, 93]
 }
 
+[sub_resource type="Animation" id="Animation_h208l"]
+resource_name = "GroundPoundHigh"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [27]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
@@ -1413,6 +1429,7 @@ _data = {
 "GroundPoundEnd": SubResource("Animation_p4x74"),
 "GroundPoundEnd_EnemyHit": SubResource("Animation_25w4s"),
 "GroundPoundEnd_Stuff": SubResource("Animation_rsaye"),
+"GroundPoundHigh": SubResource("Animation_h208l"),
 "GroundPound_Stuff": SubResource("Animation_vgttd"),
 "Guard": SubResource("Animation_epxam"),
 "Hammer": SubResource("Animation_1gmll"),

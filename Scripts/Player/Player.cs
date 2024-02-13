@@ -226,6 +226,10 @@ public partial class Player : CharacterBody2D
 					Velocity = velocity;
 				}
 				groundPoundDistance = groundPoundDistanceStart - Position.Y;
+				if (groundPoundDistance < -125f && !IsOnFloor())
+				{
+					PlayNewAnimation("GroundPoundHigh", false);
+                }
 
 			}
 
