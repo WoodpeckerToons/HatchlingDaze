@@ -229,7 +229,7 @@ public partial class Player : CharacterBody2D
 				if (groundPoundDistance < -125f && !IsOnFloor())
 				{
 					PlayNewAnimation("GroundPoundHigh", false);
-                }
+				}
 
 			}
 
