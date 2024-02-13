@@ -68,8 +68,8 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
-	[Export] public float groundPoundDistanceStart;
-	[Export] public float groundPoundDistance;
+	public float groundPoundDistanceStart;
+	public float groundPoundDistance;
 
 
 	private float maxFallSpeed = 600;
@@ -90,8 +90,8 @@ public partial class Player : CharacterBody2D
 	private float guardingCooldown;
 	public bool turnaround;
 
-	private int tapToRun;
-	private float resetTapToRun;
+	[Export]private int tapToRun;
+	[Export]private float resetTapToRun;
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
@@ -1069,12 +1069,12 @@ public partial class Player : CharacterBody2D
 		{
 			if (tapToRun == 0)
 			{
-				resetTapToRun = 1;
+				resetTapToRun = 0.25f;
 				tapToRun++;
 			}
 			else if (tapToRun == 1 && velocity.X < 0)
 			{
-				resetTapToRun = 1;
+				resetTapToRun = 0.25f;
 			}
 			else if(tapToRun == 1)
 			{
@@ -1088,12 +1088,12 @@ public partial class Player : CharacterBody2D
 		{
 			if (tapToRun == 0)
 			{
-				resetTapToRun = 1;
+				resetTapToRun = 0.25f;
 				tapToRun++;
 			}
 			else if (tapToRun == 1 && velocity.X > 0)
 			{
-				resetTapToRun = 1;
+				resetTapToRun = 0.25f;
 			}
 			else if(tapToRun == 1)
 			{
@@ -1181,7 +1181,10 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
+        tapToRun = 0;
+		maxSpeed = walkSpeed;
+
+        if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
 		{
 			ladderClimbEnd = true;
 		}
