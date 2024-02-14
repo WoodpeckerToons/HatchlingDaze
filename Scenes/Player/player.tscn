@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=111 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -14,8 +14,10 @@
 [ext_resource type="AudioStream" uid="uid://qluda2v7cwaf" path="res://SoundEffects/ladder bump.wav" id="7_ts6gg"]
 [ext_resource type="AudioStream" uid="uid://c8cf7h5vocjbn" path="res://SoundEffects/start_run.wav" id="8_aoef6"]
 [ext_resource type="AudioStream" uid="uid://cf2pw12y4n84h" path="res://SoundEffects/peck.wav" id="8_mchmr"]
+[ext_resource type="AudioStream" uid="uid://djyoimxod61rw" path="res://SoundEffects/Ground_Pound_Loop.ogg" id="10_gtryi"]
 [ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="15_klgla"]
 [ext_resource type="AudioStream" uid="uid://nq7q5fb1i0ww" path="res://SoundEffects/smoke.wav" id="16_f2rgl"]
+[ext_resource type="Texture2D" uid="uid://ce53uh0lhwk6" path="res://Sprites/Particles/Meteor Effect.png" id="17_d374g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qla0o"]
 size = Vector2(12.6667, 47.5)
@@ -1665,6 +1667,116 @@ _data = {
 "smoke": SubResource("Animation_76rwk")
 }
 
+[sub_resource type="Animation" id="Animation_45j8v"]
+resource_name = "MeteorEffectStart"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"MeteorEffectLoop"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_y1be7"]
+resource_name = "None"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pqbtx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_37mig"]
+resource_name = "MeteorEffectLoop"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ix2rd"]
+_data = {
+"MeteorEffectLoop": SubResource("Animation_37mig"),
+"MeteorEffectStart": SubResource("Animation_45j8v"),
+"None": SubResource("Animation_y1be7"),
+"RESET": SubResource("Animation_pqbtx")
+}
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(0, -7)
 script = ExtResource("1_7253v")
@@ -1683,6 +1795,7 @@ snickerSound = ExtResource("6_iw8h0")
 guardingSound = ExtResource("6_u5lyg")
 ladderEndSound = ExtResource("7_ts6gg")
 startRunSound = ExtResource("8_aoef6")
+meteorSound = ExtResource("10_gtryi")
 equippedWeapon = "None"
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
@@ -1764,6 +1877,19 @@ frame = 13
 [node name="SmokeAnim" type="AnimationPlayer" parent="SmokeSFX"]
 libraries = {
 "": SubResource("AnimationLibrary_xo676")
+}
+
+[node name="MeteorEffectSFX" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(0, 3)
+texture = ExtResource("17_d374g")
+vframes = 6
+frame = 1
+
+[node name="MeteorEffectAnim" type="AnimationPlayer" parent="MeteorEffectSFX"]
+libraries = {
+"": SubResource("AnimationLibrary_ix2rd")
 }
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]

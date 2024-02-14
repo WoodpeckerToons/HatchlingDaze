@@ -45,6 +45,7 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream guardingSound;
 	[Export] AudioStream ladderEndSound;
 	[Export] AudioStream startRunSound;
+	[Export] AudioStream meteorSound;
 
 	private bool doubleJump;
 	private bool onLadder;
@@ -149,6 +150,11 @@ public partial class Player : CharacterBody2D
 
 		isPlayerFalling();
 
+		if (IsOnFloor() && GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "None")
+		{
+			GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("None");
+        }
+
 		if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
@@ -230,8 +236,17 @@ public partial class Player : CharacterBody2D
 
 				if(groundPoundDistance < -125f)
 				{
+					if (!groundPoundhigh && !IsOnFloor())
+					{
+                        PlaySound(meteorSound);
+                    }
 					groundPoundhigh = true;
-				}
+					if(GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "MeteorEffectLoop")
+					{
+                        GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
+                    }
+
+                }
 
 				if (groundPoundDistance < -125f && !IsOnFloor())
 				{
@@ -536,7 +551,8 @@ public partial class Player : CharacterBody2D
 				{
 					PlayNewAnimation("GroundPoundHighEnd", false);
 				}
-			}
+				groundPoundhigh = false;
+            }
 			else
 			{
 				if (stuff)
@@ -1395,7 +1411,7 @@ public partial class Player : CharacterBody2D
 								PlayNewAnimation("GroundPoundHighEnd", false);
 							}
 							groundPoundhigh = false;
-						}
+                        }
 						else
 						{
 							if (stuff)
@@ -1848,6 +1864,11 @@ public partial class Player : CharacterBody2D
 		{
 			sprite.FlipH = true;
 		}
+	}
+
+	public void MeteorEffectLoop()
+	{
+		GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectLoop");
 	}
 	#endregion
 }
