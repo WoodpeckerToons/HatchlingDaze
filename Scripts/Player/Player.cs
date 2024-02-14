@@ -157,7 +157,7 @@ public partial class Player : CharacterBody2D
 			{
 				GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("None");
 			}
-        }
+		}
 
 		if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
@@ -242,12 +242,12 @@ public partial class Player : CharacterBody2D
 				{
 					if (!groundPoundhigh && !IsOnFloor())
 					{
-                        GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
-                        PlaySound(meteorSound);
-                    }
+						GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
+						PlaySound(meteorSound);
+					}
 					groundPoundhigh = true;
 
-                }
+				}
 
 				if (groundPoundDistance < -125f && !IsOnFloor())
 				{
@@ -553,7 +553,7 @@ public partial class Player : CharacterBody2D
 					PlayNewAnimation("GroundPoundHighEnd", false);
 				}
 				groundPoundhigh = false;
-            }
+			}
 			else
 			{
 				if (stuff)
@@ -1412,7 +1412,7 @@ public partial class Player : CharacterBody2D
 								PlayNewAnimation("GroundPoundHighEnd", false);
 							}
 							groundPoundhigh = false;
-                        }
+						}
 						else
 						{
 							if (stuff)
