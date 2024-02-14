@@ -68,6 +68,7 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
+	[Export]private bool groundPoundhigh;
 	public float groundPoundDistanceStart;
 	public float groundPoundDistance;
 
@@ -226,6 +227,12 @@ public partial class Player : CharacterBody2D
 					Velocity = velocity;
 				}
 				groundPoundDistance = groundPoundDistanceStart - Position.Y;
+
+				if(groundPoundDistance < -125f)
+				{
+					groundPoundhigh = true;
+				}
+
 				if (groundPoundDistance < -125f && !IsOnFloor())
 				{
 					if (stuff)
@@ -518,14 +525,29 @@ public partial class Player : CharacterBody2D
 				isSliding = true;
 				return;
 			}
-			if (stuff)
+
+			if (groundPoundhigh)
 			{
-				PlayNewAnimation("GroundPoundEnd_Stuff",false);
-			}
+                if (stuff) 
+                {
+                    PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+                }
+                else
+                {
+                    PlayNewAnimation("GroundPoundHighEnd", false);
+                }
+            }
 			else
 			{
-				PlayNewAnimation("GroundPoundEnd",false);
-			}
+                if (stuff)
+                {
+                    PlayNewAnimation("GroundPoundEnd_Stuff", false);
+                }
+                else
+                {
+                    PlayNewAnimation("GroundPoundEnd", false);
+                }
+            }
 		}
 
 		if (groundPoundEnd && direction.Y <= 0)
@@ -1362,15 +1384,30 @@ public partial class Player : CharacterBody2D
 					}
 					else if (groundPoundEnd)
 					{
-						if (stuff)
-						{
-							PlayNewAnimation("GroundPoundEnd_Stuff",false);
-						}
-						else
-						{
-							PlayNewAnimation("GroundPoundEnd",false);
-						}
-					}
+                        if (groundPoundhigh)
+                        {
+                            if (stuff)
+                            {
+                                PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+                            }
+                            else
+                            {
+                                PlayNewAnimation("GroundPoundHighEnd", false);
+                            }
+							groundPoundhigh = false;
+                        }
+                        else
+                        {
+                            if (stuff)
+                            {
+                                PlayNewAnimation("GroundPoundEnd_Stuff", false);
+                            }
+                            else
+                            {
+                                PlayNewAnimation("GroundPoundEnd", false);
+                            }
+                        }
+                    }
 					else
 					{
 						if (stuff)
