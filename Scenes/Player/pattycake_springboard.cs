@@ -27,8 +27,8 @@ public partial class pattycake_springboard : StaticBody2D
 				GetNode<AnimationPlayer>("AnimationPlayer").Play("Squish");
 			}
 
-			if (!playerOnHead && !stack && !squish && !pattyOnHead && player.GetNode<CharacterBody2D>(".").IsOnFloor())
-			{
+			if (!playerOnHead && !stack && !squish && !pattyOnHead && Input.IsActionJustPressed("PattyHold") || player.GetNode<CharacterBody2D>(".").IsOnFloor() && Position.DistanceTo(player.GetNode<CharacterBody2D>(".").Position) > 450)
+            {
 				GetNode<AnimationPlayer>("AnimationPlayer").Play("smoke");
 				disapear = true;
 				playerOnHead = true;
