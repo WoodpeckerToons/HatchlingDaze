@@ -150,9 +150,13 @@ public partial class Player : CharacterBody2D
 
 		isPlayerFalling();
 
-		if (IsOnFloor() && GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "None")
+		if (IsOnFloor())
 		{
-			GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("None");
+			groundPoundDistance = 0;
+			if(GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "None")
+			{
+				GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("None");
+			}
         }
 
 		if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
@@ -238,13 +242,10 @@ public partial class Player : CharacterBody2D
 				{
 					if (!groundPoundhigh && !IsOnFloor())
 					{
+                        GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
                         PlaySound(meteorSound);
                     }
 					groundPoundhigh = true;
-					if(GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "MeteorEffectLoop")
-					{
-                        GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
-                    }
 
                 }
 
@@ -278,7 +279,7 @@ public partial class Player : CharacterBody2D
 
 	private void SummonPattycake()
 	{
-		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack)
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !sitting)
 		{
 			if (turnaround)
 			{
