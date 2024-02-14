@@ -528,26 +528,26 @@ public partial class Player : CharacterBody2D
 
 			if (groundPoundhigh)
 			{
-                if (stuff) 
-                {
-                    PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
-                }
-                else
-                {
-                    PlayNewAnimation("GroundPoundHighEnd", false);
-                }
-            }
+				if (stuff) 
+				{
+					PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+				}
+				else
+				{
+					PlayNewAnimation("GroundPoundHighEnd", false);
+				}
+			}
 			else
 			{
-                if (stuff)
-                {
-                    PlayNewAnimation("GroundPoundEnd_Stuff", false);
-                }
-                else
-                {
-                    PlayNewAnimation("GroundPoundEnd", false);
-                }
-            }
+				if (stuff)
+				{
+					PlayNewAnimation("GroundPoundEnd_Stuff", false);
+				}
+				else
+				{
+					PlayNewAnimation("GroundPoundEnd", false);
+				}
+			}
 		}
 
 		if (groundPoundEnd && direction.Y <= 0)
@@ -1384,30 +1384,30 @@ public partial class Player : CharacterBody2D
 					}
 					else if (groundPoundEnd)
 					{
-                        if (groundPoundhigh)
-                        {
-                            if (stuff)
-                            {
-                                PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
-                            }
-                            else
-                            {
-                                PlayNewAnimation("GroundPoundHighEnd", false);
-                            }
+						if (groundPoundhigh)
+						{
+							if (stuff)
+							{
+								PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+							}
+							else
+							{
+								PlayNewAnimation("GroundPoundHighEnd", false);
+							}
 							groundPoundhigh = false;
-                        }
-                        else
-                        {
-                            if (stuff)
-                            {
-                                PlayNewAnimation("GroundPoundEnd_Stuff", false);
-                            }
-                            else
-                            {
-                                PlayNewAnimation("GroundPoundEnd", false);
-                            }
-                        }
-                    }
+						}
+						else
+						{
+							if (stuff)
+							{
+								PlayNewAnimation("GroundPoundEnd_Stuff", false);
+							}
+							else
+							{
+								PlayNewAnimation("GroundPoundEnd", false);
+							}
+						}
+					}
 					else
 					{
 						if (stuff)
