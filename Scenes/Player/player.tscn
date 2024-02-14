@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=104 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -69,7 +69,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.12, 0.2, 0.32),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [54, 55, 56, 55, 54]
+"values": [59, 60, 61, 60, 59]
 }
 
 [sub_resource type="Animation" id="Animation_m1r3t"]
@@ -104,7 +104,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [43, 42, 41]
+"values": [48, 47, 46]
 }
 
 [sub_resource type="Animation" id="Animation_4a7o3"]
@@ -120,7 +120,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [164, 163, 162]
+"values": [174, 173, 172]
 }
 
 [sub_resource type="Animation" id="Animation_sqnwf"]
@@ -136,7 +136,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [125, 126, 127, 128, 130]
+"values": [130, 131, 132, 133, 135]
 }
 
 [sub_resource type="Animation" id="Animation_v4xhc"]
@@ -199,7 +199,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [28, 29, 30, 29, 28]
+"values": [27, 28, 29, 28, 27]
 }
 
 [sub_resource type="Animation" id="Animation_25w4s"]
@@ -229,7 +229,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [50, 51, 50]
+"values": [55, 56, 55]
 }
 
 [sub_resource type="Animation" id="Animation_rsaye"]
@@ -262,12 +262,12 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [132, 133, 134, 135, 136]
+"values": [136, 137, 138, 139, 140]
 }
 
 [sub_resource type="Animation" id="Animation_h208l"]
 resource_name = "GroundPoundHigh"
-length = 0.1
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -275,10 +275,26 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [27]
+"values": [30, 31]
+}
+
+[sub_resource type="Animation" id="Animation_2sbqj"]
+resource_name = "GroundPoundHigh_Stuff"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [141, 142]
 }
 
 [sub_resource type="Animation" id="Animation_vgttd"]
@@ -308,7 +324,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(-0.000221506, 0.03, 0.0597785, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [128, 129, 128, 129, 128, 129, 128, 129, 128, 129, 128, 129, 128, 129, 130]
+"values": [133, 134, 133, 134, 133, 134, 133, 134, 133, 134, 133, 134, 133, 134, 133]
 }
 
 [sub_resource type="Animation" id="Animation_epxam"]
@@ -326,7 +342,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.03),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [52, 53]
+"values": [59, 58]
 }
 
 [sub_resource type="Animation" id="Animation_1gmll"]
@@ -419,7 +435,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [125, 124]
+"values": [130, 129]
 }
 
 [sub_resource type="Animation" id="Animation_ldkxc"]
@@ -436,7 +452,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [70, 71, 72]
+"values": [75, 76, 77]
 }
 
 [sub_resource type="Animation" id="Animation_jsj51"]
@@ -453,7 +469,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [182, 183, 184, 183]
+"values": [192, 193, 194, 193]
 }
 
 [sub_resource type="Animation" id="Animation_5bxd8"]
@@ -470,7 +486,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [186, 187, 188, 189, 186, 187, 188, 189, 186, 187, 188, 189, 186]
+"values": [196, 197, 198, 199, 196, 197, 198, 199, 196, 197, 198, 199, 196]
 }
 
 [sub_resource type="Animation" id="Animation_87sy1"]
@@ -486,7 +502,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [185]
+"values": [195]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -516,7 +532,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [185]
+"values": [195]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -545,7 +561,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.65, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [73, 74, 75, 76, 77, 78]
+"values": [78, 79, 80, 81, 82, 83]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -575,7 +591,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.65, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [190, 191, 192, 193, 194, 195]
+"values": [200, 201, 202, 203, 204, 205]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -609,7 +625,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [195, 196, 197, 198, 195, 196, 197, 198, 195, 196, 197, 198, 195]
+"values": [205, 206, 207, 208, 205, 206, 207, 208, 205, 206, 207, 208, 205]
 }
 
 [sub_resource type="Animation" id="Animation_r57bv"]
@@ -625,7 +641,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [64, 65, 66, 67, 68, 69, 68, 67, 66, 65]
+"values": [69, 70, 71, 72, 73, 74, 73, 72, 71, 70]
 }
 
 [sub_resource type="Animation" id="Animation_bhgnh"]
@@ -641,7 +657,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [176, 177, 178, 179, 180, 181, 180, 179, 178, 177]
+"values": [186, 187, 188, 189, 190, 191, 190, 189, 188, 187]
 }
 
 [sub_resource type="Animation" id="Animation_pohnw"]
@@ -656,7 +672,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [87]
+"values": [92]
 }
 
 [sub_resource type="Animation" id="Animation_2get8"]
@@ -673,7 +689,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [87, 88, 89, 90, 91]
+"values": [92, 93, 94, 95, 96]
 }
 
 [sub_resource type="Animation" id="Animation_sp3lv"]
@@ -689,7 +705,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [86]
+"values": [91]
 }
 
 [sub_resource type="Animation" id="Animation_tnrpk"]
@@ -719,7 +735,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [52]
+"values": [57]
 }
 
 [sub_resource type="Animation" id="Animation_625j2"]
@@ -753,7 +769,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.48, 0.58),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [28, 29, 30, 29, 28]
+"values": [27, 28, 29, 28, 27]
 }
 
 [sub_resource type="Animation" id="Animation_uqru5"]
@@ -769,7 +785,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.48, 0.58),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [132, 133, 134, 135, 136]
+"values": [136, 137, 138, 139, 140]
 }
 
 [sub_resource type="Animation" id="Animation_dsxvy"]
@@ -784,7 +800,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [44]
+"values": [49]
 }
 
 [sub_resource type="Animation" id="Animation_k6yc5"]
@@ -800,7 +816,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [169]
+"values": [179]
 }
 
 [sub_resource type="Animation" id="Animation_pyeok"]
@@ -815,7 +831,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [28]
+"values": [27]
 }
 
 [sub_resource type="Animation" id="Animation_1hxlw"]
@@ -832,7 +848,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [136, 139, 140, 141]
+"values": [140, 149, 150, 151]
 }
 
 [sub_resource type="Animation" id="Animation_5bffp"]
@@ -847,7 +863,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [41, 42, 43]
+"values": [46, 47, 48]
 }
 
 [sub_resource type="Animation" id="Animation_viej0"]
@@ -863,7 +879,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [162, 163, 164]
+"values": [172, 173, 174]
 }
 
 [sub_resource type="Animation" id="Animation_8kt5r"]
@@ -880,7 +896,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [47, 48, 49, 48, 47, 48, 49, 48, 47, 48, 49, 48, 47]
+"values": [52, 53, 54, 53, 52, 53, 54, 53, 52, 53, 54, 53, 52]
 }
 
 [sub_resource type="Animation" id="Animation_d53cq"]
@@ -897,7 +913,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [170, 171, 172, 171, 173, 174, 175, 170, 171, 172, 171, 170, 171, 172, 171, 170, 173, 174, 175, 170, 173, 174, 175, 170]
+"values": [180, 181, 182, 181, 183, 184, 185, 180, 181, 182, 181, 180, 181, 182, 181, 180, 183, 184, 185, 180, 183, 184, 185, 180]
 }
 
 [sub_resource type="Animation" id="Animation_a8rqo"]
@@ -927,7 +943,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [125, 124]
+"values": [130, 129]
 }
 
 [sub_resource type="Animation" id="Animation_2ibtv"]
@@ -944,7 +960,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [28, 30, 31, 30, 27, 30, 31, 30, 27, 30, 31, 30, 27]
+"values": [27, 36, 37, 36, 27, 36, 37, 36, 27, 36, 37, 36, 27]
 }
 
 [sub_resource type="Animation" id="Animation_2jn7v"]
@@ -961,7 +977,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [136, 137, 138, 137, 139, 140, 141, 136, 137, 138, 137, 136, 137, 138, 137, 136, 139, 140, 141, 136, 139, 140, 141, 136]
+"values": [140, 147, 148, 147, 140, 150, 151, 140, 147, 148, 147, 140, 147, 148, 147, 140, 149, 150, 151, 140, 149, 150, 151, 140]
 }
 
 [sub_resource type="Animation" id="Animation_bcjrq"]
@@ -976,7 +992,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [37]
+"values": [42]
 }
 
 [sub_resource type="Animation" id="Animation_bk22r"]
@@ -992,7 +1008,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [158]
+"values": [168]
 }
 
 [sub_resource type="Animation" id="Animation_qt8wj"]
@@ -1007,7 +1023,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [39]
+"values": [44]
 }
 
 [sub_resource type="Animation" id="Animation_c607b"]
@@ -1023,7 +1039,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [160]
+"values": [170]
 }
 
 [sub_resource type="Animation" id="Animation_2lj63"]
@@ -1038,7 +1054,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [33]
+"values": [38]
 }
 
 [sub_resource type="Animation" id="Animation_cie73"]
@@ -1055,7 +1071,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [142, 143, 144, 145]
+"values": [152, 153, 154, 155]
 }
 
 [sub_resource type="Animation" id="Animation_xfny1"]
@@ -1070,7 +1086,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [35]
+"values": [40]
 }
 
 [sub_resource type="Animation" id="Animation_y1nif"]
@@ -1087,7 +1103,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [150, 151, 152, 153]
+"values": [160, 161, 162, 163]
 }
 
 [sub_resource type="Animation" id="Animation_a7gn4"]
@@ -1102,7 +1118,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [38]
+"values": [43]
 }
 
 [sub_resource type="Animation" id="Animation_suar4"]
@@ -1118,7 +1134,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [159]
+"values": [169]
 }
 
 [sub_resource type="Animation" id="Animation_os7of"]
@@ -1133,7 +1149,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [40]
+"values": [45]
 }
 
 [sub_resource type="Animation" id="Animation_k8rrp"]
@@ -1149,7 +1165,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [161]
+"values": [171]
 }
 
 [sub_resource type="Animation" id="Animation_an0i1"]
@@ -1164,7 +1180,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [34]
+"values": [39]
 }
 
 [sub_resource type="Animation" id="Animation_uj80u"]
@@ -1181,7 +1197,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [146, 147, 148, 149]
+"values": [156, 157, 158, 159]
 }
 
 [sub_resource type="Animation" id="Animation_6bg5m"]
@@ -1196,7 +1212,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [36]
+"values": [41]
 }
 
 [sub_resource type="Animation" id="Animation_cujr3"]
@@ -1213,7 +1229,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [154, 155, 156, 157]
+"values": [164, 165, 166, 167]
 }
 
 [sub_resource type="Animation" id="Animation_vkep7"]
@@ -1229,7 +1245,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [83, 84, 85]
+"values": [88, 89, 90]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -1259,7 +1275,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104]
+"values": [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
 }
 
 [sub_resource type="Animation" id="Animation_3c6ca"]
@@ -1276,7 +1292,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [105, 106, 107, 106, 105, 106, 107, 106, 105, 106, 107, 106, 105]
+"values": [110, 111, 112, 111, 110, 111, 112, 111, 110, 111, 112, 111, 110]
 }
 
 [sub_resource type="Animation" id="Animation_omajo"]
@@ -1352,7 +1368,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123]
+"values": [113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128]
 }
 
 [sub_resource type="Animation" id="Animation_iea6h"]
@@ -1368,7 +1384,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [82, 81, 80, 79]
+"values": [87, 86, 85, 84]
 }
 
 [sub_resource type="Animation" id="Animation_hk01r"]
@@ -1383,7 +1399,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [79, 80, 81, 82]
+"values": [84, 85, 86, 87]
 }
 
 [sub_resource type="Animation" id="Animation_q65ac"]
@@ -1398,7 +1414,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [82]
+"values": [87]
 }
 
 [sub_resource type="Animation" id="Animation_1sxag"]
@@ -1414,23 +1430,73 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [99, 98, 97, 96, 95, 94, 93]
+"values": [104, 103, 102, 101, 100, 99, 98]
 }
 
-[sub_resource type="Animation" id="Animation_2sbqj"]
-resource_name = "GroundPoundHigh_Stuff"
-length = 0.1
-tracks/0/type = "value"
+[sub_resource type="Animation" id="Animation_u0f3g"]
+resource_name = "GroundPoundHighEnd"
+step = 0.05
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [131]
+"values": [32, 33, 34, 35, 27]
+}
+
+[sub_resource type="Animation" id="Animation_1gy1v"]
+resource_name = "GroundPoundHighEnd_Stuff"
+step = 0.05
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [143, 144, 145, 146, 140]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
@@ -1446,6 +1512,8 @@ _data = {
 "GroundPoundEnd_EnemyHit": SubResource("Animation_25w4s"),
 "GroundPoundEnd_Stuff": SubResource("Animation_rsaye"),
 "GroundPoundHigh": SubResource("Animation_h208l"),
+"GroundPoundHighEnd": SubResource("Animation_u0f3g"),
+"GroundPoundHighEnd_Stuff": SubResource("Animation_1gy1v"),
 "GroundPoundHigh_Stuff": SubResource("Animation_2sbqj"),
 "GroundPound_Stuff": SubResource("Animation_vgttd"),
 "Guard": SubResource("Animation_epxam"),
@@ -1628,7 +1696,7 @@ z_index = 1
 position = Vector2(0, -14)
 texture = ExtResource("2_66kmj")
 hframes = 10
-vframes = 20
+vframes = 21
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0

@@ -230,12 +230,12 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-                        PlayNewAnimation("GroundPoundHigh_Stuff", false);
-                    }
+						PlayNewAnimation("GroundPoundHigh_Stuff", false);
+					}
 					else
 					{
-                        PlayNewAnimation("GroundPoundHigh", false);
-                    }
+						PlayNewAnimation("GroundPoundHigh", false);
+					}
 				}
 
 			}
