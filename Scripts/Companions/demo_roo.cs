@@ -10,6 +10,7 @@ public partial class demo_roo : CharacterBody2D
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
 	private const string INPUT_ATTACK = "Attack";
+	private const string INPUT_UNMOUNT = "PattyHold";
 
 	public float maxSpeed = 250f;
 	public const float JumpVelocity = -400.0f;
@@ -28,10 +29,23 @@ public partial class demo_roo : CharacterBody2D
 		if (isRiding)
 		{
 			DirectionInput();
-			if(player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
+            if (player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
+			if (Input.IsActionJustPressed(INPUT_UNMOUNT))
+			{
+				player.GetNode<CharacterBody2D>(".").Visible = true;
+                player.Set("onCompanion", false);
+                player.Call("OncompanionExit");
+                anim.Play("WaitForRide");
+				player = null;
+                isRiding = false;
+            }
 		}
-		Movment(delta);
-		Velocity = velocity;
+		else
+		{
+			direction = Vector2.Zero;
+		}
+        Movment(delta);
+        Velocity = velocity;
 		MoveAndSlide();
 	}
 
@@ -142,6 +156,7 @@ public partial class demo_roo : CharacterBody2D
 		}
 //        isRiding = true;
 		body.Set("onCompanion",true);
+		body.Call("OncompanionEnter");
 		body.GetNode<CharacterBody2D>(".").Visible = false;
 	}
 
