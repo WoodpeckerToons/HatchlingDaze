@@ -174,9 +174,16 @@ public partial class Player : CharacterBody2D
 	{
 		if (debugTest)
 		{
+			float speed = maxSpeed;
+
+			if (Input.IsKeyPressed(Key.Shift))
+			{
+                speed = maxSpeed*2;
+            }
+
             Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
-            velocity.Y = input.Y * maxSpeed;
-			velocity.X = input.X * maxSpeed;
+            velocity.Y = input.Y * speed;
+			velocity.X = input.X * speed;
 			Velocity = velocity;
             MoveAndSlide();
             return;
