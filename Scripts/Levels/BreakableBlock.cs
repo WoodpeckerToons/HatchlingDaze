@@ -14,7 +14,7 @@ public partial class BreakableBlock : StaticBody2D
 			other.Set("groundPoundCancel", false);
 		}
 
-		if((float)other.Get("groundPoundDistance") < -125f)
+		if((float)other.Get("groundPoundDistance") < -245f)
 		{
 			wood = true;
 		}

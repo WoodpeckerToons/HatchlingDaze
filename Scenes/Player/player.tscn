@@ -1867,19 +1867,19 @@ position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_00ogu")
 debug_color = Color(0.4, 0.180392, 0.862745, 0.419608)
 
-[node name="SmokeSFX" type="Sprite2D" parent="."]
+[node name="SmokeVFX" type="Sprite2D" parent="."]
 position = Vector2(-7, -37)
 texture = ExtResource("15_klgla")
 hframes = 5
 vframes = 3
 frame = 13
 
-[node name="SmokeAnim" type="AnimationPlayer" parent="SmokeSFX"]
+[node name="SmokeAnim" type="AnimationPlayer" parent="SmokeVFX"]
 libraries = {
 "": SubResource("AnimationLibrary_xo676")
 }
 
-[node name="MeteorEffectSFX" type="Sprite2D" parent="."]
+[node name="MeteorEffectVFX" type="Sprite2D" parent="."]
 visible = false
 z_index = 2
 position = Vector2(0, 3)
@@ -1887,10 +1887,14 @@ texture = ExtResource("17_d374g")
 vframes = 6
 frame = 1
 
-[node name="MeteorEffectAnim" type="AnimationPlayer" parent="MeteorEffectSFX"]
+[node name="MeteorEffectAnim" type="AnimationPlayer" parent="MeteorEffectVFX"]
 libraries = {
 "": SubResource("AnimationLibrary_ix2rd")
 }
+
+[node name="MeteorEffectSound" type="AudioStreamPlayer" parent="MeteorEffectVFX"]
+stream = ExtResource("10_gtryi")
+volume_db = -15.0
 
 [connection signal="body_entered" from="LadderCheck" to="." method="OnLadderEnter"]
 [connection signal="body_exited" from="LadderCheck" to="." method="OnLadderExit"]

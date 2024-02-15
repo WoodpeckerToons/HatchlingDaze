@@ -153,9 +153,13 @@ public partial class Player : CharacterBody2D
 		if (IsOnFloor())
 		{
 			groundPoundDistance = 0;
-			if(GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").CurrentAnimation != "None")
+			if (GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing)
 			{
-				GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("None");
+                GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
+            }
+			if (GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").CurrentAnimation != "None")
+			{
+				GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("None");
 			}
 		}
 
@@ -238,18 +242,18 @@ public partial class Player : CharacterBody2D
 				}
 				groundPoundDistance = groundPoundDistanceStart - Position.Y;
 
-				if(groundPoundDistance < -125f)
+				if(groundPoundDistance < -245f)
 				{
 					if (!groundPoundhigh && !IsOnFloor())
 					{
-						GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectStart");
-						PlaySound(meteorSound);
-					}
+						GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("MeteorEffectStart");
+                        GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = true;
+                    }
 					groundPoundhigh = true;
 
 				}
 
-				if (groundPoundDistance < -125f && !IsOnFloor())
+				if (groundPoundDistance < -245f && !IsOnFloor())
 				{
 					if (stuff)
 					{
@@ -279,7 +283,7 @@ public partial class Player : CharacterBody2D
 
 	private void SummonPattycake()
 	{
-		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !sitting)
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY) && IsOnFloor() && !isSliding && !attack && !sitting && !groundPound)
 		{
 			if (turnaround)
 			{
@@ -1869,7 +1873,7 @@ public partial class Player : CharacterBody2D
 
 	public void MeteorEffectLoop()
 	{
-		GetNode<AnimationPlayer>("MeteorEffectSFX/MeteorEffectAnim").Play("MeteorEffectLoop");
+		GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("MeteorEffectLoop");
 	}
 	#endregion
 }

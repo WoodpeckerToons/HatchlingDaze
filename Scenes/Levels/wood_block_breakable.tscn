@@ -92,6 +92,7 @@ size = Vector2(30, 9)
 [node name="WoodBlockBreakable" type="Node2D"]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
 
 [node name="Block" type="StaticBody2D" parent="." node_paths=PackedStringArray("audioPlayer")]
 collision_layer = 9

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Ground_Pound_Loop.ogg-dbf6172f69e549b40fdcc28
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
