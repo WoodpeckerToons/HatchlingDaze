@@ -187,20 +187,20 @@ public partial class Pause : CanvasLayer
 			{
 				debugInputShow = !debugInputShow;
 			}
-            if (Input.IsActionJustPressed(INPUT_DEBUG3))
-            {
-                if ((bool)GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Get("debugTest"))
-                {
-                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", false);
-                }
-                else
-                {
-                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", true);
-                }
-            }
-        }
+			if (Input.IsActionJustPressed(INPUT_DEBUG3))
+			{
+				if ((bool)GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Get("debugTest"))
+				{
+					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", false);
+				}
+				else
+				{
+					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", true);
+				}
+			}
+		}
 
 	}
 

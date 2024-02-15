@@ -149,25 +149,25 @@ public partial class Player : CharacterBody2D
 	{
 		if (debugTest)
 		{
-            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-            GetNode<CharacterBody2D>(".").CollisionMask = 1;
-            GetNode<CollisionShape2D>("PlayerCollider").SetDeferred("Disable", false);
-            GetNode<Area2D>("LadderCheck").Monitoring = true;
-            GetNode<Area2D>("AttackHitbox").Monitoring = true;
-            GetNode<Area2D>("DroppedItemDetect").Monitoring = true;
-            GetNode<Sprite2D>("Sprite2D").ZIndex = 1;
-        }
+			GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+			GetNode<CharacterBody2D>(".").CollisionMask = 1;
+			GetNode<CollisionShape2D>("PlayerCollider").SetDeferred("Disable", false);
+			GetNode<Area2D>("LadderCheck").Monitoring = true;
+			GetNode<Area2D>("AttackHitbox").Monitoring = true;
+			GetNode<Area2D>("DroppedItemDetect").Monitoring = true;
+			GetNode<Sprite2D>("Sprite2D").ZIndex = 1;
+		}
 		else
 		{
-            GetNode<CharacterBody2D>(".").CollisionLayer = 128;
-            GetNode<CharacterBody2D>(".").CollisionMask = 128;
-            GetNode<Area2D>("LadderCheck").Monitoring = false;
+			GetNode<CharacterBody2D>(".").CollisionLayer = 128;
+			GetNode<CharacterBody2D>(".").CollisionMask = 128;
+			GetNode<Area2D>("LadderCheck").Monitoring = false;
 			GetNode<Area2D>("AttackHitbox").Monitoring = false;
 			GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
 			GetNode<Sprite2D>("Sprite2D").ZIndex = 99;
-            groundPound = false;
+			groundPound = false;
 
-        }
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -178,16 +178,16 @@ public partial class Player : CharacterBody2D
 
 			if (Input.IsKeyPressed(Key.Shift))
 			{
-                speed = maxSpeed*2;
-            }
+				speed = maxSpeed*2;
+			}
 
-            Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
-            velocity.Y = input.Y * speed;
+			Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
+			velocity.Y = input.Y * speed;
 			velocity.X = input.X * speed;
 			Velocity = velocity;
-            MoveAndSlide();
-            return;
-        }
+			MoveAndSlide();
+			return;
+		}
 
 		if (onCompanion) return;
 
@@ -199,8 +199,8 @@ public partial class Player : CharacterBody2D
 			groundPoundDistance = 0;
 			if (GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing)
 			{
-                GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
-            }
+				GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
+			}
 			if (GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").CurrentAnimation != "None")
 			{
 				GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("None");
@@ -291,8 +291,8 @@ public partial class Player : CharacterBody2D
 					if (!groundPoundhigh && !IsOnFloor())
 					{
 						GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("MeteorEffectStart");
-                        GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = true;
-                    }
+						GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = true;
+					}
 					groundPoundhigh = true;
 
 				}
