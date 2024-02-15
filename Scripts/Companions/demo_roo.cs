@@ -10,7 +10,7 @@ public partial class demo_roo : CharacterBody2D
 	private const string INPUT_DOWN = "Down";
 	private const string INPUT_JUMP = "Jump";
 	private const string INPUT_ATTACK = "Attack";
-	private const string INPUT_UNMOUNT = "PattyHold";
+	private const string INPUT_UNMOUNT = "Pickup";
 
 	public float maxSpeed = 250f;
 	public const float JumpVelocity = -400.0f;
