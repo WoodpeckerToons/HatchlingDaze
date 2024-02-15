@@ -1922,27 +1922,27 @@ public partial class Player : CharacterBody2D
 
 	public void OncompanionEnter()
 	{
-        GetNode<CharacterBody2D>(".").CollisionLayer = 128;
-        GetNode<CharacterBody2D>(".").CollisionMask = 128;
-        GetNode<Area2D>("LadderCheck").Monitoring = false;
-        GetNode<Area2D>("AttackHitbox").Monitoring = false;
-        GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
-        groundPound = false;
-    }
+		GetNode<CharacterBody2D>(".").CollisionLayer = 128;
+		GetNode<CharacterBody2D>(".").CollisionMask = 128;
+		GetNode<Area2D>("LadderCheck").Monitoring = false;
+		GetNode<Area2D>("AttackHitbox").Monitoring = false;
+		GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
+		groundPound = false;
+	}
 
-    public void OncompanionExit()
-    {
-        GetNode<CharacterBody2D>(".").CollisionLayer = 1;
-        GetNode<CharacterBody2D>(".").CollisionMask = 1;
-        GetNode<CollisionShape2D>("PlayerCollider").SetDeferred("Disable", false);
-        GetNode<Area2D>("LadderCheck").Monitoring = true;
-        GetNode<Area2D>("AttackHitbox").Monitoring = true;
-        GetNode<Area2D>("DroppedItemDetect").Monitoring = true;
+	public void OncompanionExit()
+	{
+		GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+		GetNode<CharacterBody2D>(".").CollisionMask = 1;
+		GetNode<CollisionShape2D>("PlayerCollider").SetDeferred("Disable", false);
+		GetNode<Area2D>("LadderCheck").Monitoring = true;
+		GetNode<Area2D>("AttackHitbox").Monitoring = true;
+		GetNode<Area2D>("DroppedItemDetect").Monitoring = true;
 		velocity = Vector2.Zero;
 		velocity.Y = -350;
 		Velocity = velocity;
 		isFalling = false;
 		MoveAndSlide();
-    }
-    #endregion
+	}
+	#endregion
 }

@@ -29,23 +29,23 @@ public partial class demo_roo : CharacterBody2D
 		if (isRiding)
 		{
 			DirectionInput();
-            if (player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
+			if (player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
 			if (Input.IsActionJustPressed(INPUT_UNMOUNT))
 			{
 				player.GetNode<CharacterBody2D>(".").Visible = true;
-                player.Set("onCompanion", false);
-                player.Call("OncompanionExit");
-                anim.Play("WaitForRide");
+				player.Set("onCompanion", false);
+				player.Call("OncompanionExit");
+				anim.Play("WaitForRide");
 				player = null;
-                isRiding = false;
-            }
+				isRiding = false;
+			}
 		}
 		else
 		{
 			direction = Vector2.Zero;
 		}
-        Movment(delta);
-        Velocity = velocity;
+		Movment(delta);
+		Velocity = velocity;
 		MoveAndSlide();
 	}
 
