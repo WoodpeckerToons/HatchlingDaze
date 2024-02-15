@@ -15,6 +15,7 @@ public partial class Pause : CanvasLayer
 	private const string INPUT_ATTACK = "Attack";
 	private const string INPUT_DEBUG1 = "Debug1";
 	private const string INPUT_DEBUG2 = "Debug2";
+	private const string INPUT_DEBUG3 = "Debug3";
 	[Export] private bool isPause;
 	[Export] private bool debugInputShow;
 	[Export] private AudioStream pauseSound;
@@ -186,7 +187,20 @@ public partial class Pause : CanvasLayer
 			{
 				debugInputShow = !debugInputShow;
 			}
-		}
+            if (Input.IsActionJustPressed(INPUT_DEBUG3))
+            {
+                if ((bool)GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Get("debugTest"))
+                {
+                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", false);
+                }
+                else
+                {
+                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+                    GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", true);
+                }
+            }
+        }
 
 	}
 

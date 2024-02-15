@@ -54,6 +54,7 @@ public partial class Player : CharacterBody2D
 	private bool ladderClimbEnd;
 	private bool isSliding;
 	private bool cancelSliding;
+	public bool debugTest;
 
 	public string currentAnim;
 	public bool shouldLoop;
@@ -144,9 +145,45 @@ public partial class Player : CharacterBody2D
 		sprite = GetNode<Sprite2D>("Sprite2D");
 	}
 
+	public void EnableDebugMod()
+	{
+		if (debugTest)
+		{
+            GetNode<CharacterBody2D>(".").CollisionLayer = 1;
+            GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            GetNode<CollisionShape2D>("PlayerCollider").SetDeferred("Disable", false);
+            GetNode<Area2D>("LadderCheck").Monitoring = true;
+            GetNode<Area2D>("AttackHitbox").Monitoring = true;
+            GetNode<Area2D>("DroppedItemDetect").Monitoring = true;
+            GetNode<Sprite2D>("Sprite2D").ZIndex = 1;
+        }
+		else
+		{
+            GetNode<CharacterBody2D>(".").CollisionLayer = 128;
+            GetNode<CharacterBody2D>(".").CollisionMask = 128;
+            GetNode<Area2D>("LadderCheck").Monitoring = false;
+			GetNode<Area2D>("AttackHitbox").Monitoring = false;
+			GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
+			GetNode<Sprite2D>("Sprite2D").ZIndex = 99;
+            groundPound = false;
+
+        }
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
+		if (debugTest)
+		{
+            Vector2 input = Input.GetVector(INPUT_LEFT, INPUT_RIGHT, INPUT_UP, INPUT_DOWN);
+            velocity.Y = input.Y * maxSpeed;
+			velocity.X = input.X * maxSpeed;
+			Velocity = velocity;
+            MoveAndSlide();
+            return;
+        }
+
 		if (onCompanion) return;
+
 
 		isPlayerFalling();
 
