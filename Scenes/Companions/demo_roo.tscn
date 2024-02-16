@@ -18,21 +18,6 @@ tracks/0/keys = {
 "values": [6]
 }
 
-[sub_resource type="Animation" id="Animation_bgoid"]
-resource_name = "Idle_Stuff"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.1),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [14]
-}
-
 [sub_resource type="Animation" id="Animation_x4n2w"]
 resource_name = "MountGroundpound"
 tracks/0/type = "value"
@@ -183,12 +168,27 @@ tracks/0/keys = {
 "values": [16]
 }
 
+[sub_resource type="Animation" id="Animation_bgoid"]
+resource_name = "IdleStuff"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [14]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j2fep"]
 _data = {
 "Fall": SubResource("Animation_lam3g"),
 "FallStuff": SubResource("Animation_vqg8x"),
 "Idle": SubResource("Animation_ykfa8"),
-"Idle_Stuff": SubResource("Animation_bgoid"),
+"IdleStuff": SubResource("Animation_bgoid"),
 "Jump": SubResource("Animation_ne13b"),
 "JumpStuff": SubResource("Animation_iew2n"),
 "MountGroundpound": SubResource("Animation_x4n2w"),

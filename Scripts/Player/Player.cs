@@ -1926,7 +1926,9 @@ public partial class Player : CharacterBody2D
 		GetNode<Area2D>("LadderCheck").Monitoring = false;
 		GetNode<Area2D>("AttackHitbox").Monitoring = false;
 		GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
-		groundPound = false;
+        GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("None");
+        GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
+        groundPound = false;
 	}
 
 	public void OncompanionExit()

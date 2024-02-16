@@ -172,7 +172,14 @@ public partial class demo_roo : CharacterBody2D
 		}
 		else
 		{
-            anim.Play("Idle");
+			if (stuff)
+			{
+                anim.Play("IdleStuff");
+            }
+			else
+			{
+				anim.Play("Idle");
+			}
         }
     }
 
