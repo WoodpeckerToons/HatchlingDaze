@@ -1284,9 +1284,6 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		tapToRun = 0;
-		maxSpeed = walkSpeed;
-
 		if (direction.Y > 0 && onLadder && !ladderClimbEnd && !onLadderEnd && !IsOnFloor())
 		{
 			ladderClimbEnd = true;
@@ -1310,8 +1307,10 @@ public partial class Player : CharacterBody2D
 		direction.X = 0;
 		velocity.X = 0;
 		gravityModifier = 0f;
+        tapToRun = 0;
+        maxSpeed = walkSpeed;
 
-		if (IsOnFloor())
+        if (IsOnFloor())
 		{
 			ladderClimb = false;
 			gravityModifier = 1f;

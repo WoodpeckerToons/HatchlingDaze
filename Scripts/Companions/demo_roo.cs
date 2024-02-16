@@ -24,12 +24,18 @@ public partial class demo_roo : CharacterBody2D
 
 	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
 
-	public override void _PhysicsProcess(double delta)
+    public override void _Ready()
+    {
+		isRiding = false;
+    }
+
+    public override void _PhysicsProcess(double delta)
 	{
 		if (isRiding)
 		{
 			DirectionInput();
-			if (player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
+			MonuntedAnimation();
+            if (player != null) player.Position = new Vector2(Position.X, Position.Y - 20);
 			if (Input.IsActionJustPressed(INPUT_UNMOUNT))
 			{
 				player.GetNode<CharacterBody2D>(".").Visible = true;
@@ -135,6 +141,40 @@ public partial class demo_roo : CharacterBody2D
 			velocity.Y = JumpVelocity;
 		}
 	}
+
+	private void MonuntedAnimation()
+	{
+
+        if (!IsOnFloor())
+        {
+            if (stuff)
+            {
+                if (velocity.Y < 0)
+                {
+                    anim.Play("JumpStuff");
+                }
+                else
+                {
+                    anim.Play("FallStuff");
+                }
+            }
+            else
+            {
+                if (velocity.Y < 0)
+                {
+                    anim.Play("Jump");
+                }
+                else
+                {
+                    anim.Play("Fall");
+                }
+            }
+		}
+		else
+		{
+            anim.Play("Idle");
+        }
+    }
 
 	#region Trigger outside Script
 
