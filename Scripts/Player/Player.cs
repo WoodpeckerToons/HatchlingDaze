@@ -1307,10 +1307,10 @@ public partial class Player : CharacterBody2D
 		direction.X = 0;
 		velocity.X = 0;
 		gravityModifier = 0f;
-        tapToRun = 0;
-        maxSpeed = walkSpeed;
+		tapToRun = 0;
+		maxSpeed = walkSpeed;
 
-        if (IsOnFloor())
+		if (IsOnFloor())
 		{
 			ladderClimb = false;
 			gravityModifier = 1f;
@@ -1926,9 +1926,9 @@ public partial class Player : CharacterBody2D
 		GetNode<Area2D>("LadderCheck").Monitoring = false;
 		GetNode<Area2D>("AttackHitbox").Monitoring = false;
 		GetNode<Area2D>("DroppedItemDetect").Monitoring = false;
-        GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("None");
-        GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
-        groundPound = false;
+		GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("None");
+		GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = false;
+		groundPound = false;
 	}
 
 	public void OncompanionExit()
