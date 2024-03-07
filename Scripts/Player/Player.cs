@@ -118,8 +118,8 @@ public partial class Player : CharacterBody2D
 
 		for (int i = 0; i < pattyStack.Count; i++)
 		{
-			pattyStack[i].GetNode<StaticBody2D>(".").Set("stack", true);
-			pattyStack[i].GetNode<StaticBody2D>(".").Position = new Vector2(pattyStack[i].GetNode<StaticBody2D>(".").Position.X, pattyStack[i].GetNode<StaticBody2D>(".").Position.Y + posMargin);
+			pattyStack[i].GetNode<CharacterBody2D>(".").Set("stack", true);
+			pattyStack[i].GetNode<CharacterBody2D>(".").Position = new Vector2(pattyStack[i].GetNode<CharacterBody2D>(".").Position.X, pattyStack[i].GetNode<CharacterBody2D>(".").Position.Y + posMargin);
 			posMargin += 9;
 		}
 	}
@@ -279,7 +279,7 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-				if(GetNode<CharacterBody2D>(".").CollisionLayer == 4 && stuff)
+				if(GetNode<CharacterBody2D>(".").CollisionLayer == 4)
 				{
 					velocity.Y += gravity * gravityModifier * (float)delta;
 					Velocity = velocity;
@@ -398,7 +398,7 @@ public partial class Player : CharacterBody2D
 		PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
 		Node newPattySpring = (Node)pattySpring.Instantiate();
 		GetTree().Root.GetChild(0).AddChild(newPattySpring);
-		newPattySpring.GetNode<StaticBody2D>(".").Position = new Vector2(Position.X, Position.Y + 15f);
+		newPattySpring.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X, Position.Y + 15f);
 		Position = new Vector2(Position.X, Position.Y - 10f);
 		pattySpringSpawned = true;
 		onPatty = false;

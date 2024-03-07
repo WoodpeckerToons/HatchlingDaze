@@ -2,12 +2,14 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class pattycake_springboard : StaticBody2D
+public partial class pattycake_springboard : CharacterBody2D
 {
 	public Node player;
 	private bool playerOnHead;
+	private Vector2 velocity;
 	[Export]private bool pattyOnHead;
 	private bool disapear;
+	[Export]public bool isSpawned;
 	private bool squish;
 	private bool stack;
 	private bool laugh;
@@ -80,8 +82,14 @@ public partial class pattycake_springboard : StaticBody2D
 		{
 			pattyOnHead = false;
 		}
-		//pattyOnHead = GetNode<Area2D>("PattyOnHeadDetect").HasOverlappingBodies();
-	}
+
+        if (!IsOnFloor())
+        {
+            velocity.Y += (float)delta * 50;
+            Velocity = velocity;
+            MoveAndSlide();
+        }
+    }
 	private void _on_PlayerDetect_body_entered(Node other)
 	{
 		if (other.Name == "Player" && !disapear && !pattyOnHead && !squish)
