@@ -1297,6 +1297,7 @@ public partial class Player : CharacterBody2D
 				return;
 			}
 			ladderClimb = true;
+			turnaround = false;
 			Position = new Vector2(ladderPosX, Position.Y);
 		}
 

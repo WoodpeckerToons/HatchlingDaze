@@ -14,6 +14,8 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
     [Export]
     CollisionShape2D coll;
     [Export]
+    CollisionShape2D groundpoundColl;
+    [Export]
     private AudioStream stompSound;
     [Export]
     private AudioStream groundPoundSound;
@@ -25,13 +27,19 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
     bool playerOnHead;
     bool playerGroundPound;
     bool disapear;
+    bool laugh;
 
 
     public override void _PhysicsProcess(double delta)
     {
+        if (disapear) return;
+
         if(Input.IsActionJustPressed("PattyHold") && !playerOnHead || player.IsOnFloor() && Position.DistanceTo(player.Position) > 450)
         {
             pattyCakeTailSprite.Hide();
+            coll.SetDeferred("disabled", true);
+            groundpoundColl.SetDeferred("disabled", true);
+            SetDeferred("freeze", true);
             playerAnim.Play("Smoke");
             disapear = true;
         }
@@ -39,6 +47,20 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
         if (!Input.IsActionPressed("Down") && !(bool)player.Get("groundPound") && playerGroundPound)
         {
             player.Set("springJump", true);
+        }
+
+        if(playerOnHead && player.Velocity.Y > 0 && (bool)player.Get("groundPound"))
+        {
+            coll.SetDeferred("disabled", true);
+            playerGroundPound = true;
+            playerAnim.Play("GroundPounded");
+            if (!laugh)
+            {
+                player.Set("groundPoundEnemyHit", true);
+                laugh = true;
+            }
+            audioPlayer.Stream = groundPoundSound;
+            audioPlayer.Play();
         }
     }
 
@@ -75,7 +97,11 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
                 coll.SetDeferred("disabled", true);
                 playerGroundPound = true;
                 playerAnim.Play("GroundPounded");
-                body.Set("groundPoundEnemyHit", true);
+                if (!laugh)
+                {
+                    body.Set("groundPoundEnemyHit", true);
+                    laugh = true;
+                }
                 audioPlayer.Stream = groundPoundSound;
                 audioPlayer.Play();
             }
