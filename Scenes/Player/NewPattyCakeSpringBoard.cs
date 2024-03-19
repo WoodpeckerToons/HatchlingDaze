@@ -108,10 +108,16 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
             else
             {
                 playerAnim.Play("Stomp");
-                AnimationPlayer otherAnim = (AnimationPlayer)player.Get("animationPlayer");
-                otherAnim.Play("Pattycake_Landing");
                 audioPlayer.Stream = stompSound;
                 audioPlayer.Play();
+
+                if (Input.IsActionPressed("Jump") || Input.IsActionPressed("Down"))
+                {
+                    return;
+                }
+
+                AnimationPlayer otherAnim = (AnimationPlayer)player.Get("animationPlayer");
+                otherAnim.Play("Pattycake_Landing");
             }
         }
     }
