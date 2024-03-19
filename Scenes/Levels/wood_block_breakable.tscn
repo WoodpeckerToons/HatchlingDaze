@@ -127,3 +127,4 @@ shape = SubResource("RectangleShape2D_tljsf")
 debug_color = Color(0.909804, 0.0392157, 0.721569, 0.419608)
 
 [connection signal="body_entered" from="Block/GroundPoundCheck" to="Block" method="GroundPoundCheck"]
+[connection signal="body_exited" from="Block/GroundPoundCheck" to="Block" method="_on_ground_pound_check_body_exited"]

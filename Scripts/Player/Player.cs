@@ -395,10 +395,11 @@ public partial class Player : CharacterBody2D
 
 	public void SpawnPattycake()
 	{
-		PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/pattycake_springboard.tscn");
+		PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/NewPattyCakeSpringBoard.tscn");
 		Node newPattySpring = (Node)pattySpring.Instantiate();
 		GetTree().Root.GetChild(0).AddChild(newPattySpring);
-		newPattySpring.GetNode<CharacterBody2D>(".").Position = new Vector2(Position.X, Position.Y + 15f);
+        newPattySpring.Call("SpawnPattyCake", sprite.FlipH, GetNode<CharacterBody2D>("."));
+        newPattySpring.GetNode<RigidBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
 		Position = new Vector2(Position.X, Position.Y - 10f);
 		pattySpringSpawned = true;
 		onPatty = false;

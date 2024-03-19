@@ -21,6 +21,7 @@ size = Vector2(42, 13)
 
 [sub_resource type="Animation" id="Animation_njmca"]
 resource_name = "Idle"
+step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -320,6 +321,7 @@ size = Vector2(42, 67)
 [node name="PattycakeSpringboard" type="CharacterBody2D" node_paths=PackedStringArray("audioPlayer")]
 collision_layer = 5
 script = ExtResource("1_8xyor")
+isSpawned = true
 sound = ExtResource("2_62osj")
 squishpSound = ExtResource("3_i54rr")
 audioPlayer = NodePath("AudioStreamPlayer")

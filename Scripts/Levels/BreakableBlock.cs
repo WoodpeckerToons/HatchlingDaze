@@ -6,9 +6,17 @@ public partial class BreakableBlock : StaticBody2D
 	[Export] AudioStream breakingSound;
 	[Export] AudioStreamPlayer audioPlayer;
 	[Export] bool wood;
+	bool pattyOnBlock;
 
 	private void GroundPoundCheck(Node other)
 	{
+		if(other.Name == "NewPattyCakeSpringBoard")
+		{
+			pattyOnBlock = true;
+		}
+
+		if (other.Name != "Player" || pattyOnBlock) return;
+
 		if (Input.IsActionPressed("Down"))
 		{
 			other.Set("groundPoundCancel", false);
@@ -47,5 +55,13 @@ public partial class BreakableBlock : StaticBody2D
 		GetNode<AnimationPlayer>("AnimationPlayer").Play("break");
 		audioPlayer.Play();
 	}
+
+	public void _on_ground_pound_check_body_exited(Node2D other)
+	{
+        if (other.Name == "NewPattyCakeSpringBoard")
+        {
+            pattyOnBlock = false;
+        }
+    }
 
 }
