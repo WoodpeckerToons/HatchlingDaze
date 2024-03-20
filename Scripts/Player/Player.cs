@@ -30,6 +30,7 @@ public partial class Player : CharacterBody2D
 	[Export] public float gravityModifier = 1f;
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float doubleJumpVelocity = -250f;
+	[Export] public float bounceJumpVelocity = -150f;
 	[Export] public float srpingboardJumpVelocity = -500f;
 	[Export] public float ladderDownModifier;
 	[Export] public float ladderStuffDownModifier;
@@ -102,6 +103,8 @@ public partial class Player : CharacterBody2D
 	private bool cheatyertle;
 	public bool onCompanion;
 	public bool isFalling;
+	public bool bounce;
+	public bool hasBounce;
 
 	public List<Node> pattyStack = new List<Node>();
 
@@ -321,8 +324,24 @@ public partial class Player : CharacterBody2D
 			}
 
 		}
+        if (bounce && IsOnFloor())
+        {
+            keepMomentum = true;
+            velocity.Y = bounceJumpVelocity;
+            Velocity = velocity;
+            bounce = false;
+			hasBounce = true;
+        }
+        if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && velocity.X != 0 && !hasBounce)
+        {
+            bounce = true;
+        }
 
-		MoveAndSlide();
+        if (!Input.IsActionPressed(INPUT_JUMP) && bounce)
+        {
+            bounce = false;
+        }
+        MoveAndSlide();
 	}
 
 	private void SummonPattycake()
@@ -1255,9 +1274,9 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
-			if ((IsOnFloor()) && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
+            if ((IsOnFloor()) && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
 			{
-			  cancelSliding = false;
+				cancelSliding = false;
 				if (stuff)
 				{
 					velocity.Y = JumpVelocity * pattyStuffJmpModif;
@@ -1266,8 +1285,9 @@ public partial class Player : CharacterBody2D
 				{
 					velocity.Y = JumpVelocity;
 				}
-			  PlaySound(jumpSound);
-			}
+				PlaySound(jumpSound);
+				hasBounce = false;
+            }
 			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
 				PlaySound(doubleJumpSound);
