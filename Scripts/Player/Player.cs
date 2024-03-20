@@ -326,6 +326,7 @@ public partial class Player : CharacterBody2D
 		}
 		if (bounce && IsOnFloor())
 		{
+			PlayNewAnimation("Bounce", false);
 			keepMomentum = true;
 			velocity.Y = bounceJumpVelocity;
 			Velocity = velocity;
