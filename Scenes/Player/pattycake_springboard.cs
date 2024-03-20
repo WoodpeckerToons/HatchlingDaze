@@ -83,13 +83,13 @@ public partial class pattycake_springboard : CharacterBody2D
 			pattyOnHead = false;
 		}
 
-        if (!IsOnFloor())
-        {
-            velocity.Y += (float)delta * 50;
-            Velocity = velocity;
-            MoveAndSlide();
-        }
-    }
+		if (!IsOnFloor())
+		{
+			velocity.Y += (float)delta * 50;
+			Velocity = velocity;
+			MoveAndSlide();
+		}
+	}
 	private void _on_PlayerDetect_body_entered(Node other)
 	{
 		if (other.Name == "Player" && !disapear && !pattyOnHead && !squish)

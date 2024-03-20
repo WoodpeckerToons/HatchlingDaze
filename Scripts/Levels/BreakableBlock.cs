@@ -58,10 +58,10 @@ public partial class BreakableBlock : StaticBody2D
 
 	public void _on_ground_pound_check_body_exited(Node2D other)
 	{
-        if (other.Name == "NewPattyCakeSpringBoard")
-        {
-            pattyOnBlock = false;
-        }
-    }
+		if (other.Name == "NewPattyCakeSpringBoard")
+		{
+			pattyOnBlock = false;
+		}
+	}
 
 }

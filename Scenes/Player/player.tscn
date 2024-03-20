@@ -1,4 +1,4 @@
-[gd_scene load_steps=111 format=3 uid="uid://62c4c1tmmfn2"]
+[gd_scene load_steps=112 format=3 uid="uid://62c4c1tmmfn2"]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_7253v"]
 [ext_resource type="Texture2D" uid="uid://d3cywacr8p0pb" path="res://Sprites/Player/Trixie.png" id="2_66kmj"]
@@ -1501,9 +1501,13 @@ tracks/0/keys = {
 "values": [104, 103, 102, 101, 100, 99, 98]
 }
 
+[sub_resource type="Animation" id="Animation_c81qd"]
+resource_name = "Bounce"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
+"Bounce": SubResource("Animation_c81qd"),
 "DashAttack": SubResource("Animation_m1r3t"),
 "Fall": SubResource("Animation_bf62a"),
 "Fall_Back": SubResource("Animation_cn0kk"),

@@ -324,24 +324,24 @@ public partial class Player : CharacterBody2D
 			}
 
 		}
-        if (bounce && IsOnFloor())
-        {
-            keepMomentum = true;
-            velocity.Y = bounceJumpVelocity;
-            Velocity = velocity;
-            bounce = false;
+		if (bounce && IsOnFloor())
+		{
+			keepMomentum = true;
+			velocity.Y = bounceJumpVelocity;
+			Velocity = velocity;
+			bounce = false;
 			hasBounce = true;
-        }
-        if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && !hasBounce)
-        {
-            bounce = true;
-        }
+		}
+		if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && !hasBounce)
+		{
+			bounce = true;
+		}
 
-        if (!Input.IsActionPressed(INPUT_JUMP) && bounce)
-        {
-            bounce = false;
-        }
-        MoveAndSlide();
+		if (!Input.IsActionPressed(INPUT_JUMP) && bounce)
+		{
+			bounce = false;
+		}
+		MoveAndSlide();
 	}
 
 	private void SummonPattycake()
@@ -417,8 +417,8 @@ public partial class Player : CharacterBody2D
 		PackedScene pattySpring = ResourceLoader.Load<PackedScene>("res://Scenes/Player/NewPattyCakeSpringBoard.tscn");
 		Node newPattySpring = (Node)pattySpring.Instantiate();
 		GetTree().Root.GetChild(0).AddChild(newPattySpring);
-        newPattySpring.Call("SpawnPattyCake", sprite.FlipH, GetNode<CharacterBody2D>("."));
-        newPattySpring.GetNode<RigidBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
+		newPattySpring.Call("SpawnPattyCake", sprite.FlipH, GetNode<CharacterBody2D>("."));
+		newPattySpring.GetNode<RigidBody2D>(".").Position = new Vector2(Position.X, Position.Y + 14f);
 		Position = new Vector2(Position.X, Position.Y - 10f);
 		pattySpringSpawned = true;
 		onPatty = false;
@@ -1274,7 +1274,7 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_JUMP))
 		{
-            if ((IsOnFloor()) && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
+			if ((IsOnFloor()) && !groundPoundEnemyHit && !springJump && Velocity.Y >= 0)  
 			{
 				cancelSliding = false;
 				if (stuff)
@@ -1287,7 +1287,7 @@ public partial class Player : CharacterBody2D
 				}
 				PlaySound(jumpSound);
 				hasBounce = false;
-            }
+			}
 			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
 				PlaySound(doubleJumpSound);
