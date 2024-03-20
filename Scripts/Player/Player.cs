@@ -332,7 +332,7 @@ public partial class Player : CharacterBody2D
             bounce = false;
 			hasBounce = true;
         }
-        if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && velocity.X != 0 && !hasBounce)
+        if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && !hasBounce)
         {
             bounce = true;
         }
