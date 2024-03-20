@@ -1621,7 +1621,7 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-					if (animationPlayer.CurrentAnimation != "Pattycake_Landing")
+					if (animationPlayer.CurrentAnimation != "Pattycake_Landing" && animationPlayer.CurrentAnimation != "Bounce")
 					{
 						if (stuff)
 						{
@@ -1642,7 +1642,7 @@ public partial class Player : CharacterBody2D
 							}
 							else
 							{
-								PlayNewAnimation("Fall",false);
+                                 PlayNewAnimation("Fall",false);
 							}
 						}
 					}
@@ -1706,7 +1706,7 @@ public partial class Player : CharacterBody2D
 							}
 							else
 							{
-								PlayNewAnimation("Fall",false);
+                                if (animationPlayer.CurrentAnimation != "Bounce") PlayNewAnimation("Fall",false);
 							}
 						}
 					}
