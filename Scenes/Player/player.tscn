@@ -83,10 +83,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.01, 0.02, 0.04, 0.05, 0.06),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [27, 28, 29, 28, 27, 25]
+"values": [28, 27, 25]
 }
 
 [sub_resource type="Animation" id="Animation_m1r3t"]
@@ -1799,6 +1799,7 @@ script = ExtResource("1_7253v")
 pattyStuffSpdModif = 0.4
 pattyStuffJmpModif = 0.9
 pattyStuffSlideModif = 1.8
+bounceJumpVelocity = -250.0
 srpingboardJumpVelocity = -900.0
 ladderDownModifier = 1.2
 ladderStuffDownModifier = 3.2
