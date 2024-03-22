@@ -32,6 +32,8 @@ public partial class Player : CharacterBody2D
 	[Export] public float doubleJumpVelocity = -250f;
 	[Export] public float bounceJumpVelocity = -150f;
 	[Export] public float srpingboardJumpVelocity = -500f;
+	[Export] public float enemyJumpHigh = -350;
+	[Export] public float enemyJumpLow = -270f;
 	[Export] public float ladderDownModifier;
 	[Export] public float ladderStuffDownModifier;
 
@@ -1877,11 +1879,11 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionPressed("Jump"))
 		{
-			velocity.Y = -350;
+			velocity.Y = enemyJumpHigh;
 		}
 		else
 		{
-			velocity.Y = -270;
+			velocity.Y = enemyJumpLow;
 		}
 
 		Velocity = velocity;
