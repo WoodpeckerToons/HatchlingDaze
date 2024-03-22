@@ -47,6 +47,7 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream ladderEndSound;
 	[Export] AudioStream startRunSound;
 	[Export] AudioStream meteorSound;
+	[Export] AudioStream bounceSound;
 
 	private bool doubleJump;
 	private bool onLadder;
@@ -327,6 +328,7 @@ public partial class Player : CharacterBody2D
 		if (bounce && IsOnFloor())
 		{
 			PlayNewAnimation("Bounce", false);
+			PlaySound(bounceSound);
 			keepMomentum = true;
 			velocity.Y = bounceJumpVelocity;
 			Velocity = velocity;
@@ -1065,7 +1067,10 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-					PlaySound(sittingSound);
+					if (!hasBounce)
+					{
+						PlaySound(sittingSound);
+					}
 				}
 			}
 			isSliding = true;

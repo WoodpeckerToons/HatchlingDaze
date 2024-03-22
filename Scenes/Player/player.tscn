@@ -1813,6 +1813,7 @@ guardingSound = ExtResource("6_u5lyg")
 ladderEndSound = ExtResource("7_ts6gg")
 startRunSound = ExtResource("8_aoef6")
 meteorSound = ExtResource("10_gtryi")
+bounceSound = ExtResource("7_ts6gg")
 equippedWeapon = "None"
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="."]
