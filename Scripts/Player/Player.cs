@@ -1903,7 +1903,8 @@ public partial class Player : CharacterBody2D
 			velocity.Y = enemyJumpLow;
 		}
 		keepMomentum = false;
-		Velocity = velocity;
+		tapToRun = 0;
+        Velocity = velocity;
 		MoveAndSlide();
 	}
 
