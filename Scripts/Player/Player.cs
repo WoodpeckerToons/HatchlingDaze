@@ -1902,7 +1902,7 @@ public partial class Player : CharacterBody2D
 		{
 			velocity.Y = enemyJumpLow;
 		}
-
+		keepMomentum = false;
 		Velocity = velocity;
 		MoveAndSlide();
 	}
