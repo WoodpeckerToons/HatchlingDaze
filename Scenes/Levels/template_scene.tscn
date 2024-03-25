@@ -104,7 +104,8 @@ position = Vector2(34, 168)
 runSpeed = 280.0
 JumpVelocity = -400.0
 doubleJumpVelocity = -340.0
-enemyJumpHigh = -400.0
+enemyJumpHigh = -420.0
+enemyJumpLow = -280.0
 
 [node name="LevelTiles" type="TileMap" parent="."]
 z_index = 3

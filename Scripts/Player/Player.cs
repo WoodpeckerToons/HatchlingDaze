@@ -1121,11 +1121,11 @@ public partial class Player : CharacterBody2D
 				if (IsOnFloor())
 				{
 					velocity.X += 10f;
-                }
+				}
 				else
 				{
-                    velocity.X += movmentAirVelocity;
-                }
+					velocity.X += movmentAirVelocity;
+				}
 			}
 			else if (direction.X < 0)
 			{
@@ -1135,15 +1135,15 @@ public partial class Player : CharacterBody2D
 					velocity.X = 74;
 				}
 
-                if (IsOnFloor())
-                {
-                    velocity.X -= 10f;
-                }
-                else
-                {
-                    velocity.X -= movmentAirVelocity;
-                }
-            }
+				if (IsOnFloor())
+				{
+					velocity.X -= 10f;
+				}
+				else
+				{
+					velocity.X -= movmentAirVelocity;
+				}
+			}
 			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);;
 		}else if (direction.X == 0 && !keepMomentum)
 		{
@@ -1904,7 +1904,7 @@ public partial class Player : CharacterBody2D
 		}
 		keepMomentum = false;
 		tapToRun = 0;
-        Velocity = velocity;
+		Velocity = velocity;
 		MoveAndSlide();
 	}
 
