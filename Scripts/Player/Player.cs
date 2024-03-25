@@ -19,7 +19,7 @@ public partial class Player : CharacterBody2D
 	[Export]private Vector2 direction;
 
 	public float maxSpeed = 250f;
-	[Export] public float movmentVelocity = 10f;
+	[Export] public float movmentAirVelocity = 10f;
 	[Export] public float walkSpeed = 200f;
 	[Export] public float runSpeed = 250f;
 	[Export] public float pattyStuffSpdModif;
@@ -1117,7 +1117,15 @@ public partial class Player : CharacterBody2D
 					turnaround = true;
 					velocity.X = -74;
 				}
-				velocity.X += movmentVelocity;
+
+				if (IsOnFloor())
+				{
+					velocity.X += 10f;
+                }
+				else
+				{
+                    velocity.X += movmentAirVelocity;
+                }
 			}
 			else if (direction.X < 0)
 			{
@@ -1126,8 +1134,16 @@ public partial class Player : CharacterBody2D
 					turnaround = true;
 					velocity.X = 74;
 				}
-				velocity.X -= movmentVelocity;
-			}
+
+                if (IsOnFloor())
+                {
+                    velocity.X -= 10f;
+                }
+                else
+                {
+                    velocity.X -= movmentAirVelocity;
+                }
+            }
 			velocity.X = Mathf.Clamp(velocity.X, -maxSpeed, maxSpeed);;
 		}else if (direction.X == 0 && !keepMomentum)
 		{
