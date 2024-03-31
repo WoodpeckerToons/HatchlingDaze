@@ -38,10 +38,6 @@ public partial class EnemyTest : CharacterBody2D
 		}
 		else
 		{
-			body.Set("isSliding", false);
-
-			body.Call("PlaySound", stompSound);
-			body.GetNode<AnimationPlayer>("AnimationPlayer").Play("Fall");
 			body.Call("EnemyJump");
 			CallDeferred("DisableCollision");
 			CallDeferred("EnableStompColl");

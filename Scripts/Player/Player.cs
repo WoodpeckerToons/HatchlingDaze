@@ -1896,13 +1896,14 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionPressed("Jump"))
 		{
-			velocity.Y = enemyJumpHigh;
+            bounce = true;
+            velocity.Y = enemyJumpHigh;
 		}
 		else
 		{
 			velocity.Y = enemyJumpLow;
 		}
-		keepMomentum = false;
+		velocity.X = walkSpeed;
 		tapToRun = 0;
 		Velocity = velocity;
 		MoveAndSlide();
