@@ -107,8 +107,6 @@ public partial class Player : CharacterBody2D
 	private bool cheatyertle;
 	public bool onCompanion;
 	public bool isFalling;
-	public bool bounce;
-	public bool hasBounce;
 
 	public List<Node> pattyStack = new List<Node>();
 
@@ -329,25 +327,7 @@ public partial class Player : CharacterBody2D
 			}
 
 		}
-		if (bounce && IsOnFloor())
-		{
-			PlayNewAnimation("Bounce", false);
-			PlaySound(bounceSound);
-			keepMomentum = true;
-			velocity.Y = bounceJumpVelocity;
-			Velocity = velocity;
-			bounce = false;
-			hasBounce = true;
-		}
-		if (!bounce && Input.IsActionPressed(INPUT_JUMP) && !IsOnFloor() && !hasBounce)
-		{
-			bounce = true;
-		}
 
-		if (!Input.IsActionPressed(INPUT_JUMP) && bounce)
-		{
-			bounce = false;
-		}
 		MoveAndSlide();
 	}
 
@@ -1071,10 +1051,8 @@ public partial class Player : CharacterBody2D
 				}
 				else
 				{
-					if (!hasBounce)
-					{
-						PlaySound(sittingSound);
-					}
+					PlaySound(sittingSound);
+
 				}
 			}
 			isSliding = true;
@@ -1321,7 +1299,6 @@ public partial class Player : CharacterBody2D
 					velocity.Y = JumpVelocity;
 				}
 				PlaySound(jumpSound);
-				hasBounce = false;
 			}
 			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
@@ -1906,14 +1883,12 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionPressed("Jump"))
 		{
-			hasBounce = true;
             velocity.Y = enemyJumpHigh;
 		}
 		else
 		{
 			velocity.Y = enemyJumpLow;
 		}
-        bounce = true;
         PlayNewAnimation("Bounce", false);
         PlaySound(bounceSound);
         velocity.X = walkSpeed * direction.X;
