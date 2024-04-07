@@ -1209,7 +1209,7 @@ public partial class Player : CharacterBody2D
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
 		}
 
-		if (Input.IsActionJustPressed(INPUT_HOLDPATTY))
+		if (Input.IsActionJustPressed(INPUT_PICKUP))
 		{
             velocity.Y = JumpVelocity;
 			SpawnPattycake();
