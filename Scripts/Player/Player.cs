@@ -246,6 +246,7 @@ public partial class Player : CharacterBody2D
 		{
 			PattycakeMovment(delta);
 			PattyAnimation();
+			return;
 		}
 		else
 		{
@@ -1208,8 +1209,17 @@ public partial class Player : CharacterBody2D
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * (1000 * 1 + Velocity.X));
 		}
 
+		if (Input.IsActionJustPressed(INPUT_HOLDPATTY))
+		{
+            velocity.Y = JumpVelocity;
+			SpawnPattycake();
+            onPatty = false;
+        }
+
+
 		Velocity = velocity;
-	}
+        MoveAndSlide();
+    }
 
 	private void TapToRun(double delta)
 	{
