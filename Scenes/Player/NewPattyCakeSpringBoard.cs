@@ -107,14 +107,14 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 			}
 			else
 			{
-                if (Input.IsActionPressed("Pickup"))
-                {
-                    body.Set("onPatty", true);
-                    QueueFree();
-                    return;
-                }
+				if (Input.IsActionPressed("Pickup"))
+				{
+					body.Set("onPatty", true);
+					QueueFree();
+					return;
+				}
 
-                playerAnim.Play("Stomp");
+				playerAnim.Play("Stomp");
 				audioPlayer.Stream = stompSound;
 				audioPlayer.Play();
 

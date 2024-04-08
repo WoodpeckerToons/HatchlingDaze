@@ -1189,15 +1189,15 @@ public partial class Player : CharacterBody2D
 
 		if (Input.IsActionJustPressed(INPUT_PICKUP))
 		{
-            velocity.Y = JumpVelocity;
+			velocity.Y = JumpVelocity;
 			SpawnPattycake();
-            onPatty = false;
-        }
+			onPatty = false;
+		}
 
 
 		Velocity = velocity;
-        MoveAndSlide();
-    }
+		MoveAndSlide();
+	}
 
 	private void TapToRun(double delta)
 	{
@@ -1883,15 +1883,15 @@ public partial class Player : CharacterBody2D
 	{
 		if (Input.IsActionPressed("Jump"))
 		{
-            velocity.Y = enemyJumpHigh;
+			velocity.Y = enemyJumpHigh;
 		}
 		else
 		{
 			velocity.Y = enemyJumpLow;
 		}
-        PlayNewAnimation("Bounce", false);
-        PlaySound(bounceSound);
-        velocity.X = walkSpeed * direction.X;
+		PlayNewAnimation("Bounce", false);
+		PlaySound(bounceSound);
+		velocity.X = walkSpeed * direction.X;
 		tapToRun = 0;
 		Velocity = velocity;
 		MoveAndSlide();
