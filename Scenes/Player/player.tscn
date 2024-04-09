@@ -1842,8 +1842,8 @@ shape = SubResource("RectangleShape2D_qla0o")
 z_index = 1
 position = Vector2(0, -14)
 texture = ExtResource("2_66kmj")
-hframes = 15
-vframes = 15
+hframes = 16
+vframes = 16
 
 [node name="LadderCheck" type="Area2D" parent="."]
 collision_layer = 0
