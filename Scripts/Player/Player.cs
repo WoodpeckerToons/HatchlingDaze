@@ -378,8 +378,8 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			if ((Input.IsActionJustPressed(INPUT_ATTACK)))
 			{
-                PlayNewAnimation("Mount", false);
-                onPatty = true;
+				PlayNewAnimation("Mount", false);
+				onPatty = true;
 				pattyHolding = false;
 			}
 

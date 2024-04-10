@@ -38,7 +38,7 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 		{
 			GD.Print("Falling");
 			playerAnim.Play("Fall");
-        }
+		}
 
 		if(Input.IsActionJustPressed("PattyHold") && !playerOnHead || player.IsOnFloor() && Position.DistanceTo(player.Position) > 450)
 		{
@@ -115,9 +115,9 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 			{
 				if (Input.IsActionPressed("Pickup"))
 				{
-                    body.Position = new Vector2(Position.X, Position.Y - 13.5f);
-                    body.Call("PlayNewAnimation", "Mount", false);
-                    body.Set("onPatty", true);
+					body.Position = new Vector2(Position.X, Position.Y - 13.5f);
+					body.Call("PlayNewAnimation", "Mount", false);
+					body.Set("onPatty", true);
 					QueueFree();
 					return;
 				}
