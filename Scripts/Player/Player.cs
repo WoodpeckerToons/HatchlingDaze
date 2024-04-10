@@ -242,6 +242,7 @@ public partial class Player : CharacterBody2D
 
 		if (onPatty)
 		{
+			if (animationPlayer.CurrentAnimation == "Mount") return;
 			PattycakeMovment(delta);
 			PattyAnimation();
 			return;
@@ -377,7 +378,8 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			if ((Input.IsActionJustPressed(INPUT_ATTACK)))
 			{
-				onPatty = true;
+                PlayNewAnimation("Mount", false);
+                onPatty = true;
 				pattyHolding = false;
 			}
 
