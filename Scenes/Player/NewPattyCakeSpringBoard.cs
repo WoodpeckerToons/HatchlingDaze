@@ -109,8 +109,6 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 			{
 				if (Input.IsActionPressed("Pickup"))
 				{
-                    body.Position = new Vector2(Position.X,Position.Y - 13.5f);
-                    body.Call("PlayNewAnimation", "Mount",false);
 					body.Set("onPatty", true);
 					QueueFree();
 					return;
