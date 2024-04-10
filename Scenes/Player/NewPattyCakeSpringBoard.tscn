@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://7cy6udsrbnt4"]
+[gd_scene load_steps=18 format=3 uid="uid://7cy6udsrbnt4"]
 
 [ext_resource type="Script" path="res://Scenes/Player/NewPattyCakeSpringBoard.cs" id="1_aqjnk"]
 [ext_resource type="Texture2D" uid="uid://r4x7ldfno41o" path="res://Sprites/Player/Pattycake.png" id="2_gjn3n"]
@@ -117,8 +117,25 @@ tracks/0/keys = {
 "values": [2, 3, 4, 3, 2]
 }
 
+[sub_resource type="Animation" id="Animation_11fvf"]
+resource_name = "Fall"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4t72u"]
 _data = {
+"Fall": SubResource("Animation_11fvf"),
 "GroundPounded": SubResource("Animation_de5kd"),
 "Idle": SubResource("Animation_2kxrn"),
 "RESET": SubResource("Animation_gpwj1"),

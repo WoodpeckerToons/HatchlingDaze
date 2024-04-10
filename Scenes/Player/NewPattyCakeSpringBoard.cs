@@ -34,6 +34,12 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 	{
 		if (disapear) return;
 
+		if(LinearVelocity.Y > 0)
+		{
+			GD.Print("Falling");
+			playerAnim.Play("Fall");
+        }
+
 		if(Input.IsActionJustPressed("PattyHold") && !playerOnHead || player.IsOnFloor() && Position.DistanceTo(player.Position) > 450)
 		{
 			pattyCakeTailSprite.Hide();
