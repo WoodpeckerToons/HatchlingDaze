@@ -108,308 +108,6 @@ tracks/0/keys = {
 "values": [25, 26, 27, 28]
 }
 
-[sub_resource type="Animation" id="Animation_cn0kk"]
-resource_name = "Fall_Back"
-length = 0.15
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [60, 61, 62]
-}
-
-[sub_resource type="Animation" id="Animation_4a7o3"]
-resource_name = "Fall_Back_Stuff"
-length = 0.15
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [214, 215, 216]
-}
-
-[sub_resource type="Animation" id="Animation_sqnwf"]
-resource_name = "Fall_Stuff"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [159, 160, 161, 162]
-}
-
-[sub_resource type="Animation" id="Animation_v4xhc"]
-resource_name = "GroundPound"
-step = 0.01
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.4),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"GroundPound"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29]
-}
-
-[sub_resource type="Animation" id="Animation_p4x74"]
-resource_name = "GroundPoundEnd"
-step = 0.05
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"DustParticules"
-}, {
-"args": [],
-"method": &"GroundPoundEnd"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [31, 32, 33, 34, 35]
-}
-
-[sub_resource type="Animation" id="Animation_25w4s"]
-resource_name = "GroundPoundEnd_EnemyHit"
-length = 0.4
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [ExtResource("6_iw8h0")],
-"method": &"PlaySound"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [73, 74, 73]
-}
-
-[sub_resource type="Animation" id="Animation_rsaye"]
-resource_name = "GroundPoundEnd_Stuff"
-step = 0.05
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"DustParticules"
-}, {
-"args": [],
-"method": &"GroundPoundEnd"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [166, 167, 168, 169, 170]
-}
-
-[sub_resource type="Animation" id="Animation_h208l"]
-resource_name = "GroundPoundHigh"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [36, 37]
-}
-
-[sub_resource type="Animation" id="Animation_u0f3g"]
-resource_name = "GroundPoundHighEnd"
-step = 0.05
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"DustParticules"
-}, {
-"args": [],
-"method": &"GroundPoundEnd"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.6, 0.74),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [38, 39, 40, 41, 42]
-}
-
-[sub_resource type="Animation" id="Animation_1gy1v"]
-resource_name = "GroundPoundHighEnd_Stuff"
-step = 0.05
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"DustParticules"
-}, {
-"args": [],
-"method": &"GroundPoundEnd"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [173, 174, 175, 176, 177]
-}
-
-[sub_resource type="Animation" id="Animation_2sbqj"]
-resource_name = "GroundPoundHigh_Stuff"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [171, 172]
-}
-
-[sub_resource type="Animation" id="Animation_vgttd"]
-resource_name = "GroundPound_Stuff"
-step = 0.01
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.4),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"GroundPound"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 165]
-}
-
 [sub_resource type="Animation" id="Animation_epxam"]
 resource_name = "Guard"
 length = 0.06
@@ -506,21 +204,6 @@ tracks/0/keys = {
 "values": [23, 24]
 }
 
-[sub_resource type="Animation" id="Animation_ulxp0"]
-resource_name = "Jump_Stuff"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [157, 158]
-}
-
 [sub_resource type="Animation" id="Animation_ldkxc"]
 resource_name = "Ladder_Down"
 length = 0.2
@@ -536,100 +219,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [95, 96, 97]
-}
-
-[sub_resource type="Animation" id="Animation_jsj51"]
-resource_name = "Ladder_Down_Stuff"
-length = 0.2
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [237, 238, 239]
-}
-
-[sub_resource type="Animation" id="Animation_5bxd8"]
-resource_name = "Ladder_Down_Stuff_Idle"
-length = 3.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [241, 242, 243, 244, 245, 242, 243, 244, 245, 242, 243, 244, 245]
-}
-
-[sub_resource type="Animation" id="Animation_87sy1"]
-resource_name = "Ladder_Down_Stuff_Start"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [240]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.04),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": ["Ladder_Down_Stuff", true],
-"method": &"PlayNewAnimation"
-}]
-}
-
-[sub_resource type="Animation" id="Animation_c7p2l"]
-resource_name = "Ladder_Down_Stuff_Stop"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [240]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.04),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": ["Ladder_Down_Stuff_Idle", true],
-"method": &"PlayNewAnimation"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_m421v"]
@@ -661,56 +250,6 @@ tracks/1/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_s3m2j"]
-resource_name = "Ladder_End_Stuff"
-length = 1.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.65, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [246, 247, 248, 249, 250, 251]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"DustParticules"
-}, {
-"args": ["Ladder_End_Stuff_Idle", false],
-"method": &"PlayNewAnimation"
-}]
-}
-
-[sub_resource type="Animation" id="Animation_8vpt3"]
-resource_name = "Ladder_End_Stuff_Idle"
-length = 3.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [252, 253, 254, 255, 256, 253, 254, 255, 256, 253, 254, 255, 256]
-}
-
 [sub_resource type="Animation" id="Animation_r57bv"]
 resource_name = "Ladder_Up"
 loop_mode = 1
@@ -727,22 +266,6 @@ tracks/0/keys = {
 "values": [89, 90, 91, 92, 93, 94, 93, 92, 91, 90]
 }
 
-[sub_resource type="Animation" id="Animation_bhgnh"]
-resource_name = "Ladder_Up_Stuff"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [231, 232, 233, 234, 235, 236, 235, 234, 233, 232]
-}
-
 [sub_resource type="Animation" id="Animation_kgm54"]
 resource_name = "Mount"
 tracks/0/type = "value"
@@ -756,38 +279,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [112, 113, 114, 115, 116, 117]
-}
-
-[sub_resource type="Animation" id="Animation_pohnw"]
-resource_name = "PattyIdle"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [118]
-}
-
-[sub_resource type="Animation" id="Animation_2get8"]
-resource_name = "PattyWalk"
-length = 0.5
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [119, 120, 121, 122, 123]
 }
 
 [sub_resource type="Animation" id="Animation_sp3lv"]
@@ -833,7 +324,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [57]
+"values": [75]
 }
 
 [sub_resource type="Animation" id="Animation_625j2"]
@@ -870,465 +361,6 @@ tracks/0/keys = {
 "values": [31, 32, 33, 34, 35]
 }
 
-[sub_resource type="Animation" id="Animation_uqru5"]
-resource_name = "Sit_Stuff"
-step = 0.01
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.1, 0.48, 0.58),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [166, 167, 168, 169, 170]
-}
-
-[sub_resource type="Animation" id="Animation_dsxvy"]
-resource_name = "Slide_0_Bac"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [53]
-}
-
-[sub_resource type="Animation" id="Animation_k6yc5"]
-resource_name = "Slide_0_Bac_Stuff"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [207]
-}
-
-[sub_resource type="Animation" id="Animation_pyeok"]
-resource_name = "Slide_0_For"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [48]
-}
-
-[sub_resource type="Animation" id="Animation_1hxlw"]
-resource_name = "Slide_0_For_Stuff"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [187, 188, 189, 190]
-}
-
-[sub_resource type="Animation" id="Animation_5bffp"]
-resource_name = "Slide_Flat_Back_Jump"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [58, 59, 60]
-}
-
-[sub_resource type="Animation" id="Animation_viej0"]
-resource_name = "Slide_Flat_Back_Jump_Stuff"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [212, 213, 214]
-}
-
-[sub_resource type="Animation" id="Animation_8kt5r"]
-resource_name = "Slide_Flat_Back_Stop"
-length = 3.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [68, 69, 70, 71, 72, 69, 70, 71, 72, 69, 70, 71, 72]
-}
-
-[sub_resource type="Animation" id="Animation_d53cq"]
-resource_name = "Slide_Flat_Back_Stop_Stuff"
-length = 3.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [222, 223, 224, 225, 227, 228, 229, 230, 223, 224, 225, 226, 223, 224, 225, 226, 227, 228, 229, 230, 227, 228, 229, 230]
-}
-
-[sub_resource type="Animation" id="Animation_a8rqo"]
-resource_name = "Slide_Flat_Jump"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [23, 24]
-}
-
-[sub_resource type="Animation" id="Animation_rjk5b"]
-resource_name = "Slide_Flat_Jump_Stuff"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [157, 158]
-}
-
-[sub_resource type="Animation" id="Animation_2ibtv"]
-resource_name = "Slide_Flat_Stop"
-length = 3.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [43, 44, 45, 46, 47, 44, 45, 46, 47, 44, 45, 46, 47]
-}
-
-[sub_resource type="Animation" id="Animation_2jn7v"]
-resource_name = "Slide_Flat_Stop_Stuff"
-length = 3.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [178, 179, 180, 181, 183, 184, 185, 186, 179, 180, 181, 182, 179, 180, 181, 182, 183, 184, 185, 186, 183, 184, 185, 186]
-}
-
-[sub_resource type="Animation" id="Animation_bcjrq"]
-resource_name = "Slope_22.5_BD"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [54]
-}
-
-[sub_resource type="Animation" id="Animation_bk22r"]
-resource_name = "Slope_22.5_BD_Stuff"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [208]
-}
-
-[sub_resource type="Animation" id="Animation_qt8wj"]
-resource_name = "Slope_22.5_BU"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [56]
-}
-
-[sub_resource type="Animation" id="Animation_c607b"]
-resource_name = "Slope_22.5_BU_Stuff"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [210]
-}
-
-[sub_resource type="Animation" id="Animation_2lj63"]
-resource_name = "Slope_22.5_FD"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [49]
-}
-
-[sub_resource type="Animation" id="Animation_cie73"]
-resource_name = "Slope_22.5_FD_Stuff"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [191, 192, 193, 194]
-}
-
-[sub_resource type="Animation" id="Animation_xfny1"]
-resource_name = "Slope_22.5_FU"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [51]
-}
-
-[sub_resource type="Animation" id="Animation_y1nif"]
-resource_name = "Slope_22.5_FU_Stuff"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [199, 200, 201, 202]
-}
-
-[sub_resource type="Animation" id="Animation_a7gn4"]
-resource_name = "Slope_45_BD"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [55]
-}
-
-[sub_resource type="Animation" id="Animation_suar4"]
-resource_name = "Slope_45_BD_Stuff"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [209]
-}
-
-[sub_resource type="Animation" id="Animation_os7of"]
-resource_name = "Slope_45_BU"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [57]
-}
-
-[sub_resource type="Animation" id="Animation_k8rrp"]
-resource_name = "Slope_45_BU_Stuff"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [211]
-}
-
-[sub_resource type="Animation" id="Animation_an0i1"]
-resource_name = "Slope_45_FD"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [50]
-}
-
-[sub_resource type="Animation" id="Animation_uj80u"]
-resource_name = "Slope_45_FD_Stuff"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [195, 196, 197, 198]
-}
-
-[sub_resource type="Animation" id="Animation_6bg5m"]
-resource_name = "Slope_45_FU"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [52]
-}
-
-[sub_resource type="Animation" id="Animation_cujr3"]
-resource_name = "Slope_45_FU_Stuff"
-length = 0.3
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [203, 204, 205, 206]
-}
-
 [sub_resource type="Animation" id="Animation_vkep7"]
 resource_name = "Spawn_Pattycake"
 length = 0.3
@@ -1359,25 +391,9 @@ tracks/1/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_1tb0f"]
-resource_name = "Stuff"
-length = 1.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136]
-}
-
-[sub_resource type="Animation" id="Animation_3c6ca"]
-resource_name = "Stuff_Idle"
-length = 3.0
+[sub_resource type="Animation" id="Animation_j6sje"]
+resource_name = "Walk"
+length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1386,14 +402,60 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [136, 137, 138, 139, 140, 137, 138, 139, 140, 137, 138, 139, 140]
+"values": [5, 6, 7, 8, 9, 10, 11, 12]
+}
+
+[sub_resource type="Animation" id="Animation_iea6h"]
+resource_name = "Pattycake_Hide"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [107, 106, 105, 104]
+}
+
+[sub_resource type="Animation" id="Animation_hk01r"]
+resource_name = "Pattycake_Hold"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [104, 105, 106, 107]
+}
+
+[sub_resource type="Animation" id="Animation_q65ac"]
+resource_name = "Pattycake_Hold_Ride"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [107]
 }
 
 [sub_resource type="Animation" id="Animation_omajo"]
-resource_name = "TurnAround"
+resource_name = "Turn_Around"
 length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1434,9 +496,147 @@ tracks/2/keys = {
 "values": [19, 20, 21, 22]
 }
 
-[sub_resource type="Animation" id="Animation_j6sje"]
-resource_name = "Walk"
-length = 0.8
+[sub_resource type="Animation" id="Animation_v4xhc"]
+resource_name = "Ground_Pound"
+step = 0.01
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"GroundPound"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29]
+}
+
+[sub_resource type="Animation" id="Animation_p4x74"]
+resource_name = "Ground_Pound_Land"
+step = 0.05
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [31, 32, 33, 34, 35]
+}
+
+[sub_resource type="Animation" id="Animation_25w4s"]
+resource_name = "Ground_Pound_Land_Giggle"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("6_iw8h0")],
+"method": &"PlaySound"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [73, 74, 73]
+}
+
+[sub_resource type="Animation" id="Animation_pyeok"]
+resource_name = "Slide_Flat_Forward"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [48]
+}
+
+[sub_resource type="Animation" id="Animation_dsxvy"]
+resource_name = "Slide_Flat_Backward"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [53]
+}
+
+[sub_resource type="Animation" id="Animation_5bffp"]
+resource_name = "Slide_Flat_Backward_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [58, 59, 60]
+}
+
+[sub_resource type="Animation" id="Animation_8kt5r"]
+resource_name = "Slide_Flat_Backward_Idle"
+length = 3.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1445,14 +645,730 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [5, 6, 7, 8, 9, 10, 11, 12]
+"values": [68, 69, 70, 71, 72, 69, 70, 71, 72, 69, 70, 71, 72]
+}
+
+[sub_resource type="Animation" id="Animation_a8rqo"]
+resource_name = "Slide_Flat_Forward_Jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [23, 24]
+}
+
+[sub_resource type="Animation" id="Animation_2ibtv"]
+resource_name = "Slide_Flat_Forward_Idle"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [43, 44, 45, 46, 47, 44, 45, 46, 47, 44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_2lj63"]
+resource_name = "Slope_Normal_Forward_Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [49]
+}
+
+[sub_resource type="Animation" id="Animation_an0i1"]
+resource_name = "Slope_Steep_Forward_Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [50]
+}
+
+[sub_resource type="Animation" id="Animation_xfny1"]
+resource_name = "Slope_Normal_Forward_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [51]
+}
+
+[sub_resource type="Animation" id="Animation_6bg5m"]
+resource_name = "Slope_Steep_Forward_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [52]
+}
+
+[sub_resource type="Animation" id="Animation_h208l"]
+resource_name = "Ground_Pound_Meteor"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [36, 37]
+}
+
+[sub_resource type="Animation" id="Animation_u0f3g"]
+resource_name = "Ground_Pound_Meteor_Land"
+step = 0.05
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [38, 39, 40, 41, 42]
+}
+
+[sub_resource type="Animation" id="Animation_cn0kk"]
+resource_name = "Fall_Backward"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [60, 61, 62]
+}
+
+[sub_resource type="Animation" id="Animation_os7of"]
+resource_name = "Slope_Steep_Backward_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [55]
+}
+
+[sub_resource type="Animation" id="Animation_qt8wj"]
+resource_name = "Slope_Normal_Backward_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [54]
+}
+
+[sub_resource type="Animation" id="Animation_a7gn4"]
+resource_name = "Slope_Steep_Backward_Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [57]
+}
+
+[sub_resource type="Animation" id="Animation_bcjrq"]
+resource_name = "Slope_Normal_Backward_Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [56]
+}
+
+[sub_resource type="Animation" id="Animation_4a7o3"]
+resource_name = "Fall_Backward_Stuffed"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [214, 215, 216]
+}
+
+[sub_resource type="Animation" id="Animation_sqnwf"]
+resource_name = "Fall_Stuffed"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [159, 160, 161, 162]
+}
+
+[sub_resource type="Animation" id="Animation_vgttd"]
+resource_name = "Ground_Pound_Stuffed"
+step = 0.01
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"GroundPound"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3, 0.33, 0.36, 0.39, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 163, 164, 165]
+}
+
+[sub_resource type="Animation" id="Animation_3c6ca"]
+resource_name = "Idle_Stuffed"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [136, 137, 138, 139, 140, 137, 138, 139, 140, 137, 138, 139, 140]
+}
+
+[sub_resource type="Animation" id="Animation_ulxp0"]
+resource_name = "Jump_Stuffed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [157, 158]
+}
+
+[sub_resource type="Animation" id="Animation_jsj51"]
+resource_name = "Ladder_Down_Stuffed"
+length = 0.2
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [237, 238, 239]
+}
+
+[sub_resource type="Animation" id="Animation_5bxd8"]
+resource_name = "Ladder_Down_Stuffed_Idle"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [241, 242, 243, 244, 245, 242, 243, 244, 245, 242, 243, 244, 245]
+}
+
+[sub_resource type="Animation" id="Animation_87sy1"]
+resource_name = "Ladder_Down_Stuffed_Start"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [240]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.04),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["Ladder_Down_Stuff", true],
+"method": &"PlayNewAnimation"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_c7p2l"]
+resource_name = "Ladder_Down_Stuffed_Stop"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [240]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.04),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["Ladder_Down_Stuff_Idle", true],
+"method": &"PlayNewAnimation"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_s3m2j"]
+resource_name = "Ladder_End_Stuffed"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.65, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [246, 247, 248, 249, 250, 251]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": ["Ladder_End_Stuff_Idle", false],
+"method": &"PlayNewAnimation"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_8vpt3"]
+resource_name = "Ladder_End_Stuffed_Idle"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.2, 1.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [252, 253, 254, 255, 256, 253, 254, 255, 256, 253, 254, 255, 256]
+}
+
+[sub_resource type="Animation" id="Animation_bhgnh"]
+resource_name = "Ladder_Up_Stuffed"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [231, 232, 233, 234, 235, 236, 235, 234, 233, 232]
+}
+
+[sub_resource type="Animation" id="Animation_k6yc5"]
+resource_name = "Slide_Flat_Backward_Stuffed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [207]
+}
+
+[sub_resource type="Animation" id="Animation_d53cq"]
+resource_name = "Slide_Flat_Backward_Idle_Stuffed"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [222, 223, 224, 225, 227, 228, 229, 230, 223, 224, 225, 226, 223, 224, 225, 226, 227, 228, 229, 230, 227, 228, 229, 230]
+}
+
+[sub_resource type="Animation" id="Animation_viej0"]
+resource_name = "Slide_Flat_Backward_Jump_Stuffed"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [212, 213, 214]
+}
+
+[sub_resource type="Animation" id="Animation_1hxlw"]
+resource_name = "Slide_Flat_Forward_Stuffed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [187, 188, 189, 190]
+}
+
+[sub_resource type="Animation" id="Animation_2jn7v"]
+resource_name = "Slide_Flat_Forward_Idle_Stuffed"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [178, 179, 180, 181, 183, 184, 185, 186, 179, 180, 181, 182, 179, 180, 181, 182, 183, 184, 185, 186, 183, 184, 185, 186]
+}
+
+[sub_resource type="Animation" id="Animation_rjk5b"]
+resource_name = "Slide_Flat_Forward_Jump_Stuffed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [157, 158]
+}
+
+[sub_resource type="Animation" id="Animation_bk22r"]
+resource_name = "Slope_Normal_Backward_Down_Stuffed"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [210]
+}
+
+[sub_resource type="Animation" id="Animation_c607b"]
+resource_name = "Slope_Normal_Backward_Up_Stuffed"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [208]
+}
+
+[sub_resource type="Animation" id="Animation_cie73"]
+resource_name = "Slope_Normal_Forward_Down_Stuffed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [191, 192, 193, 194]
+}
+
+[sub_resource type="Animation" id="Animation_y1nif"]
+resource_name = "Slope_Normal_Forward_Up_Stuffed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [199, 200, 201, 202]
+}
+
+[sub_resource type="Animation" id="Animation_suar4"]
+resource_name = "Slope_Steep_Backward_Down_Stuffed"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [211]
+}
+
+[sub_resource type="Animation" id="Animation_k8rrp"]
+resource_name = "Slope_Steep_Backward_Up_Stuffed"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [209]
+}
+
+[sub_resource type="Animation" id="Animation_uj80u"]
+resource_name = "Slope_Steep_Forward_Down_Stuffed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [195, 196, 197, 198]
+}
+
+[sub_resource type="Animation" id="Animation_cujr3"]
+resource_name = "Slope_Steep_Forward_Up_Stuffed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [203, 204, 205, 206]
+}
+
+[sub_resource type="Animation" id="Animation_1tb0f"]
+resource_name = "Stuffing"
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136]
 }
 
 [sub_resource type="Animation" id="Animation_wx5xu"]
-resource_name = "Walk_Stuff"
+resource_name = "Walk_Stuffed"
 length = 1.6
 loop_mode = 1
 tracks/0/type = "value"
@@ -1468,54 +1384,8 @@ tracks/0/keys = {
 "values": [141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156]
 }
 
-[sub_resource type="Animation" id="Animation_iea6h"]
-resource_name = "pattycake_hide"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [107, 106, 105, 104]
-}
-
-[sub_resource type="Animation" id="Animation_hk01r"]
-resource_name = "pattycake_hold"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [104, 105, 106, 107]
-}
-
-[sub_resource type="Animation" id="Animation_q65ac"]
-resource_name = "pattycake_hold_ride"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [107]
-}
-
 [sub_resource type="Animation" id="Animation_1sxag"]
-resource_name = "pattycake_hold_stuff"
+resource_name = "Pattycake_Hold_Stuffed"
 length = 0.9
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1530,86 +1400,216 @@ tracks/0/keys = {
 "values": [130, 129, 128, 127, 126, 125]
 }
 
+[sub_resource type="Animation" id="Animation_rsaye"]
+resource_name = "Ground_Pound_Stuffed_Land"
+step = 0.05
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [166, 167, 168, 169, 170]
+}
+
+[sub_resource type="Animation" id="Animation_2sbqj"]
+resource_name = "Ground_Pound_Stuffed_Meteor"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [171, 172]
+}
+
+[sub_resource type="Animation" id="Animation_1gy1v"]
+resource_name = "Ground_Pound_Stuffed_Meteor_Land"
+step = 0.05
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"DustParticules"
+}, {
+"args": [],
+"method": &"GroundPoundEnd"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [173, 174, 175, 176, 177]
+}
+
+[sub_resource type="Animation" id="Animation_pohnw"]
+resource_name = "Pattycake_Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [118]
+}
+
+[sub_resource type="Animation" id="Animation_uqru5"]
+resource_name = "Sit_Stuffed"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.48, 0.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [166, 167, 168, 169, 170]
+}
+
+[sub_resource type="Animation" id="Animation_2get8"]
+resource_name = "Pattycake_Walk"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [119, 120, 121, 122, 123]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
 _data = {
 "Attack": SubResource("Animation_ryhyp"),
 "Bounce": SubResource("Animation_c81qd"),
 "DashAttack": SubResource("Animation_m1r3t"),
 "Fall": SubResource("Animation_bf62a"),
-"Fall_Back": SubResource("Animation_cn0kk"),
-"Fall_Back_Stuff": SubResource("Animation_4a7o3"),
-"Fall_Stuff": SubResource("Animation_sqnwf"),
-"GroundPound": SubResource("Animation_v4xhc"),
-"GroundPoundEnd": SubResource("Animation_p4x74"),
-"GroundPoundEnd_EnemyHit": SubResource("Animation_25w4s"),
-"GroundPoundEnd_Stuff": SubResource("Animation_rsaye"),
-"GroundPoundHigh": SubResource("Animation_h208l"),
-"GroundPoundHighEnd": SubResource("Animation_u0f3g"),
-"GroundPoundHighEnd_Stuff": SubResource("Animation_1gy1v"),
-"GroundPoundHigh_Stuff": SubResource("Animation_2sbqj"),
-"GroundPound_Stuff": SubResource("Animation_vgttd"),
+"Fall_Backward": SubResource("Animation_cn0kk"),
+"Fall_Backward_Stuffed": SubResource("Animation_4a7o3"),
+"Fall_Stuffed": SubResource("Animation_sqnwf"),
+"Ground_Pound": SubResource("Animation_v4xhc"),
+"Ground_Pound_Land": SubResource("Animation_p4x74"),
+"Ground_Pound_Land_Giggle": SubResource("Animation_25w4s"),
+"Ground_Pound_Meteor": SubResource("Animation_h208l"),
+"Ground_Pound_Meteor_Land": SubResource("Animation_u0f3g"),
+"Ground_Pound_Stuffed": SubResource("Animation_vgttd"),
+"Ground_Pound_Stuffed_Land": SubResource("Animation_rsaye"),
+"Ground_Pound_Stuffed_Meteor": SubResource("Animation_2sbqj"),
+"Ground_Pound_Stuffed_Meteor_Land": SubResource("Animation_1gy1v"),
 "Guard": SubResource("Animation_epxam"),
 "Hammer": SubResource("Animation_1gmll"),
 "Idle": SubResource("Animation_j588y"),
+"Idle_Stuffed": SubResource("Animation_3c6ca"),
 "Jump": SubResource("Animation_167bu"),
-"Jump_Stuff": SubResource("Animation_ulxp0"),
+"Jump_Stuffed": SubResource("Animation_ulxp0"),
 "Ladder_Down": SubResource("Animation_ldkxc"),
-"Ladder_Down_Stuff": SubResource("Animation_jsj51"),
-"Ladder_Down_Stuff_Idle": SubResource("Animation_5bxd8"),
-"Ladder_Down_Stuff_Start": SubResource("Animation_87sy1"),
-"Ladder_Down_Stuff_Stop": SubResource("Animation_c7p2l"),
+"Ladder_Down_Stuffed": SubResource("Animation_jsj51"),
+"Ladder_Down_Stuffed_Idle": SubResource("Animation_5bxd8"),
+"Ladder_Down_Stuffed_Start": SubResource("Animation_87sy1"),
+"Ladder_Down_Stuffed_Stop": SubResource("Animation_c7p2l"),
 "Ladder_End": SubResource("Animation_m421v"),
-"Ladder_End_Stuff": SubResource("Animation_s3m2j"),
-"Ladder_End_Stuff_Idle": SubResource("Animation_8vpt3"),
+"Ladder_End_Stuffed": SubResource("Animation_s3m2j"),
+"Ladder_End_Stuffed_Idle": SubResource("Animation_8vpt3"),
 "Ladder_Up": SubResource("Animation_r57bv"),
-"Ladder_Up_Stuff": SubResource("Animation_bhgnh"),
+"Ladder_Up_Stuffed": SubResource("Animation_bhgnh"),
 "Mount": SubResource("Animation_kgm54"),
-"PattyIdle": SubResource("Animation_pohnw"),
-"PattyWalk": SubResource("Animation_2get8"),
+"Pattycake_Hide": SubResource("Animation_iea6h"),
+"Pattycake_Hold": SubResource("Animation_hk01r"),
+"Pattycake_Hold_Ride": SubResource("Animation_q65ac"),
+"Pattycake_Hold_Stuffed": SubResource("Animation_1sxag"),
+"Pattycake_Idle": SubResource("Animation_pohnw"),
 "Pattycake_Landing": SubResource("Animation_sp3lv"),
+"Pattycake_Walk": SubResource("Animation_2get8"),
 "RESET": SubResource("Animation_tnrpk"),
 "Roll": SubResource("Animation_rkdlb"),
 "Run": SubResource("Animation_625j2"),
 "Sit": SubResource("Animation_wh7ic"),
-"Sit_Stuff": SubResource("Animation_uqru5"),
-"Slide_0_Bac": SubResource("Animation_dsxvy"),
-"Slide_0_Bac_Stuff": SubResource("Animation_k6yc5"),
-"Slide_0_For": SubResource("Animation_pyeok"),
-"Slide_0_For_Stuff": SubResource("Animation_1hxlw"),
-"Slide_Flat_Back_Jump": SubResource("Animation_5bffp"),
-"Slide_Flat_Back_Jump_Stuff": SubResource("Animation_viej0"),
-"Slide_Flat_Back_Stop": SubResource("Animation_8kt5r"),
-"Slide_Flat_Back_Stop_Stuff": SubResource("Animation_d53cq"),
-"Slide_Flat_Jump": SubResource("Animation_a8rqo"),
-"Slide_Flat_Jump_Stuff": SubResource("Animation_rjk5b"),
-"Slide_Flat_Stop": SubResource("Animation_2ibtv"),
-"Slide_Flat_Stop_Stuff": SubResource("Animation_2jn7v"),
-"Slope_22.5_BD": SubResource("Animation_bcjrq"),
-"Slope_22.5_BD_Stuff": SubResource("Animation_bk22r"),
-"Slope_22.5_BU": SubResource("Animation_qt8wj"),
-"Slope_22.5_BU_Stuff": SubResource("Animation_c607b"),
-"Slope_22.5_FD": SubResource("Animation_2lj63"),
-"Slope_22.5_FD_Stuff": SubResource("Animation_cie73"),
-"Slope_22.5_FU": SubResource("Animation_xfny1"),
-"Slope_22.5_FU_Stuff": SubResource("Animation_y1nif"),
-"Slope_45_BD": SubResource("Animation_a7gn4"),
-"Slope_45_BD_Stuff": SubResource("Animation_suar4"),
-"Slope_45_BU": SubResource("Animation_os7of"),
-"Slope_45_BU_Stuff": SubResource("Animation_k8rrp"),
-"Slope_45_FD": SubResource("Animation_an0i1"),
-"Slope_45_FD_Stuff": SubResource("Animation_uj80u"),
-"Slope_45_FU": SubResource("Animation_6bg5m"),
-"Slope_45_FU_Stuff": SubResource("Animation_cujr3"),
+"Sit_Stuffed": SubResource("Animation_uqru5"),
+"Slide_Flat_Backward": SubResource("Animation_dsxvy"),
+"Slide_Flat_Backward_Idle": SubResource("Animation_8kt5r"),
+"Slide_Flat_Backward_Idle_Stuffed": SubResource("Animation_d53cq"),
+"Slide_Flat_Backward_Jump": SubResource("Animation_5bffp"),
+"Slide_Flat_Backward_Jump_Stuffed": SubResource("Animation_viej0"),
+"Slide_Flat_Backward_Stuffed": SubResource("Animation_k6yc5"),
+"Slide_Flat_Forward": SubResource("Animation_pyeok"),
+"Slide_Flat_Forward_Idle": SubResource("Animation_2ibtv"),
+"Slide_Flat_Forward_Idle_Stuffed": SubResource("Animation_2jn7v"),
+"Slide_Flat_Forward_Jump": SubResource("Animation_a8rqo"),
+"Slide_Flat_Forward_Jump_Stuffed": SubResource("Animation_rjk5b"),
+"Slide_Flat_Forward_Stuffed": SubResource("Animation_1hxlw"),
+"Slope_Normal_Backward_Down": SubResource("Animation_bcjrq"),
+"Slope_Normal_Backward_Down_Stuffed": SubResource("Animation_bk22r"),
+"Slope_Normal_Backward_Up": SubResource("Animation_qt8wj"),
+"Slope_Normal_Backward_Up_Stuffed": SubResource("Animation_c607b"),
+"Slope_Normal_Forward_Down": SubResource("Animation_2lj63"),
+"Slope_Normal_Forward_Down_Stuffed": SubResource("Animation_cie73"),
+"Slope_Normal_Forward_Up": SubResource("Animation_xfny1"),
+"Slope_Normal_Forward_Up_Stuffed": SubResource("Animation_y1nif"),
+"Slope_Steep_Backward_Down": SubResource("Animation_a7gn4"),
+"Slope_Steep_Backward_Down_Stuffed": SubResource("Animation_suar4"),
+"Slope_Steep_Backward_Up": SubResource("Animation_os7of"),
+"Slope_Steep_Backward_Up_Stuffed": SubResource("Animation_k8rrp"),
+"Slope_Steep_Forward_Down": SubResource("Animation_an0i1"),
+"Slope_Steep_Forward_Down_Stuffed": SubResource("Animation_uj80u"),
+"Slope_Steep_Forward_Up": SubResource("Animation_6bg5m"),
+"Slope_Steep_Forward_Up_Stuffed": SubResource("Animation_cujr3"),
 "Spawn_Pattycake": SubResource("Animation_vkep7"),
-"Stuff": SubResource("Animation_1tb0f"),
-"Stuff_Idle": SubResource("Animation_3c6ca"),
-"TurnAround": SubResource("Animation_omajo"),
+"Stuffing": SubResource("Animation_1tb0f"),
+"Turn_Around": SubResource("Animation_omajo"),
 "Walk": SubResource("Animation_j6sje"),
-"Walk_Stuff": SubResource("Animation_wx5xu"),
-"pattycake_hide": SubResource("Animation_iea6h"),
-"pattycake_hold": SubResource("Animation_hk01r"),
-"pattycake_hold_ride": SubResource("Animation_q65ac"),
-"pattycake_hold_stuff": SubResource("Animation_1sxag")
+"Walk_Stuffed": SubResource("Animation_wx5xu")
 }
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_guhad"]

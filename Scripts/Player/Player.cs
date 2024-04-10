@@ -83,7 +83,7 @@ public partial class Player : CharacterBody2D
 	private float maxFallSpeed = 600;
 
 	private float ladderPosX;
-	private bool canGroundPound;
+	private bool canGround_Pound;
 	private bool sitting;
 	private bool sittingAnim;
 	private bool slidingAnim;
@@ -144,7 +144,7 @@ public partial class Player : CharacterBody2D
 		weaponToPickUp = null;
 		FloorSnapLength = 10.0f;
 		guardingTime = 3;
-		canGroundPound = true;
+		canGround_Pound = true;
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		audioPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
 		sprite = GetNode<Sprite2D>("Sprite2D");
@@ -212,7 +212,7 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if (animationPlayer.CurrentAnimation == "Stuff" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
+		if (animationPlayer.CurrentAnimation == "Stuffing" || animationPlayer.CurrentAnimation == "Spawn_Pattycake")
 		{
 			pattyHolding = false;
 			return;
@@ -265,7 +265,7 @@ public partial class Player : CharacterBody2D
 				cancelSliding = false;
 			}
 
-			GroundPoundToSlide();
+			Ground_PoundToSlide();
 
 			if (isSliding)
 			{
@@ -281,7 +281,7 @@ public partial class Player : CharacterBody2D
 			{
 				Movement(delta);
 				Animations();
-				GroundPoundStart();
+				Ground_PoundStart();
 			}
 			else
 			{
@@ -307,11 +307,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("GroundPoundHigh_Stuff", false);
+						PlayNewAnimation("Ground_Pound_Stuffed_Meteor", false);
 					}
 					else
 					{
-						PlayNewAnimation("GroundPoundHigh", false);
+						PlayNewAnimation("Ground_Pound_Meteor", false);
 					}
 				}
 
@@ -343,21 +343,21 @@ public partial class Player : CharacterBody2D
 			{
 				if (onPatty)
 				{
-					PlayNewAnimation("pattycake_hold_ride",false);
+					PlayNewAnimation("Pattycake_Hold_Ride",false);
 				}
 				else if (stuff)
 				{
-					PlayNewAnimation("pattycake_hold_stuff",false);
+					PlayNewAnimation("Pattycake_Hold_Stuffed",false);
 				}
 				else
 				{
-					PlayNewAnimation("pattycake_hold",false);
+					PlayNewAnimation("Pattycake_Hold",false);
 				}
 			}
 
 			if(pattyHolding)
 			{
-				PlayNewAnimation("pattycake_hide",false);
+				PlayNewAnimation("Pattycake_Hide",false);
 			}
 
 			if (!pattySpringSpawned || cheatyertle)
@@ -383,7 +383,7 @@ public partial class Player : CharacterBody2D
 
 			if(Input.IsActionJustPressed(INPUT_DOWN))
 			{
-				PlayNewAnimation("Stuff",false);
+				PlayNewAnimation("Stuffing",false);
 				onPatty = false;
 				stuff = true;
 			}
@@ -587,7 +587,7 @@ public partial class Player : CharacterBody2D
 		return normal.X;
 	}
 
-	private void GroundPoundToSlide()
+	private void Ground_PoundToSlide()
 	{
 		if (IsOnFloor() && groundPound)
 		{
@@ -601,11 +601,11 @@ public partial class Player : CharacterBody2D
 			{
 				if (stuff) 
 				{
-					PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+					PlayNewAnimation("Ground_Pound_Stuffed_Meteor_Land", false);
 				}
 				else
 				{
-					PlayNewAnimation("GroundPoundHighEnd", false);
+					PlayNewAnimation("Ground_Pound_Meteor_Land", false);
 				}
 				groundPoundhigh = false;
 			}
@@ -613,11 +613,11 @@ public partial class Player : CharacterBody2D
 			{
 				if (stuff)
 				{
-					PlayNewAnimation("GroundPoundEnd_Stuff", false);
+					PlayNewAnimation("Ground_Pound_Stuffed_Land", false);
 				}
 				else
 				{
-					PlayNewAnimation("GroundPoundEnd", false);
+					PlayNewAnimation("Ground_Pound_Land", false);
 				}
 			}
 		}
@@ -629,13 +629,13 @@ public partial class Player : CharacterBody2D
 
 		if (keepMomentum && direction.Y <= 0)
 		{
-			canGroundPound = true;
+			canGround_Pound = true;
 		}
 	}
 
-	private void GroundPoundStart()
+	private void Ground_PoundStart()
 	{
-		if (Input.IsActionJustPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGroundPound) // && velocity.Y > 0
+		if (Input.IsActionJustPressed(INPUT_DOWN) && !ladderClimb && !IsOnFloor() && canGround_Pound) // && velocity.Y > 0
 		{
 			groundPound = true;
 			sitting = false;
@@ -643,11 +643,11 @@ public partial class Player : CharacterBody2D
 			Velocity = Vector2.Zero;
 			if (stuff)
 			{
-				PlayNewAnimation("GroundPound_Stuff",false);
+				PlayNewAnimation("Ground_Pound_Stuffed",false);
 			}
 			else
 			{
-				PlayNewAnimation("GroundPound",false);
+				PlayNewAnimation("Ground_Pound",false);
 			}
 			groundPoundDistanceStart = Position.Y;
 
@@ -659,7 +659,7 @@ public partial class Player : CharacterBody2D
 		if (!IsOnFloor())
 		{
 			keepMomentum = true;
-			canGroundPound = true;
+			canGround_Pound = true;
 			slidingAnim = false;
 			isSliding = false;
 			return;
@@ -685,7 +685,7 @@ public partial class Player : CharacterBody2D
 			velocity.X = 400 * GetSlopeDirection();
 		}
 
-		canGroundPound = false;
+		canGround_Pound = false;
 
 		GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(0.3f, 1f);
 
@@ -725,11 +725,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Slope_22.5_FD_Stuff",true);
+						PlayNewAnimation("Slope_Normal_Forward_Down_Stuffed",true);
 					}
 					else
 					{
-						PlayNewAnimation("Slope_22.5_FD",false);
+						PlayNewAnimation("Slope_Normal_Forward_Down",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -745,11 +745,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Slope_45_FD_Stuff",true);
+						PlayNewAnimation("Slope_Steep_Forward_Down_Stuffed",true);
 					}
 					else
 					{
-						PlayNewAnimation("Slope_45_FD",false);
+						PlayNewAnimation("Slope_Steep_Forward_Down",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -768,11 +768,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Slope_22.5_BD_Stuff",true);
+						PlayNewAnimation("Slope_Normal_Backward_Up_Stuffed",true);
 					}
 					else
 					{
-						PlayNewAnimation("Slope_22.5_BD",false);
+						PlayNewAnimation("Slope_Normal_Backward_Up",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -788,11 +788,11 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Slope_45_BD_Stuff",true);
+						PlayNewAnimation("Slope_Steep_Backward_Up_Stuffed",true);
 					}
 					else
 					{
-						PlayNewAnimation("Slope_45_BD",false);
+						PlayNewAnimation("Slope_Steep_Backward_Up",false);
 					}
 					if (sprite.FlipH)
 					{
@@ -813,11 +813,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slope_22.5_BU_Stuff",true);
+							PlayNewAnimation("Slope_Normal_Backward_Down_Stuffed",true);
 						}
 						else
 						{
-							PlayNewAnimation("Slope_22.5_BU",false);
+							PlayNewAnimation("Slope_Normal_Backward_Down",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -833,11 +833,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slope_45_BU_Stuff",true);
+							PlayNewAnimation("Slope_Steep_Backward_Down_Stuffed",true);
 						}
 						else
 						{
-							PlayNewAnimation("Slope_45_BU",false);
+							PlayNewAnimation("Slope_Steep_Backward_Down",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -856,11 +856,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slope_22.5_FU_Stuff",true);
+							PlayNewAnimation("Slope_Normal_Forward_Up_Stuffed",true);
 						}
 						else
 						{
-							PlayNewAnimation("Slope_22.5_FU",false);
+							PlayNewAnimation("Slope_Normal_Forward_Up",false);
 						}
 						GetNode<GpuParticles2D>("SlideDustParticles").Position = new Vector2(0, 23);
 					}
@@ -872,11 +872,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									PlayNewAnimation("Slide_0_For_Stuff",true);
+									PlayNewAnimation("Slide_Flat_Forward_Stuffed",true);
 								}
 								else
 								{
-									PlayNewAnimation("Slide_0_For",false);
+									PlayNewAnimation("Slide_Flat_Forward",false);
 								}
 								keepBackAnim = false;
 							}
@@ -884,11 +884,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									PlayNewAnimation("Slide_0_Bac_Stuff",true);
+									PlayNewAnimation("Slide_Flat_Backward_Stuffed",true);
 								}
 								else
 								{
-									PlayNewAnimation("Slide_0_Bac",false);
+									PlayNewAnimation("Slide_Flat_Backward",false);
 								}
 								keepBackAnim = true;
 							}
@@ -900,11 +900,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									PlayNewAnimation("Slide_0_For_Stuff",true);
+									PlayNewAnimation("Slide_Flat_Forward_Stuffed",true);
 								}
 								else
 								{
-									PlayNewAnimation("Slide_0_For",false);
+									PlayNewAnimation("Slide_Flat_Forward",false);
 								}
 								keepBackAnim = false;
 							}
@@ -912,11 +912,11 @@ public partial class Player : CharacterBody2D
 							{
 								if (stuff)
 								{
-									PlayNewAnimation("Slide_0_Bac_Stuff",true);
+									PlayNewAnimation("Slide_Flat_Backward_Stuffed",true);
 								}
 								else
 								{
-									PlayNewAnimation("Slide_0_Bac",false);
+									PlayNewAnimation("Slide_Flat_Backward",false);
 								}
 								keepBackAnim = true;
 							}
@@ -927,11 +927,11 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slope_45_FU_Stuff",true);
+							PlayNewAnimation("Slope_Steep_Forward_Up_Stuffed",true);
 						}
 						else
 						{
-							PlayNewAnimation("Slope_45_FU",false);
+							PlayNewAnimation("Slope_Steep_Forward_Up",false);
 						}
 						if (sprite.FlipH)
 						{
@@ -975,7 +975,7 @@ public partial class Player : CharacterBody2D
 
 				isSliding = false;
 				keepMomentum = false;
-				canGroundPound = true;
+				canGround_Pound = true;
 				GetNode<CollisionShape2D>("PlayerCollider").Scale = new Vector2(1.5f, 1f);
 			}
 		}
@@ -1420,9 +1420,9 @@ public partial class Player : CharacterBody2D
 			}
 		}
 
-		if(turnaround && animationPlayer.CurrentAnimation != "TurnAround")
+		if(turnaround && animationPlayer.CurrentAnimation != "Turn_Around")
 		{
-			PlayNewAnimation("TurnAround",false);
+			PlayNewAnimation("Turn_Around",false);
 		}
 
 
@@ -1449,7 +1449,7 @@ public partial class Player : CharacterBody2D
 
 				if (groundPoundEnemyHit && direction.X == 0 && !isSliding && !sitting)
 				{
-					PlayNewAnimation("GroundPoundEnd_EnemyHit",false);
+					PlayNewAnimation("Ground_Pound_Land_Giggle",false);
 				}
 
 				if(velocity.Y == 0 && !onLadderEnd && !turnaround)
@@ -1463,21 +1463,21 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slide_Flat_Back_Stop_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Backward_Idle_Stuffed",false);
 						}
 						else
 						{
-							PlayNewAnimation("Slide_Flat_Back_Stop",false);
+							PlayNewAnimation("Slide_Flat_Backward_Idle",false);
 						}
 					}else if (slidingAnim)
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Slide_Flat_Stop_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Forward_Idle_Stuffed",false);
 						}
 						else
 						{
-							PlayNewAnimation("Slide_Flat_Stop",false);
+							PlayNewAnimation("Slide_Flat_Forward_Idle",false);
 						}
 					}
 					else if (groundPoundEnd)
@@ -1486,11 +1486,11 @@ public partial class Player : CharacterBody2D
 						{
 							if (stuff)
 							{
-								PlayNewAnimation("GroundPoundHighEnd_Stuff", false);
+								PlayNewAnimation("Ground_Pound_Stuffed_Meteor_Land", false);
 							}
 							else
 							{
-								PlayNewAnimation("GroundPoundHighEnd", false);
+								PlayNewAnimation("Ground_Pound_Meteor_Land", false);
 							}
 							groundPoundhigh = false;
 						}
@@ -1498,11 +1498,11 @@ public partial class Player : CharacterBody2D
 						{
 							if (stuff)
 							{
-								PlayNewAnimation("GroundPoundEnd_Stuff", false);
+								PlayNewAnimation("Ground_Pound_Stuffed_Land", false);
 							}
 							else
 							{
-								PlayNewAnimation("GroundPoundEnd", false);
+								PlayNewAnimation("Ground_Pound_Land", false);
 							}
 						}
 					}
@@ -1512,14 +1512,14 @@ public partial class Player : CharacterBody2D
 						{
 							if (onLadder)
 							{
-								if(animationPlayer.CurrentAnimation != "Ladder_End_Stuff_Idle")
+								if(animationPlayer.CurrentAnimation != "Ladder_End_Stuffed_Idle")
 								{
-									PlayNewAnimation("Ladder_End_Stuff", false);
+									PlayNewAnimation("Ladder_End_Stuffed", false);
 								}
 							}
 							else
 							{
-								PlayNewAnimation("Sit_Stuff", false);
+								PlayNewAnimation("Sit_Stuffed", false);
 							}
 						}
 						else if (!stuff)
@@ -1559,7 +1559,7 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Walk_Stuff",true);
+						PlayNewAnimation("Walk_Stuffed",true);
 					}
 					else
 					{
@@ -1569,11 +1569,11 @@ public partial class Player : CharacterBody2D
 				{
 					PlayNewAnimation("Run",true);
 				}
-				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "pattycake_hide")
+				else if (direction.X == 0 && !turnaround && animationPlayer.CurrentAnimation != "Pattycake_Hide")
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Stuff_Idle",true);
+						PlayNewAnimation("Idle_Stuffed",true);
 					}
 					else
 					{
@@ -1588,7 +1588,7 @@ public partial class Player : CharacterBody2D
 				{
 					if (stuff)
 					{
-						PlayNewAnimation("Jump_Stuff",false);
+						PlayNewAnimation("Jump_Stuffed",false);
 					}
 					else
 					{
@@ -1611,22 +1611,22 @@ public partial class Player : CharacterBody2D
 					{
 						if(velocity.Y < 0)
 						{
-							PlayNewAnimation("Slide_Flat_Back_Jump_Stuff",false);
+							PlayNewAnimation("Slide_Flat_Backward_Jump_Stuffed",false);
 						}
 						else
 						{
-							PlayNewAnimation("Fall_Back_Stuff",false);
+							PlayNewAnimation("Fall_Backward_Stuffed",false);
 						}
 					}
 					else
 					{
 						if (velocity.Y < 0)
 						{
-							PlayNewAnimation("Slide_Flat_Back_Jump",false);
+							PlayNewAnimation("Slide_Flat_Backward_Jump",false);
 						}
 						else
 						{
-							PlayNewAnimation("Fall_Back",false);
+							PlayNewAnimation("Fall_Backward",false);
 						}
 					}
 				}
@@ -1638,18 +1638,18 @@ public partial class Player : CharacterBody2D
 						{
 							if (velocity.Y < 0)
 							{
-								PlayNewAnimation("Slide_Flat_Jump_Stuff",false);
+								PlayNewAnimation("Slide_Flat_Forward_Jump_Stuffed",false);
 							}
 							else
 							{
-								PlayNewAnimation("Fall_Stuff",false);
+								PlayNewAnimation("Fall_Stuffed",false);
 							}
 						}
 						else
 						{
 							if (velocity.Y < 0)
 							{
-								PlayNewAnimation("Slide_Flat_Jump",false);
+								PlayNewAnimation("Slide_Flat_Forward_Jump",false);
 							}
 							else
 							{
@@ -1668,7 +1668,7 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Ladder_Up_Stuff",true);
+							PlayNewAnimation("Ladder_Up_Stuffed",true);
 						}
 						else
 						{
@@ -1679,9 +1679,9 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuff")
+							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuffed")
 							{
-								PlayNewAnimation("Ladder_Down_Stuff_Start", true);
+								PlayNewAnimation("Ladder_Down_Stuffed_Start", true);
 							}
 						}
 						else
@@ -1691,14 +1691,14 @@ public partial class Player : CharacterBody2D
 					}
 					else if(velocity.Y == 0)
 					{
-						if(animationPlayer.CurrentAnimation == "Ladder_Down_Stuff")
+						if(animationPlayer.CurrentAnimation == "Ladder_Down_Stuffed")
 						{
-							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle")
+							if(animationPlayer.CurrentAnimation != "Ladder_Down_Stuffed_Idle")
 							{
-								PlayNewAnimation("Ladder_Down_Stuff_Stop", false);
+								PlayNewAnimation("Ladder_Down_Stuffed_Stop", false);
 							}
 						}
-						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Stop"&& animationPlayer.CurrentAnimation != "Ladder_Down_Stuff_Start")
+						if (animationPlayer.CurrentAnimation != "Ladder_Down_Stuffed_Idle" && animationPlayer.CurrentAnimation != "Ladder_Down_Stuffed_Stop"&& animationPlayer.CurrentAnimation != "Ladder_Down_Stuffed_Start")
 						{
 							animationPlayer.SpeedScale = 0;
 						}
@@ -1713,7 +1713,7 @@ public partial class Player : CharacterBody2D
 						{
 							if (stuff)
 							{
-								PlayNewAnimation("Fall_Stuff",false);
+								PlayNewAnimation("Fall_Stuffed",false);
 							}
 							else
 							{
@@ -1725,7 +1725,7 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							PlayNewAnimation("Jump_Stuff",false);
+							PlayNewAnimation("Jump_Stuffed",false);
 						}
 						else
 						{
@@ -1752,11 +1752,11 @@ public partial class Player : CharacterBody2D
 
 			if (direction.X != 0)
 			{
-				PlayNewAnimation("PattyWalk",true);
+				PlayNewAnimation("Pattycake_Walk",true);
 			}
 			else if (direction.X == 0)
 			{
-				PlayNewAnimation("PattyIdle",true);
+				PlayNewAnimation("Pattycake_Idle",true);
 			}
 		}
 
