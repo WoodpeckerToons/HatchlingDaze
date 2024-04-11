@@ -614,7 +614,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.04),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": ["Ladder_Down_Stuff", true],
+"args": ["Ladder_Down_Stuffed", true],
 "method": &"PlayNewAnimation"
 }]
 }
