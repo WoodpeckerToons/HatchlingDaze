@@ -4,8 +4,6 @@ using System;
 public partial class NewPattyCakeSpringBoard : RigidBody2D
 {
 	[Export]
-	float gravity = 250f;
-	[Export]
 	Sprite2D pattyCakeSprite;
 	[Export]
 	Sprite2D pattyCakeTailSprite;
@@ -22,7 +20,6 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 	[Export]
 	private AudioStreamPlayer audioPlayer;
 
-	Vector2 velocity;
 	CharacterBody2D player;
 	bool playerOnHead;
 	bool playerGroundPound;
@@ -33,6 +30,15 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		if (disapear) return;
+
+		if (Position.DistanceTo(player.Position) < 110 && Input.IsActionPressed("Pickup") && !playerOnHead && !playerGroundPound)
+		{
+            playerAnim.Play("Ride");
+        }
+		else if (Input.IsActionJustReleased("Pickup") && !playerOnHead && !playerGroundPound)
+		{
+            playerAnim.Play("Idle");
+        }
 
 		if(LinearVelocity.Y > 0)
 		{
