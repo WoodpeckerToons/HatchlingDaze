@@ -36,7 +36,8 @@ public partial class Player : CharacterBody2D
 	[Export] public float enemyJumpHigh = -350;
 	[Export] public float enemyJumpLow = -270f;
 	[Export] public float ladderDownModifier;
-	[Export] public float ladderStuffDownModifier;
+	[Export] public float ladderUpModifierStuff = 1;
+	[Export] public float ladderUpModifier = 1;
 
 	AudioStreamPlayer audioPlayer;
 
@@ -1356,7 +1357,7 @@ public partial class Player : CharacterBody2D
 		{
 			if (stuff)
 			{
-				velocity.Y = direction.Y * (maxSpeed * ladderStuffDownModifier);
+				velocity.Y = direction.Y * (maxSpeed * ladderDownModifier);
 			}
 			else
 			{
@@ -1367,11 +1368,11 @@ public partial class Player : CharacterBody2D
 		{
 			if (stuff)
 			{
-				velocity.Y = direction.Y * (maxSpeed / 1.2f);
+				velocity.Y = direction.Y * (maxSpeed * ladderUpModifierStuff);
 			}
 			else
 			{
-				velocity.Y = direction.Y * (maxSpeed / 2f);
+				velocity.Y = direction.Y * (maxSpeed * ladderUpModifier);
 			}
 		}
 		else
