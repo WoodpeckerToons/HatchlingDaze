@@ -730,6 +730,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_fq3ar"]
 resource_name = "Ladder_Top_Down"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -745,6 +746,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_pi4hy"]
 resource_name = "Ladder_Top_Down_Stuffed"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -760,6 +762,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_eq1jb"]
 resource_name = "Ladder_Top_Up"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -775,6 +778,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_uxxik"]
 resource_name = "Ladder_Top_Up_Stuffed"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -823,6 +827,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_kgm54"]
 resource_name = "Mount"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
