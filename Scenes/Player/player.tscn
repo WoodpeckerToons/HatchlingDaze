@@ -358,7 +358,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [168, 169, 170, 169, 170]
+"values": [168, 169, 170, 171, 172]
 }
 
 [sub_resource type="Animation" id="Animation_2sbqj"]
@@ -407,7 +407,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [175, 176, 177, 176, 177]
+"values": [175, 176, 177, 178, 179]
 }
 
 [sub_resource type="Animation" id="Animation_epxam"]
@@ -706,7 +706,7 @@ tracks/1/keys = {
 "args": [],
 "method": &"DustParticules"
 }, {
-"args": ["Ladder_End_Stuff_Idle", false],
+"args": ["Ladder_End_Stuffed_Idle", false],
 "method": &"PlayNewAnimation"
 }]
 }
@@ -726,6 +726,66 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [256, 257, 258, 259, 260, 257, 258, 259, 260, 257, 258, 259, 260]
+}
+
+[sub_resource type="Animation" id="Animation_fq3ar"]
+resource_name = "Ladder_Top_Down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [96, 95]
+}
+
+[sub_resource type="Animation" id="Animation_pi4hy"]
+resource_name = "Ladder_Top_Down_Stuffed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [240, 239]
+}
+
+[sub_resource type="Animation" id="Animation_eq1jb"]
+resource_name = "Ladder_Top_Up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [95, 96]
+}
+
+[sub_resource type="Animation" id="Animation_uxxik"]
+resource_name = "Ladder_Top_Up_Stuffed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [239, 240]
 }
 
 [sub_resource type="Animation" id="Animation_r57bv"]
@@ -1529,66 +1589,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158]
-}
-
-[sub_resource type="Animation" id="Animation_fq3ar"]
-resource_name = "Ladder_Top_Down"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [96, 95]
-}
-
-[sub_resource type="Animation" id="Animation_pi4hy"]
-resource_name = "Ladder_Top_Down_Stuffed"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [240, 239]
-}
-
-[sub_resource type="Animation" id="Animation_eq1jb"]
-resource_name = "Ladder_Top_Up"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [95, 96]
-}
-
-[sub_resource type="Animation" id="Animation_uxxik"]
-resource_name = "Ladder_Top_Up_Stuffed"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [239, 240]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aosmg"]
