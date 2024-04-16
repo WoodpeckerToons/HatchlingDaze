@@ -3,14 +3,16 @@ using System;
 
 public partial class LadderEnd : StaticBody2D
 {
-    [Export] Node player;
+    [Export] CharacterBody2D player;
     float posCorrectionX;
+    float posCorrectionY;
 
     public override void _Ready()
     {
         player = null;
         Vector2 tilepos = GetTree().CurrentScene.GetNode<TileMap>("Ladder").LocalToMap(Position) * GetTree().CurrentScene.GetNode<TileMap>("Ladder").TileSet.TileSize;
         posCorrectionX = tilepos.X + 16;
+        posCorrectionY = tilepos.Y - 11;
     }
 
     public override void _PhysicsProcess(Double delta)
@@ -23,10 +25,34 @@ public partial class LadderEnd : StaticBody2D
 
         if (Input.IsActionPressed("Down") && player.GetNode<CharacterBody2D>(".").IsOnFloor() && !(bool)player.Get("isSliding") && !(bool)player.Get("sitting"))
         {
+            if ((bool)player.Get("stuff"))
+            {
+                player.Call("PlayNewAnimation", "Ladder_Top_Down_Stuffed", false);
+            }
+            else
+            {
+                player.Call("PlayNewAnimation", "Ladder_Top_Down", false);
+            }
             player.Set("ladderPosX", posCorrectionX);
-            player.GetNode<CharacterBody2D>(".").Position = new Vector2(posCorrectionX, player.GetNode<CharacterBody2D>(".").Position.Y);
-            player.GetNode<CharacterBody2D>(".").GetNode<CharacterBody2D>(".").CollisionMask = 4;
+
+            player.Position = new Vector2(posCorrectionX, posCorrectionY);
+            player.CollisionMask = 4;
             player.Set("onLadder", true);
+        }
+
+        if(Input.IsActionPressed("Up") && (bool)player.Get("onLadder"))
+        {
+            if ((bool)player.Get("stuff"))
+            {
+                player.Call("PlayNewAnimation", "Ladder_Top_Up_Stuffed", false);
+            }
+            else
+            {
+                player.Call("PlayNewAnimation", "Ladder_Top_Up", false);
+            }
+            player.Position = new Vector2(player.Position.X, posCorrectionY - 2);
+            player.Set("onLadder", false);
+            player.GetNode<CharacterBody2D>(".").CollisionMask = 1;
         }
     }
 
@@ -34,17 +60,17 @@ public partial class LadderEnd : StaticBody2D
 
     private void _on_Area2D_body_entered(Node other)
     {
-        if(other.Name != "Player")
+        if(other.Name != "LadderCheck")
         {
             return;
         }
-        player = other;
+        player = other.GetParent().GetNode<CharacterBody2D>(".");
         player.Set("onLadderEnd", true);
     }
 
     private void _on_Area2D_body_exited(Node other)
     {
-        player.GetNode<CharacterBody2D>(".").GetNode<CharacterBody2D>(".").CollisionMask = 1;
+        player.GetNode<CharacterBody2D>(".").CollisionMask = 1;
         player.Set("onLadderEnd", false);
         player = null;
     }
