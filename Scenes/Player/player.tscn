@@ -358,7 +358,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [168, 169, 170, 169, 170]
+"values": [168, 169, 170, 171, 172]
 }
 
 [sub_resource type="Animation" id="Animation_2sbqj"]
@@ -407,7 +407,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.04, 0.1, 0.6, 0.74),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [175, 176, 177, 176, 177]
+"values": [175, 176, 177, 178, 179]
 }
 
 [sub_resource type="Animation" id="Animation_epxam"]
@@ -706,7 +706,7 @@ tracks/1/keys = {
 "args": [],
 "method": &"DustParticules"
 }, {
-"args": ["Ladder_End_Stuff_Idle", false],
+"args": ["Ladder_End_Stuffed_Idle", false],
 "method": &"PlayNewAnimation"
 }]
 }
@@ -855,6 +855,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_kgm54"]
 resource_name = "Mount"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
