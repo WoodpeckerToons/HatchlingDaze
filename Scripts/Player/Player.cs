@@ -1050,7 +1050,7 @@ public partial class Player : CharacterBody2D
 			direction.X = 0;
 			velocity.X = velocity.X * 0.25f;
 			Velocity = velocity;
-			if (!isSliding && !sitting)
+			if (!sitting && (animationPlayer.CurrentAnimation != "Ladder_Top_Down" || animationPlayer.CurrentAnimation != "Ladder_Top_Down_Stuffed"))
 			{
 				if (onLadder)
 				{
@@ -1829,7 +1829,7 @@ public partial class Player : CharacterBody2D
 	{
 		velocity = Vector2.Zero;
 		Velocity = velocity;
-		Position = new Vector2(Position.X, Position.Y - 22f);
+		Position = new Vector2(Position.X, Position.Y - 22.05f);
 		MoveAndSlide();
 	}
 
