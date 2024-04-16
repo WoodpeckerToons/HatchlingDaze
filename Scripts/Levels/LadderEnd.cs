@@ -50,7 +50,7 @@ public partial class LadderEnd : StaticBody2D
             {
                 player.Call("PlayNewAnimation", "Ladder_Top_Up", false);
             }
-            player.Position = new Vector2(player.Position.X, posCorrectionY - 2);
+            player.Position = new Vector2(player.Position.X, posCorrectionY + 10);
             player.Set("onLadder", false);
             player.GetNode<CharacterBody2D>(".").CollisionMask = 1;
         }
