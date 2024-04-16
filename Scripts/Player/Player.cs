@@ -1829,7 +1829,7 @@ public partial class Player : CharacterBody2D
 	{
 		velocity = Vector2.Zero;
 		Velocity = velocity;
-		Position = new Vector2(Position.X, Position.Y - 22.5f);
+		Position = new Vector2(Position.X, Position.Y - 22f);
 		MoveAndSlide();
 	}
 

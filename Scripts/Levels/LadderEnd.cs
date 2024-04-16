@@ -35,7 +35,7 @@ public partial class LadderEnd : StaticBody2D
             }
             player.Set("ladderPosX", posCorrectionX);
 
-            player.Position = new Vector2(posCorrectionX, posCorrectionY);
+            player.Position = new Vector2(posCorrectionX, posCorrectionY + 10);
             player.CollisionMask = 4;
             player.Set("onLadder", true);
         }
