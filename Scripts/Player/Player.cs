@@ -197,12 +197,12 @@ public partial class Player : CharacterBody2D
 
 		if (onCompanion) return;
 
-        if(animationPlayer.CurrentAnimation == "Ladder_Top_Up" || animationPlayer.CurrentAnimation == "Ladder_Top_Up_Stuffed")
+		if(animationPlayer.CurrentAnimation == "Ladder_Top_Up" || animationPlayer.CurrentAnimation == "Ladder_Top_Up_Stuffed")
 		{
 			return;
 		}
 
-        isPlayerFalling();
+		isPlayerFalling();
 
 		if (IsOnFloor())
 		{
@@ -1319,7 +1319,7 @@ public partial class Player : CharacterBody2D
 
 	private void LadderMovment()
 	{
-        if (!onLadder || groundPound || keepMomentum && !onLadderEnd || isSliding || sitting && !onLadderEnd)
+		if (!onLadder || groundPound || keepMomentum && !onLadderEnd || isSliding || sitting && !onLadderEnd)
 		{
 			return;
 		}
@@ -1357,9 +1357,9 @@ public partial class Player : CharacterBody2D
 			gravityModifier = 1f;
 		}
 
-        bool stopAnim = animationPlayer.CurrentAnimation == "Ladder_Top_Down" || animationPlayer.CurrentAnimation == "Ladder_Top_Down_Stuffed";
+		bool stopAnim = animationPlayer.CurrentAnimation == "Ladder_Top_Down" || animationPlayer.CurrentAnimation == "Ladder_Top_Down_Stuffed";
 
-        if (direction.Y > 0 && !stopAnim)
+		if (direction.Y > 0 && !stopAnim)
 		{
 			if (stuff)
 			{
@@ -1412,11 +1412,11 @@ public partial class Player : CharacterBody2D
 			animationPlayer.SpeedScale = 1;
 		}
 
-        bool stopAnim = animationPlayer.CurrentAnimation == "Ladder_Top_Down" || animationPlayer.CurrentAnimation == "Ladder_Top_Down_Stuffed";
+		bool stopAnim = animationPlayer.CurrentAnimation == "Ladder_Top_Down" || animationPlayer.CurrentAnimation == "Ladder_Top_Down_Stuffed";
 
-        if (stopAnim) return;
+		if (stopAnim) return;
 
-        if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
+		if (GetNode<AudioStreamPlayer>("SlideAudioPlayer").Playing)
 		{
 			GetNode<AudioStreamPlayer>("SlideAudioPlayer").Stop();
 		}
@@ -1675,7 +1675,7 @@ public partial class Player : CharacterBody2D
 			}
 			else
 			{
-                if (ladderClimb)
+				if (ladderClimb)
 				{
 					if (velocity.Y < 0)
 					{
@@ -1825,15 +1825,15 @@ public partial class Player : CharacterBody2D
 		gravityModifier = 1;
 	}
 
-    public void LadderUpEnd()
-    {
-        velocity = Vector2.Zero;
-        Velocity = velocity;
-        Position = new Vector2(Position.X, Position.Y - 11);
-        MoveAndSlide();
-    }
+	public void LadderUpEnd()
+	{
+		velocity = Vector2.Zero;
+		Velocity = velocity;
+		Position = new Vector2(Position.X, Position.Y - 11);
+		MoveAndSlide();
+	}
 
-    private void GroundPound()
+	private void GroundPound()
 	{
 		keepBackAnim = false;
 		velocity.X = 0;
