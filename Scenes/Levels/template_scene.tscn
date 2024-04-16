@@ -106,6 +106,7 @@ JumpVelocity = -400.0
 doubleJumpVelocity = -340.0
 enemyJumpHigh = -420.0
 enemyJumpLow = -280.0
+ladderUpModifierStuff = 1.0
 ladderUpModifier = 1.0
 
 [node name="LevelTiles" type="TileMap" parent="."]
