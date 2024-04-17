@@ -8,7 +8,7 @@ public partial class DustParticule : Node2D
 	Vector2 playerpos; 
 	public override void _Ready()
 	{
-		player = GetTree().Root.GetChild(0).GetNode<CharacterBody2D>("Player");
+		player = GetParent().GetNode<CharacterBody2D>("Player");
 		playerpos = player.Position;
 		playerpos.Y += 16;
 

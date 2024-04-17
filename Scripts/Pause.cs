@@ -44,7 +44,7 @@ public partial class Pause : CanvasLayer
 	{
 		if (cheatIndex == cheat.Length)
 		{
-			GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("cheatyertle", true);
+			GetParent().GetNode<CharacterBody2D>("Player").Set("cheatyertle", true);
 			cheatIndex = 0;
 			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = cheatConfirm;
 			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
@@ -189,15 +189,15 @@ public partial class Pause : CanvasLayer
 			}
 			if (Input.IsActionJustPressed(INPUT_DEBUG3))
 			{
-				if ((bool)GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Get("debugTest"))
+				if ((bool)GetParent().GetNode<CharacterBody2D>("Player").Get("debugTest"))
 				{
-					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", false);
+                    GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+                    GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", false);
 				}
 				else
 				{
-					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-					GetTree().CurrentScene.GetNode<CharacterBody2D>("Player").Set("debugTest", true);
+                    GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+                    GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", true);
 				}
 			}
 		}
@@ -206,7 +206,7 @@ public partial class Pause : CanvasLayer
 
 	public override void _Input(InputEvent @event)
 	{
-		if (@event.IsPressed() && isPause)
+        if (@event.IsPressed() && isPause)
 		{
 			if (cheat[cheatIndex] == @event.AsText())
 			{
@@ -248,6 +248,11 @@ public partial class Pause : CanvasLayer
 
 	public void QuitButton()
 	{
-		GetTree().Quit();
-	}
+		isPause = false;
+        foreach (Node level in GetTree().CurrentScene.GetNode<Node>("Level").GetChildren())
+        {
+            GetTree().CurrentScene.GetNode<Node>("Level").RemoveChild(level);
+            level.QueueFree();
+        }
+    }
 }

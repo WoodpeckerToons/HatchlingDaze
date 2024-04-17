@@ -1,0 +1,166 @@
+[gd_scene load_steps=6 format=3 uid="uid://cabqf24unhmot"]
+
+[ext_resource type="Script" path="res://Scenes/MainMenu/MainMenu.cs" id="1_vnfob"]
+[ext_resource type="PackedScene" uid="uid://cexb5lvokbooj" path="res://Scenes/Levels/test_level.tscn" id="2_gxll4"]
+[ext_resource type="PackedScene" uid="uid://d0q5nv6kteejk" path="res://Scenes/Levels/template_scene.tscn" id="3_3vgl6"]
+[ext_resource type="PackedScene" uid="uid://6tp67gvcm4y4" path="res://Scenes/Levels/test_tower.tscn" id="4_goa6s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3gcuf"]
+font_size = 42
+
+[node name="MainMenu" type="Node" node_paths=PackedStringArray("allUI", "mainMenuUI", "loadGameUI", "levelSelectUI", "optionsUI", "levelContainer")]
+script = ExtResource("1_vnfob")
+allUI = NodePath("UI")
+mainMenuUI = NodePath("UI/MainMenuVBox")
+loadGameUI = NodePath("UI/LoadGameUI")
+levelSelectUI = NodePath("UI/LevelSelectUI")
+optionsUI = NodePath("UI/OptionsUI")
+levelContainer = NodePath("Level")
+testLevel = ExtResource("2_gxll4")
+templateLevel = ExtResource("3_3vgl6")
+testTower = ExtResource("4_goa6s")
+
+[node name="Level" type="Node" parent="."]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuVBox" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -85.5
+offset_right = 49.5
+offset_bottom = 85.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="NewGameButton" type="Button" parent="UI/MainMenuVBox"]
+layout_mode = 2
+disabled = true
+action_mode = 0
+text = "New Game
+"
+
+[node name="LoadGameButton" type="Button" parent="UI/MainMenuVBox"]
+layout_mode = 2
+disabled = true
+action_mode = 0
+text = "Load Game
+"
+
+[node name="LevelSelectButton" type="Button" parent="UI/MainMenuVBox"]
+layout_mode = 2
+action_mode = 0
+text = "Level Select"
+
+[node name="OptionsButton" type="Button" parent="UI/MainMenuVBox"]
+layout_mode = 2
+disabled = true
+action_mode = 0
+text = "Options"
+
+[node name="QuitGameButton" type="Button" parent="UI/MainMenuVBox"]
+layout_mode = 2
+action_mode = 0
+text = "Quit 
+"
+
+[node name="LoadGameUI" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LevelSelectUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="UI/LevelSelectUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Level Select"
+label_settings = SubResource("LabelSettings_3gcuf")
+
+[node name="GridContainer" type="GridContainer" parent="UI/LevelSelectUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.5
+offset_top = -15.5
+offset_right = 162.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="TestLevelButton" type="Button" parent="UI/LevelSelectUI/GridContainer"]
+layout_mode = 2
+text = "Test_Level"
+
+[node name="TemplateSceneButton" type="Button" parent="UI/LevelSelectUI/GridContainer"]
+layout_mode = 2
+text = "Template_Scene"
+
+[node name="TestTowerButton" type="Button" parent="UI/LevelSelectUI/GridContainer"]
+layout_mode = 2
+text = "Test_Tower"
+
+[node name="BackButton" type="Button" parent="UI/LevelSelectUI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = -78.0
+offset_right = 90.0
+offset_bottom = -47.0
+grow_vertical = 0
+text = "Back"
+
+[node name="OptionsUI" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="UI/MainMenuVBox/NewGameButton" to="." method="NewGameButton"]
+[connection signal="pressed" from="UI/MainMenuVBox/LoadGameButton" to="." method="LoadGameButton"]
+[connection signal="pressed" from="UI/MainMenuVBox/LevelSelectButton" to="." method="LevelSelectButton"]
+[connection signal="pressed" from="UI/MainMenuVBox/OptionsButton" to="." method="OptionsButton"]
+[connection signal="pressed" from="UI/MainMenuVBox/QuitGameButton" to="." method="QuitButton"]
+[connection signal="pressed" from="UI/LevelSelectUI/GridContainer/TestLevelButton" to="." method="_on_test_level_button_pressed"]
+[connection signal="pressed" from="UI/LevelSelectUI/GridContainer/TemplateSceneButton" to="." method="_on_template_scene_button_pressed"]
+[connection signal="pressed" from="UI/LevelSelectUI/GridContainer/TestTowerButton" to="." method="_on_test_tower_button_pressed"]
+[connection signal="pressed" from="UI/LevelSelectUI/BackButton" to="." method="BackButton"]

@@ -10,7 +10,7 @@ public partial class LadderEnd : StaticBody2D
     public override void _Ready()
     {
         player = null;
-        Vector2 tilepos = GetTree().CurrentScene.GetNode<TileMap>("Ladder").LocalToMap(Position) * GetTree().CurrentScene.GetNode<TileMap>("Ladder").TileSet.TileSize;
+        Vector2 tilepos = GetParent().GetNode<TileMap>("Ladder").LocalToMap(Position) * GetParent().GetNode<TileMap>("Ladder").TileSet.TileSize;
         posCorrectionX = tilepos.X + 16;
         posCorrectionY = tilepos.Y - 11;
     }

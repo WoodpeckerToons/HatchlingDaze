@@ -1866,13 +1866,13 @@ public partial class Player : CharacterBody2D
 		{
 			PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticule.tscn");
 			Node newDustParticules = (Node)dustParticules.Instantiate();
-			GetTree().Root.GetChild(0).AddChild(newDustParticules);
+            GetParent().AddChild(newDustParticules);
 		}
 		else
 		{
 			PackedScene dustParticules = ResourceLoader.Load<PackedScene>("res://Scenes/Particles/DustParticuleLadder.tscn");
 			Node newDustParticules = (Node)dustParticules.Instantiate();
-			GetTree().Root.GetChild(0).AddChild(newDustParticules);
+            GetParent().AddChild(newDustParticules);
 		}
 
 		if (groundPoundHit)
