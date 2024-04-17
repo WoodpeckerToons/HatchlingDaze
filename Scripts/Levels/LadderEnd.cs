@@ -23,8 +23,13 @@ public partial class LadderEnd : StaticBody2D
         }
 
 
-        if (Input.IsActionPressed("Down") && player.GetNode<CharacterBody2D>(".").IsOnFloor() && !(bool)player.Get("isSliding") && !(bool)player.Get("sitting"))
+        if (Input.IsActionPressed("Down") && player.IsOnFloor() && !(bool)player.Get("isSliding") && !(bool)player.Get("sitting"))
         {
+            if(player.GetNode<AnimationPlayer>("AnimationPlayer").CurrentAnimation == "Stuffing" || (bool)player.Get("pattyHolding"))
+            {
+                return;
+            }
+
             if ((bool)player.Get("stuff"))
             {
                 player.Call("PlayNewAnimation", "Ladder_Top_Down_Stuffed", false);
@@ -52,7 +57,7 @@ public partial class LadderEnd : StaticBody2D
             }
             player.Position = new Vector2(player.Position.X, posCorrectionY + 10);
             player.Set("onLadder", false);
-            player.GetNode<CharacterBody2D>(".").CollisionMask = 1;
+            player.CollisionMask = 1;
         }
     }
 
@@ -70,7 +75,7 @@ public partial class LadderEnd : StaticBody2D
 
     private void _on_Area2D_body_exited(Node other)
     {
-        player.GetNode<CharacterBody2D>(".").CollisionMask = 1;
+        player.CollisionMask = 1;
         player.Set("onLadderEnd", false);
         player = null;
     }
