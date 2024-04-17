@@ -249,11 +249,12 @@ public partial class Pause : CanvasLayer
 	public void QuitButton()
 	{
 		GetTree().CurrentScene.GetNode<Control>("UI").Show();
-		GetTree().Paused = false;
+        GetTree().CurrentScene.GetNode<Control>("UI/MainMenuVBox/NewGameButton").GrabFocus();
+        GetTree().Paused = false;
 		foreach (Node level in GetTree().CurrentScene.GetNode<Node>("Level").GetChildren())
 		{
 			GetTree().CurrentScene.GetNode<Node>("Level").RemoveChild(level);
 			level.QueueFree();
 		}
-	}
+    }
 }
