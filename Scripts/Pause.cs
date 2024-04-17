@@ -191,13 +191,13 @@ public partial class Pause : CanvasLayer
 			{
 				if ((bool)GetParent().GetNode<CharacterBody2D>("Player").Get("debugTest"))
 				{
-                    GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-                    GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", false);
+					GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+					GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", false);
 				}
 				else
 				{
-                    GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
-                    GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", true);
+					GetParent().GetNode<CharacterBody2D>("Player").Call("EnableDebugMod");
+					GetParent().GetNode<CharacterBody2D>("Player").Set("debugTest", true);
 				}
 			}
 		}
@@ -206,7 +206,7 @@ public partial class Pause : CanvasLayer
 
 	public override void _Input(InputEvent @event)
 	{
-        if (@event.IsPressed() && isPause)
+		if (@event.IsPressed() && isPause)
 		{
 			if (cheat[cheatIndex] == @event.AsText())
 			{
@@ -249,11 +249,11 @@ public partial class Pause : CanvasLayer
 	public void QuitButton()
 	{
 		GetTree().CurrentScene.GetNode<Control>("UI").Show();
-        GetTree().Paused = false;
-        foreach (Node level in GetTree().CurrentScene.GetNode<Node>("Level").GetChildren())
-        {
-            GetTree().CurrentScene.GetNode<Node>("Level").RemoveChild(level);
-            level.QueueFree();
-        }
-    }
+		GetTree().Paused = false;
+		foreach (Node level in GetTree().CurrentScene.GetNode<Node>("Level").GetChildren())
+		{
+			GetTree().CurrentScene.GetNode<Node>("Level").RemoveChild(level);
+			level.QueueFree();
+		}
+	}
 }

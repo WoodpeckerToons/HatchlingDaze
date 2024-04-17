@@ -3,90 +3,90 @@ using System;
 
 public partial class MainMenu : Node
 {
-    [Export]
-    Control allUI;
-    [Export]
-    Control mainMenuUI;
-    [Export]
-    Control loadGameUI;
-    [Export]
-    Control levelSelectUI;
-    [Export]
-    Control optionsUI;
+	[Export]
+	Control allUI;
+	[Export]
+	Control mainMenuUI;
+	[Export]
+	Control loadGameUI;
+	[Export]
+	Control levelSelectUI;
+	[Export]
+	Control optionsUI;
 
-    [Export]
-    Node levelContainer;
+	[Export]
+	Node levelContainer;
 
-    [Export]
-    PackedScene testLevel;
-    [Export]
-    PackedScene templateLevel;
-    [Export]
-    PackedScene testTower;
-
-
+	[Export]
+	PackedScene testLevel;
+	[Export]
+	PackedScene templateLevel;
+	[Export]
+	PackedScene testTower;
 
 
-    public void NewGameButton()
-    {
 
-    }
 
-    public void LoadGameButton()
-    {
+	public void NewGameButton()
+	{
 
-    }
+	}
 
-    public void LevelSelectButton()
-    {
-        mainMenuUI.Hide();
-        levelSelectUI.Show();
-    }
+	public void LoadGameButton()
+	{
 
-    public void OptionsButton()
-    {
+	}
 
-    }
+	public void LevelSelectButton()
+	{
+		mainMenuUI.Hide();
+		levelSelectUI.Show();
+	}
 
-    public void BackButton()
-    {
-        mainMenuUI.Show();
-        levelSelectUI.Hide();
-        loadGameUI.Hide();
-        optionsUI.Hide();
-    }
+	public void OptionsButton()
+	{
 
-    public void QuitButton()
-    {
-        GetTree().Quit();
-    }
+	}
 
-    private void LoadNewLevel(PackedScene scene)
-    {
-        foreach (Node level in levelContainer.GetChildren())
-        {
-            levelContainer.RemoveChild(level);
-            level.QueueFree();
-        }
-        var newLevel = scene.Instantiate();
-        levelContainer.AddChild(newLevel);
-        BackButton();
-        allUI.Hide();
-    }
+	public void BackButton()
+	{
+		mainMenuUI.Show();
+		levelSelectUI.Hide();
+		loadGameUI.Hide();
+		optionsUI.Hide();
+	}
 
-    public void _on_test_level_button_pressed()
-    {
-        LoadNewLevel(testLevel);
-    }
+	public void QuitButton()
+	{
+		GetTree().Quit();
+	}
 
-    public void _on_template_scene_button_pressed()
-    {
-        LoadNewLevel(templateLevel);
-    }
+	private void LoadNewLevel(PackedScene scene)
+	{
+		foreach (Node level in levelContainer.GetChildren())
+		{
+			levelContainer.RemoveChild(level);
+			level.QueueFree();
+		}
+		var newLevel = scene.Instantiate();
+		levelContainer.AddChild(newLevel);
+		BackButton();
+		allUI.Hide();
+	}
 
-    public void _on_test_tower_button_pressed()
-    {
-        LoadNewLevel(testTower);
-    }
+	public void _on_test_level_button_pressed()
+	{
+		LoadNewLevel(testLevel);
+	}
+
+	public void _on_template_scene_button_pressed()
+	{
+		LoadNewLevel(templateLevel);
+	}
+
+	public void _on_test_tower_button_pressed()
+	{
+		LoadNewLevel(testTower);
+	}
 
 }
