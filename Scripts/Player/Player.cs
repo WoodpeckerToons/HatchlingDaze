@@ -1955,7 +1955,7 @@ public partial class Player : CharacterBody2D
 	{
 		GD.Print($"You just picked up: {(string)weaponToPickUp.Get("weaponName")}");
 		equippedWeapon = (string)weaponToPickUp.Get("weaponName");
-		GetTree().CurrentScene.GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
+		GetParent().GetNode<Pause>("UI").Call("SetWeaponBox", equippedWeapon);
 		weaponToPickUp.QueueFree();
 		weaponToPickUp = null;
 	}
