@@ -120,18 +120,21 @@ text = "Quit"
 
 [node name="PauseImage" type="TextureRect" parent="Control/PauseMenu"]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -130.0
-offset_top = 188.0
-offset_right = 333.0
-offset_bottom = 339.0
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = -42.0
+offset_right = 449.0
+offset_bottom = 152.0
 grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(0.519999, 0.52)
 mouse_filter = 2
 texture = ExtResource("4_7nejr")
-stretch_mode = 2
+stretch_mode = 4
 
 [node name="Background1" type="TextureRect" parent="Control/PauseMenu"]
 layout_mode = 0
