@@ -165,7 +165,7 @@ public partial class Pause : CanvasLayer
 			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
 			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
 			isPause = !isPause;
-			GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+			GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
 			GetTree().Paused = isPause;
 			GetNode<Button>("Control/PauseMenu/ResumeButton").GrabFocus();
 		}
@@ -174,9 +174,9 @@ public partial class Pause : CanvasLayer
 		{
 			if (Input.IsActionJustPressed(INPUT_DEBUG1))
 			{
-				GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible;
+				GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = !GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible;
 			}
-			else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible)
+			else if (Input.IsActionJustPressed(INPUT_DEBUG2) && !GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible)
 			{
 				GetNode<AnimationPlayer>("AnimationPlayer").Play("DebugFrame");
 			}
@@ -237,7 +237,7 @@ public partial class Pause : CanvasLayer
 		GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
 		GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
 		isPause = !isPause;
-		GetNode<Control>("Control").GetNode<ColorRect>("PauseMenu").Visible = isPause;
+		GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
 		GetTree().Paused = isPause;
 	}
 
