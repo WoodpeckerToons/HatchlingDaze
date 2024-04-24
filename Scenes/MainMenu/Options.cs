@@ -11,9 +11,11 @@ public partial class Options : Control
     HSlider volumeSlider;
     [Export]
     Vector2[] resolutions;
+    bool shouldSetValue;
 
     public void SetNewValueAllOnUI()
     {
+        shouldSetValue = false;
         for (int i = 0; i < resolutions.Length; i++)
         {
             if(DisplayServer.WindowGetSize()== resolutions[i])
@@ -26,36 +28,52 @@ public partial class Options : Control
         if(DisplayServer.WindowGetMode() == DisplayServer.WindowMode.ExclusiveFullscreen)
         {
             fullscreenButton.ButtonPressed = true;
+            resolutionButton.Selected = 2;
+            resolutionButton.Disabled = true;
         }
         else
         {
             fullscreenButton.ButtonPressed = false;
+            resolutionButton.Disabled = false;
         }
 
         volumeSlider.Value = Mathf.DbToLinear(AudioServer.GetBusVolumeDb(0));
-
+        shouldSetValue = true;
     }
 
     public void _on_resolution_option_button_item_selected(int index)
     {
-        DisplayServer.WindowSetSize((Vector2I)resolutions[index]);
+        if (shouldSetValue)
+        {
+            DisplayServer.WindowSetSize((Vector2I)resolutions[index]);
+        }
     }
 
     public void _on_check_box_toggled(bool toggle)
     {
-        if (toggle)
+        if (shouldSetValue)
         {
-            DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
-        }
-        else
-        {
-            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+            if (toggle)
+            {
+                resolutionButton.Selected = 2;
+                DisplayServer.WindowSetSize((Vector2I)resolutions[2]);
+                DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+                resolutionButton.Disabled = true;
+            }
+            else
+            {
+                DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+                resolutionButton.Disabled = false;
+            }
         }
     }
 
     private void _on_h_slider_value_changed(float value)
     {
-        AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Master"), Mathf.LinearToDb(value));
-        GD.Print(AudioServer.GetBusVolumeDb(AudioServer.GetBusIndex("Master")));
+        if (shouldSetValue)
+        {
+            AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex("Master"), Mathf.LinearToDb(value));
+            GD.Print(AudioServer.GetBusVolumeDb(AudioServer.GetBusIndex("Master")));
+        }
     }
 }
