@@ -26,7 +26,7 @@ public partial class MainMenu : Node
 
     public override void _Ready()
     {
-		GetNode<Control>("UI/MainMenuVBox/NewGameButton").GrabFocus();
+		GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
     }
 
     public override void _Process(double delta)
@@ -59,8 +59,11 @@ public partial class MainMenu : Node
 
 	public void OptionsButton()
 	{
-
-	}
+        mainMenuUI.Hide();
+		optionsUI.Show();
+		optionsUI.Call("SetNewValueAllOnUI");
+		GetNode<Control>("UI/OptionsUI/FullScreenLabel/CheckBox").GrabFocus();
+    }
 
 	public void BackButton()
 	{
@@ -68,7 +71,7 @@ public partial class MainMenu : Node
 		levelSelectUI.Hide();
 		loadGameUI.Hide();
 		optionsUI.Hide();
-        GetNode<Control>("UI/MainMenuVBox/NewGameButton").GrabFocus();
+        GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
     }
 
 	public void QuitButton()
@@ -103,5 +106,7 @@ public partial class MainMenu : Node
 	{
 		LoadNewLevel(testTower);
 	}
+
+
 
 }

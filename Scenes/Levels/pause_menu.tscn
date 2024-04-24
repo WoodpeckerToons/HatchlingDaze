@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://i82gpl6100i7"]
+[gd_scene load_steps=9 format=3 uid="uid://i82gpl6100i7"]
 
 [ext_resource type="Script" path="res://Scripts/Pause.cs" id="1_jdcu6"]
 [ext_resource type="AudioStream" uid="uid://drykfqjptn5he" path="res://SoundEffects/pause.ogg" id="2_cks8p"]
 [ext_resource type="Texture2D" uid="uid://h00vam768x5w" path="res://Sprites/controller.png" id="3_1fui5"]
 [ext_resource type="AudioStream" uid="uid://d3wrpg1e0eq0x" path="res://SoundEffects/cheatconfirm.wav" id="3_3lp1k"]
 [ext_resource type="Texture2D" uid="uid://cxyy20nkgcj0x" path="res://Sprites/UI/Background/Pause_Image.png" id="5_5ld0p"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/Options.cs" id="5_oceuj"]
 
 [sub_resource type="Animation" id="Animation_ca6so"]
 resource_name = "DebugFrame"
@@ -31,7 +32,7 @@ _data = {
 "DebugFrame": SubResource("Animation_ca6so")
 }
 
-[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "bPressed", "xPressed", "yPressed", "selectPressed", "startPressed", "lShoulderPressed", "rShoulderPressed", "weaponBox")]
+[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("leftPressed", "upPressed", "rightPressed", "downPressed", "aPressed", "bPressed", "xPressed", "yPressed", "selectPressed", "startPressed", "lShoulderPressed", "rShoulderPressed", "weaponBox", "baseMenu", "optionMenu")]
 process_mode = 3
 layer = 99
 script = ExtResource("1_jdcu6")
@@ -51,6 +52,8 @@ lShoulderPressed = NodePath("ControllerSprite/LShoulder/LShoulder_Pressed")
 rShoulderPressed = NodePath("ControllerSprite/RShoulder/RShoulder_Pressed")
 weaponBox = NodePath("Control/TextureRect")
 cheat = PackedStringArray("Y", "E", "R", "T", "L", "E")
+baseMenu = NodePath("Control/PauseMenu/BaseMenu")
+optionMenu = NodePath("Control/PauseMenu/OptionsUI")
 
 [node name="Control" type="Control" parent="."]
 layout_direction = 1
@@ -70,53 +73,151 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ResumeButton" type="Button" parent="Control/PauseMenu"]
+[node name="BaseMenu" type="Control" parent="Control/PauseMenu"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ResumeButton" type="Button" parent="Control/PauseMenu/BaseMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = 75.0
-offset_right = 10.0
-offset_bottom = 106.0
+offset_left = 304.0
+offset_top = 279.0
+offset_right = 374.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
 action_mode = 0
 text = "Resume"
 
-[node name="OptionsButton" type="Button" parent="Control/PauseMenu"]
+[node name="OptionsButton" type="Button" parent="Control/PauseMenu/BaseMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = 123.0
-offset_right = 10.0
-offset_bottom = 154.0
+offset_left = 304.0
+offset_top = 327.0
+offset_right = 374.0
+offset_bottom = 358.0
 grow_horizontal = 2
 grow_vertical = 2
 action_mode = 0
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="Control/PauseMenu"]
+[node name="QuitButton" type="Button" parent="Control/PauseMenu/BaseMenu"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = 173.0
-offset_right = 10.0
-offset_bottom = 204.0
+offset_left = 304.0
+offset_top = 377.0
+offset_right = 374.0
+offset_bottom = 408.0
 grow_horizontal = 2
 grow_vertical = 2
 action_mode = 0
 text = "Quit"
+
+[node name="OptionsUI" type="Control" parent="Control/PauseMenu" node_paths=PackedStringArray("resolutionButton", "fullscreenButton", "volumeSlider")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_oceuj")
+resolutionButton = NodePath("ResolutionTitle/ResolutionOptionButton")
+fullscreenButton = NodePath("FullScreenLabel/CheckBox")
+volumeSlider = NodePath("VolumeLabel/HSlider")
+resolutions = PackedVector2Array(2304, 1344, 1536, 896, 768, 448)
+
+[node name="FullScreenLabel" type="Label" parent="Control/PauseMenu/OptionsUI"]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 299.0
+offset_right = 366.0
+offset_bottom = 322.0
+text = "FullScreen:"
+
+[node name="CheckBox" type="CheckBox" parent="Control/PauseMenu/OptionsUI/FullScreenLabel"]
+layout_mode = 0
+offset_left = 114.0
+offset_right = 138.0
+offset_bottom = 24.0
+
+[node name="ResolutionTitle" type="Label" parent="Control/PauseMenu/OptionsUI"]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 349.0
+offset_right = 366.0
+offset_bottom = 372.0
+text = "Resolution: "
+
+[node name="ResolutionOptionButton" type="OptionButton" parent="Control/PauseMenu/OptionsUI/ResolutionTitle"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 52.5
+offset_top = -12.5
+offset_right = 120.5
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+item_count = 3
+selected = 2
+popup/item_0/text = "x 3"
+popup/item_0/id = 0
+popup/item_1/text = "x 2"
+popup/item_1/id = 1
+popup/item_2/text = "x 1"
+popup/item_2/id = 2
+
+[node name="VolumeLabel" type="Label" parent="Control/PauseMenu/OptionsUI"]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 399.0
+offset_right = 366.0
+offset_bottom = 422.0
+text = "Sounds:"
+
+[node name="HSlider" type="HSlider" parent="Control/PauseMenu/OptionsUI/VolumeLabel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 74.0
+offset_top = -6.5
+offset_right = 83.0
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="BackButton" type="Button" parent="Control/PauseMenu/OptionsUI"]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 397.0
+offset_right = 207.0
+offset_bottom = 428.0
+action_mode = 0
+text = "Back"
 
 [node name="BackGroundImage" type="TextureRect" parent="Control/PauseMenu"]
 layout_mode = 1
@@ -289,6 +390,10 @@ texture = ExtResource("3_1fui5")
 region_enabled = true
 region_rect = Rect2(107, 99, 11, 10)
 
-[connection signal="pressed" from="Control/PauseMenu/ResumeButton" to="." method="ResumeButton"]
-[connection signal="pressed" from="Control/PauseMenu/OptionsButton" to="." method="OptionsButton"]
-[connection signal="pressed" from="Control/PauseMenu/QuitButton" to="." method="QuitButton"]
+[connection signal="pressed" from="Control/PauseMenu/BaseMenu/ResumeButton" to="." method="ResumeButton"]
+[connection signal="pressed" from="Control/PauseMenu/BaseMenu/OptionsButton" to="." method="OptionsButton"]
+[connection signal="pressed" from="Control/PauseMenu/BaseMenu/QuitButton" to="." method="QuitButton"]
+[connection signal="toggled" from="Control/PauseMenu/OptionsUI/FullScreenLabel/CheckBox" to="Control/PauseMenu/OptionsUI" method="_on_check_box_toggled"]
+[connection signal="item_selected" from="Control/PauseMenu/OptionsUI/ResolutionTitle/ResolutionOptionButton" to="Control/PauseMenu/OptionsUI" method="_on_resolution_option_button_item_selected"]
+[connection signal="value_changed" from="Control/PauseMenu/OptionsUI/VolumeLabel/HSlider" to="Control/PauseMenu/OptionsUI" method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="Control/PauseMenu/OptionsUI/BackButton" to="." method="BackButton"]
