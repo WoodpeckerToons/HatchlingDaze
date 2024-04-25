@@ -17,6 +17,7 @@ public partial class Pause : CanvasLayer
 	private const string INPUT_DEBUG2 = "Debug2";
 	private const string INPUT_DEBUG3 = "Debug3";
 	[Export] private bool isPause;
+	[Export] private bool disableInput;
 	[Export] private bool debugInputShow;
 	[Export] private AudioStream pauseSound;
 	[Export] private AudioStream cheatConfirm;
@@ -175,6 +176,7 @@ public partial class Pause : CanvasLayer
 			GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
 			GetTree().Paused = isPause;
 			GetNode<Button>("Control/PauseMenu/BaseMenu/ResumeButton").GrabFocus();
+			disableInput = isPause;
 		}
 
 		if (isPause)
@@ -246,7 +248,13 @@ public partial class Pause : CanvasLayer
 		isPause = !isPause;
 		GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
 		GetTree().Paused = isPause;
-	}
+		CallDeferred("EnableInput");
+    }
+
+	private void EnableInput()
+	{
+        disableInput = isPause;
+    }
 
 	public void OptionsButton()
 	{

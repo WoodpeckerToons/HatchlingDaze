@@ -178,6 +178,12 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if ((bool)GetParent().GetNode<Node>("UI").Get("disableInput"))
+		{
+			return;
+		}
+
+
 		if (debugTest)
 		{
 			float speed = maxSpeed;
