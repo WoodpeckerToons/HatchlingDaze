@@ -53,12 +53,12 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream meteorSound;
 	[Export] AudioStream bounceSound;
 
-	private bool doubleJump;
+    private bool doubleJump;
 	private bool onLadder;
 	private bool onLadderEnd;
 	private bool ladderClimb;
 	private bool ladderClimbEnd;
-	private bool isSliding;
+    private bool isSliding;
 	private bool cancelSliding;
 	public bool debugTest;
 
@@ -66,7 +66,7 @@ public partial class Player : CharacterBody2D
 	public bool shouldLoop;
 
 
-	[Export]private bool keepMomentum;
+	private bool keepMomentum;
 
 	private AnimationPlayer animationPlayer;
 	private Sprite2D sprite;
@@ -76,7 +76,7 @@ public partial class Player : CharacterBody2D
 	private bool groundPoundEnd;
 	private bool groundPoundEnemyHit;
 	private bool groundPoundCancel;
-	[Export]private bool groundPoundhigh;
+	private bool groundPoundhigh;
 	public float groundPoundDistanceStart;
 	public float groundPoundDistance;
 
@@ -99,8 +99,8 @@ public partial class Player : CharacterBody2D
 	private float guardingCooldown;
 	public bool turnaround;
 
-	[Export]private int tapToRun;
-	[Export]private float resetTapToRun;
+	private int tapToRun;
+	private float resetTapToRun;
 	private bool pattyHolding;
 	public bool pattySpringSpawned;
 	public bool springJump;
@@ -110,9 +110,9 @@ public partial class Player : CharacterBody2D
 	public bool isFalling;
 
 	public List<Node> pattyStack = new List<Node>();
+    private bool hasDoubleJumped;
 
-
-	public void AddToPattyStack(Node node)
+    public void AddToPattyStack(Node node)
 	{
 		pattyStack.Add(node);
 		GD.Print(pattyStack.Count);
@@ -1292,7 +1292,7 @@ public partial class Player : CharacterBody2D
 		{
 			doubleJump = true;
 
-			if (keepMomentum && velocity.Y <=0)
+            if (keepMomentum && velocity.Y <=0)
 			{
 				keepMomentum = false;
 			}
@@ -1312,14 +1312,16 @@ public partial class Player : CharacterBody2D
 					velocity.Y = JumpVelocity;
 				}
 				PlaySound(jumpSound);
-			}
+                hasDoubleJumped = false;
+            }
 			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
 				PlaySound(doubleJumpSound);
 
 				velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
-			}
+                hasDoubleJumped = true;
+            }
 		}
 	}
 
@@ -1471,10 +1473,14 @@ public partial class Player : CharacterBody2D
 					PlayNewAnimation("Ground_Pound_Land_Giggle",false);
 				}
 
-				if(velocity.Y == 0 && !onLadderEnd && !turnaround)
+				if (hasDoubleJumped)
 				{
-					sitting = true;
-				}
+                    if (velocity.Y == 0 && !onLadderEnd && !turnaround)
+                    {
+                        sitting = true;
+                    }
+					hasDoubleJumped = false;
+                }
 
 				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit && !sittingAnim)
 				{
