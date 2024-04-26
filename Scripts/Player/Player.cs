@@ -304,12 +304,13 @@ public partial class Player : CharacterBody2D
 				}
 				groundPoundDistance = groundPoundDistanceStart - Position.Y;
 
+                //GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = true;
+
 				if(groundPoundDistance < -245f)
 				{
 					if (!groundPoundhigh && !IsOnFloor())
 					{
 						GetNode<AnimationPlayer>("MeteorEffectVFX/MeteorEffectAnim").Play("MeteorEffectStart");
-						GetNode<AudioStreamPlayer>("MeteorEffectVFX/MeteorEffectSound").Playing = true;
 					}
 					groundPoundhigh = true;
 

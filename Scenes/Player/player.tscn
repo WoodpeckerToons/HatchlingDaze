@@ -185,6 +185,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeteorEffectVFX/MeteorEffectSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_p4x74"]
 resource_name = "Ground_Pound_Land"
@@ -1928,7 +1940,6 @@ snickerSound = ExtResource("6_iw8h0")
 guardingSound = ExtResource("6_u5lyg")
 ladderEndSound = ExtResource("7_ts6gg")
 startRunSound = ExtResource("8_aoef6")
-meteorSound = ExtResource("10_gtryi")
 bounceSound = ExtResource("7_ts6gg")
 equippedWeapon = "None"
 
