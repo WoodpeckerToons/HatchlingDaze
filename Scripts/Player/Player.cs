@@ -1549,7 +1549,7 @@ public partial class Player : CharacterBody2D
 					{
 						if (stuff)
 						{
-							if (onLadder)
+							if (onLadder && ladderClimb)
 							{
 								if(animationPlayer.CurrentAnimation != "Ladder_End_Stuffed_Idle")
 								{
