@@ -1453,13 +1453,13 @@ public partial class Player : CharacterBody2D
 			{
 				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0 && !onLadderEnd && !ladderClimbEnd && !turnaround)
 				{
-					if (onLadder)
+					if (onLadder && direction.Y > 0)
 					{
 						PlaySound(ladderEndSound);
 					}
 					else
 					{
-						if (Input.IsActionPressed(INPUT_JUMP) && hasDoubleJumped)
+						if (Input.IsActionPressed(INPUT_JUMP) && hasDoubleJumped || Input.IsActionPressed(INPUT_JUMP) && stuff)
 						{
                             PlaySound(sittingSound);
                         }
@@ -1480,7 +1480,7 @@ public partial class Player : CharacterBody2D
 					PlayNewAnimation("Ground_Pound_Land_Giggle",false);
 				}
 
-				if (hasDoubleJumped && Input.IsActionPressed(INPUT_JUMP) && !cancelSliding)
+				if (hasDoubleJumped && Input.IsActionPressed(INPUT_JUMP) && !cancelSliding || Input.IsActionPressed(INPUT_JUMP) && stuff && !cancelSliding)
 				{
                     if (velocity.Y == 0 && !onLadderEnd && !turnaround)
                     {
