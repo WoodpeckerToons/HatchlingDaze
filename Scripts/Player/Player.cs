@@ -1453,7 +1453,7 @@ public partial class Player : CharacterBody2D
 			{
 				if (!sitting && !groundPoundEnd && !keepMomentum && velocity.Y == 0 && !onLadderEnd && !ladderClimbEnd && !turnaround)
 				{
-					if (onLadder && direction.Y > 0)
+					if (onLadder && ladderClimb && direction.Y > 0)
 					{
 						PlaySound(ladderEndSound);
 					}
@@ -1563,7 +1563,7 @@ public partial class Player : CharacterBody2D
 						}
 						else if (!stuff)
 						{
-							if(onLadder)
+							if(onLadder && ladderClimb)
 							{
 								PlayNewAnimation("Ladder_End",false);
 							}
