@@ -1459,7 +1459,14 @@ public partial class Player : CharacterBody2D
 					}
 					else
 					{
-						PlaySound(sittingSound);
+						if (Input.IsActionPressed(INPUT_JUMP) && hasDoubleJumped)
+						{
+                            PlaySound(sittingSound);
+                        }
+						else if(direction.Y > 0)
+						{
+							PlaySound(sittingSound);
+						}
 					}
 				}
 				if (ladderClimbEnd)
@@ -1473,13 +1480,20 @@ public partial class Player : CharacterBody2D
 					PlayNewAnimation("Ground_Pound_Land_Giggle",false);
 				}
 
-				if (hasDoubleJumped)
+				if (hasDoubleJumped && Input.IsActionPressed(INPUT_JUMP) && !cancelSliding)
 				{
                     if (velocity.Y == 0 && !onLadderEnd && !turnaround)
                     {
                         sitting = true;
                     }
 					hasDoubleJumped = false;
+				}
+				else if(direction.Y > 0)
+                {
+                    if (velocity.Y == 0 && !onLadderEnd && !turnaround)
+                    {
+                        sitting = true;
+                    }
                 }
 
 				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit && !sittingAnim)
