@@ -53,12 +53,12 @@ public partial class Player : CharacterBody2D
 	[Export] AudioStream meteorSound;
 	[Export] AudioStream bounceSound;
 
-    private bool doubleJump;
+	private bool doubleJump;
 	private bool onLadder;
 	private bool onLadderEnd;
 	private bool ladderClimb;
 	private bool ladderClimbEnd;
-    private bool isSliding;
+	private bool isSliding;
 	private bool cancelSliding;
 	public bool debugTest;
 
@@ -110,9 +110,9 @@ public partial class Player : CharacterBody2D
 	public bool isFalling;
 
 	public List<Node> pattyStack = new List<Node>();
-    private bool hasDoubleJumped;
+	private bool hasDoubleJumped;
 
-    public void AddToPattyStack(Node node)
+	public void AddToPattyStack(Node node)
 	{
 		pattyStack.Add(node);
 		GD.Print(pattyStack.Count);
@@ -1292,7 +1292,7 @@ public partial class Player : CharacterBody2D
 		{
 			doubleJump = true;
 
-            if (keepMomentum && velocity.Y <=0)
+			if (keepMomentum && velocity.Y <=0)
 			{
 				keepMomentum = false;
 			}
@@ -1312,16 +1312,16 @@ public partial class Player : CharacterBody2D
 					velocity.Y = JumpVelocity;
 				}
 				PlaySound(jumpSound);
-                hasDoubleJumped = false;
-            }
+				hasDoubleJumped = false;
+			}
 			if (!IsOnFloor() && doubleJump && !stuff && !ladderClimb)
 			{
 				PlaySound(doubleJumpSound);
 
 				velocity.Y = doubleJumpVelocity;
 				doubleJump = false;
-                hasDoubleJumped = true;
-            }
+				hasDoubleJumped = true;
+			}
 		}
 	}
 
@@ -1461,8 +1461,8 @@ public partial class Player : CharacterBody2D
 					{
 						if (Input.IsActionPressed(INPUT_JUMP) && hasDoubleJumped || Input.IsActionPressed(INPUT_JUMP) && stuff)
 						{
-                            PlaySound(sittingSound);
-                        }
+							PlaySound(sittingSound);
+						}
 						else if(direction.Y > 0)
 						{
 							PlaySound(sittingSound);
@@ -1482,19 +1482,19 @@ public partial class Player : CharacterBody2D
 
 				if (hasDoubleJumped && Input.IsActionPressed(INPUT_JUMP) && !cancelSliding || Input.IsActionPressed(INPUT_JUMP) && stuff && !cancelSliding)
 				{
-                    if (velocity.Y == 0 && !onLadderEnd && !turnaround)
-                    {
-                        sitting = true;
-                    }
+					if (velocity.Y == 0 && !onLadderEnd && !turnaround)
+					{
+						sitting = true;
+					}
 					hasDoubleJumped = false;
 				}
 				else if(direction.Y > 0)
-                {
-                    if (velocity.Y == 0 && !onLadderEnd && !turnaround)
-                    {
-                        sitting = true;
-                    }
-                }
+				{
+					if (velocity.Y == 0 && !onLadderEnd && !turnaround)
+					{
+						sitting = true;
+					}
+				}
 
 				if (direction.X == 0 && !isSliding && sitting && !groundPoundEnemyHit && !sittingAnim)
 				{

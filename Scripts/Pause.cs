@@ -170,7 +170,7 @@ public partial class Pause : CanvasLayer
 		{
 			BackButton();
 
-            GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
+			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = pauseSound;
 			GetNode<AudioStreamPlayer>("AudioStreamPlayer").Play();
 			isPause = !isPause;
 			GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
@@ -249,37 +249,37 @@ public partial class Pause : CanvasLayer
 		GetNode<Control>("Control").GetNode<Control>("PauseMenu").Visible = isPause;
 		GetTree().Paused = isPause;
 		CallDeferred("EnableInput");
-    }
+	}
 
 	private void EnableInput()
 	{
-        disableInput = isPause;
-    }
+		disableInput = isPause;
+	}
 
 	public void OptionsButton()
 	{
 		baseMenu.Hide();
 		optionMenu.Show();
 		optionMenu.Call("SetNewValueAllOnUI");
-        GetNode<Control>("Control/PauseMenu/OptionsUI/FullScreenLabel/CheckBox").GrabFocus();
-    }
+		GetNode<Control>("Control/PauseMenu/OptionsUI/FullScreenLabel/CheckBox").GrabFocus();
+	}
 
 	public void BackButton()
 	{
-        baseMenu.Show();
-        optionMenu.Hide();
-        GetNode<Control>("Control/PauseMenu/BaseMenu/OptionsButton").GrabFocus();
-    }
+		baseMenu.Show();
+		optionMenu.Hide();
+		GetNode<Control>("Control/PauseMenu/BaseMenu/OptionsButton").GrabFocus();
+	}
 
 	public void QuitButton()
 	{
 		GetTree().CurrentScene.GetNode<Control>("UI").Show();
-        GetTree().CurrentScene.GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
-        GetTree().Paused = false;
+		GetTree().CurrentScene.GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
+		GetTree().Paused = false;
 		foreach (Node level in GetTree().CurrentScene.GetNode<Node>("Level").GetChildren())
 		{
 			GetTree().CurrentScene.GetNode<Node>("Level").RemoveChild(level);
 			level.QueueFree();
 		}
-    }
+	}
 }
