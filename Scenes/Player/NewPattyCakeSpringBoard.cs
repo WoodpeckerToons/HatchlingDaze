@@ -36,7 +36,6 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 
 		if(LinearVelocity.Y > 0)
 		{
-			GD.Print("Falling");
 			playerAnim.Play("Fall");
 		}
 
@@ -55,7 +54,7 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 			player.Set("springJump", true);
 		}
 
-		if(playerOnHead && player.Velocity.Y > 0 && (bool)player.Get("groundPound"))
+		/*if(playerOnHead && player.Velocity.Y > 0 && (bool)player.Get("groundPound"))
 		{
 			coll.SetDeferred("disabled", true);
 			playerGroundPound = true;
@@ -67,7 +66,7 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 			}
 			audioPlayer.Stream = groundPoundSound;
 			audioPlayer.Play();
-		}
+		}*/
 	}
 
 	public void SpawnPattyCake(bool flipped,CharacterBody2D characterBody2D)
@@ -93,7 +92,7 @@ public partial class NewPattyCakeSpringBoard : RigidBody2D
 	{
 		if (disapear || body.Name != "Player") return;
 
-		if(body.GetNode<CharacterBody2D>(".").Velocity.Y > 0)
+		if(body.GetNode<CharacterBody2D>(".").Velocity.Y >= 0)
 		{
 			pattyCakeTailSprite.Show();
 			playerOnHead = true;

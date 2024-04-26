@@ -150,7 +150,7 @@ size = Vector2(23, 12)
 size = Vector2(23, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qh0p"]
-size = Vector2(23, 31)
+size = Vector2(23, 1.25)
 
 [node name="NewPattyCakeSpringBoard" type="RigidBody2D" node_paths=PackedStringArray("pattyCakeSprite", "pattyCakeTailSprite", "playerAnim", "coll", "groundpoundColl", "audioPlayer")]
 collision_layer = 5
@@ -198,7 +198,7 @@ collision_layer = 0
 collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
-position = Vector2(0, -27.5)
+position = Vector2(0, -36.375)
 shape = SubResource("RectangleShape2D_4qh0p")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
