@@ -24,13 +24,13 @@ public partial class MainMenu : Node
 	[Export]
 	PackedScene testTower;
 
-    public override void _Ready()
-    {
+	public override void _Ready()
+	{
 		GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
-    }
+	}
 
-    public override void _Process(double delta)
-    {
+	public override void _Process(double delta)
+	{
 		if (Input.IsActionJustPressed("UIBack"))
 		{
 			if (!mainMenuUI.IsVisibleInTree())
@@ -38,9 +38,9 @@ public partial class MainMenu : Node
 				BackButton();
 			}
 		}
-    }
+	}
 
-    public void NewGameButton()
+	public void NewGameButton()
 	{
 
 	}
@@ -54,16 +54,16 @@ public partial class MainMenu : Node
 	{
 		mainMenuUI.Hide();
 		levelSelectUI.Show();
-        GetNode<Control>("UI/LevelSelectUI/GridContainer/TestLevelButton").GrabFocus();
-    }
+		GetNode<Control>("UI/LevelSelectUI/GridContainer/TestLevelButton").GrabFocus();
+	}
 
 	public void OptionsButton()
 	{
-        mainMenuUI.Hide();
+		mainMenuUI.Hide();
 		optionsUI.Show();
 		optionsUI.Call("SetNewValueAllOnUI");
 		GetNode<Control>("UI/OptionsUI/FullScreenLabel/CheckBox").GrabFocus();
-    }
+	}
 
 	public void BackButton()
 	{
@@ -71,8 +71,8 @@ public partial class MainMenu : Node
 		levelSelectUI.Hide();
 		loadGameUI.Hide();
 		optionsUI.Hide();
-        GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
-    }
+		GetNode<Control>("UI/MainMenu/MainMenuVBox/NewGameButton").GrabFocus();
+	}
 
 	public void QuitButton()
 	{
