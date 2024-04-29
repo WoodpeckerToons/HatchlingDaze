@@ -143,24 +143,27 @@ resolutions = PackedVector2Array(2304, 1344, 1536, 896, 768, 448)
 
 [node name="FullScreenLabel" type="Label" parent="Control/PauseMenu/OptionsUI"]
 layout_mode = 0
-offset_left = 275.0
-offset_top = 299.0
-offset_right = 366.0
-offset_bottom = 322.0
+offset_left = 475.0
+offset_top = 404.0
+offset_right = 566.0
+offset_bottom = 427.0
 text = "FullScreen:"
 
 [node name="CheckBox" type="CheckBox" parent="Control/PauseMenu/OptionsUI/FullScreenLabel"]
 layout_mode = 0
-offset_left = 114.0
-offset_right = 138.0
+offset_left = 104.0
+offset_right = 128.0
 offset_bottom = 24.0
+focus_neighbor_left = NodePath("../../ResolutionTitle/ResolutionOptionButton")
+focus_neighbor_top = NodePath("../../VolumeLabel/HSlider")
+focus_neighbor_right = NodePath("../../BackButton")
 
 [node name="ResolutionTitle" type="Label" parent="Control/PauseMenu/OptionsUI"]
 layout_mode = 0
 offset_left = 275.0
-offset_top = 349.0
+offset_top = 399.0
 offset_right = 366.0
-offset_bottom = 372.0
+offset_bottom = 422.0
 text = "Resolution: "
 
 [node name="ResolutionOptionButton" type="OptionButton" parent="Control/PauseMenu/OptionsUI/ResolutionTitle"]
@@ -176,6 +179,9 @@ offset_right = 120.5
 offset_bottom = 18.5
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_left = NodePath("../../BackButton")
+focus_neighbor_top = NodePath("../../VolumeLabel/HSlider")
+focus_neighbor_right = NodePath("../../FullScreenLabel/CheckBox")
 alignment = 1
 item_count = 3
 selected = 2
@@ -189,9 +195,9 @@ popup/item_2/id = 2
 [node name="VolumeLabel" type="Label" parent="Control/PauseMenu/OptionsUI"]
 layout_mode = 0
 offset_left = 275.0
-offset_top = 399.0
+offset_top = 343.0
 offset_right = 366.0
-offset_bottom = 422.0
+offset_bottom = 366.0
 text = "Sounds:"
 
 [node name="HSlider" type="HSlider" parent="Control/PauseMenu/OptionsUI/VolumeLabel"]
@@ -212,10 +218,13 @@ value = 1.0
 
 [node name="BackButton" type="Button" parent="Control/PauseMenu/OptionsUI"]
 layout_mode = 0
-offset_left = 137.0
-offset_top = 397.0
-offset_right = 207.0
-offset_bottom = 428.0
+offset_left = 177.0
+offset_top = 398.0
+offset_right = 247.0
+offset_bottom = 429.0
+focus_neighbor_left = NodePath("../FullScreenLabel/CheckBox")
+focus_neighbor_top = NodePath("../VolumeLabel/HSlider")
+focus_neighbor_right = NodePath("../ResolutionTitle/ResolutionOptionButton")
 action_mode = 0
 text = "Back"
 
