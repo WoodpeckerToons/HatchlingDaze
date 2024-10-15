@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene load_steps=8 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
+[ext_resource type="PackedScene" uid="uid://bvan8otpgoqik" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
 [ext_resource type="Script" path="res://Scripts/Player/Camera2D.gd" id="3_ji3ra"]
 [ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
 
@@ -20,6 +21,9 @@ slide_on_ceiling = false
 floor_constant_speed = true
 floor_snap_length = 10.0
 script = ExtResource("1_nq67v")
+
+[node name="Trixie" parent="." instance=ExtResource("2_dw322")]
+unique_name_in_owner = true
 
 [node name="Ladder" type="Area2D" parent="."]
 collision_layer = 0
