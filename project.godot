@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="HDGDScript"
+config/name="HatchlingDaze"
 run/main_scene="res://Scene/Level/level_01.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Tina Icon.png"
 
 [aseprite_importers]
 
