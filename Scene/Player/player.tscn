@@ -2140,7 +2140,6 @@ floor_constant_speed = true
 floor_snap_length = 10.0
 
 [node name="Trixie" parent="." instance=ExtResource("1_ltr0s")]
-unique_name_in_owner = true
 position = Vector2(0, -27)
 texture = SubResource("AtlasTexture_ipabv")
 region_rect = Rect2(463, 0, 35, 49)
@@ -2161,12 +2160,10 @@ shape = SubResource("RectangleShape2D_ainc8")
 debug_color = Color(0.849769, 0.00089735, 0.900544, 0.42)
 
 [node name="SlideCollision" type="CollisionShape2D" parent="."]
-unique_name_in_owner = true
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_2py0k")
 
 [node name="WalkCollision" type="CollisionShape2D" parent="."]
-unique_name_in_owner = true
 position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_m5cml")
 
