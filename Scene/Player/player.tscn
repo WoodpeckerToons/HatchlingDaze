@@ -1,0 +1,438 @@
+[gd_scene load_steps=10 format=3 uid="uid://dmduw6mma2i4m"]
+
+[ext_resource type="PackedScene" uid="uid://d2ua5xj7bgnmh" path="res://Scene/Player/trixie.tscn" id="1_ltr0s"]
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_r7ta8"]
+[ext_resource type="Script" path="res://Scripts/Camera2D.gd" id="3_dk5s5"]
+[ext_resource type="Script" path="res://Scripts/DebugChangeValues.gd" id="3_mhd45"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e8t0x"]
+load_path = "res://.godot/imported/Trixie.aseprite.png-2aeccda5f3b70881a6f39c3fd46b3a38.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipabv"]
+atlas = SubResource("CompressedTexture2D_e8t0x")
+region = Rect2(37, 467, 37, 46)
+margin = Rect2(22, 32, 41, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ainc8"]
+size = Vector2(2, 25)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2py0k"]
+radius = 7.0
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5cml"]
+size = Vector2(14, 48)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+slide_on_ceiling = false
+floor_constant_speed = true
+floor_snap_length = 10.0
+script = ExtResource("1_r7ta8")
+
+[node name="Trixie" parent="." instance=ExtResource("1_ltr0s")]
+unique_name_in_owner = true
+position = Vector2(0, -27)
+texture = SubResource("AtlasTexture_ipabv")
+region_rect = Rect2(463, 0, 35, 49)
+
+[node name="Ladder" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_ainc8")
+debug_color = Color(0.849769, 0.00089735, 0.900544, 0.42)
+
+[node name="SlideCollision" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+shape = SubResource("CapsuleShape2D_2py0k")
+
+[node name="WalkCollision" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_m5cml")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -45)
+zoom = Vector2(2, 2)
+script = ExtResource("3_dk5s5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DebugLabel" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -179.0
+offset_right = -32.0
+offset_bottom = 49.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 25
+
+[node name="DebugChangeValues" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("3_mhd45")
+
+[node name="Panel" type="Panel" parent="DebugChangeValues"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -333.0
+offset_right = 270.0
+offset_bottom = 325.0
+grow_vertical = 2
+
+[node name="WALK_SPEED" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 23)
+
+[node name="WALK_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/WALK_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 58.0
+offset_top = 8.0
+offset_right = 115.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "300.0"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="WALK_SPEED_Label" type="Label" parent="DebugChangeValues/WALK_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "WALK_SPEED:"
+
+[node name="RUN_SPEED" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 73)
+
+[node name="RUN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/RUN_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 58.0
+offset_top = 8.0
+offset_right = 115.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "450.0"
+
+[node name="RUN_SPEED_Label" type="Label" parent="DebugChangeValues/RUN_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "RUN_SPEED:"
+
+[node name="FRICTION" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 123)
+
+[node name="FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/FRICTION"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 58.0
+offset_top = 8.0
+offset_right = 115.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "7.0"
+
+[node name="FRICTION_Label" type="Label" parent="DebugChangeValues/FRICTION"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "FRICTION:"
+
+[node name="AIR_FRICTION" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 159)
+
+[node name="AIR_FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/AIR_FRICTION"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 61.0
+offset_top = 8.0
+offset_right = 128.063
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "7.0"
+
+[node name="AIR_FRICTION_Label" type="Label" parent="DebugChangeValues/AIR_FRICTION"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "AIR_FRICTION:"
+
+[node name="JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 202)
+
+[node name="JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/JUMP_VELOCITY"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 67.0
+offset_top = 8.0
+offset_right = 124.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "-400.0"
+
+[node name="JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/JUMP_VELOCITY"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "JUMP_VELOCITY:"
+
+[node name="DOUBLE_JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 252)
+
+[node name="DOUBLE_JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 161.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "-300.0"
+
+[node name="DOUBLE_JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "DOUBLE_JUMP_VELOCITY:"
+
+[node name="MAX_FALL_SPEED" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 302)
+
+[node name="MAX_FALL_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/MAX_FALL_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 75.0
+offset_top = 8.0
+offset_right = 132.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "350.0"
+
+[node name="MAX_FALL_SPEED_Label" type="Label" parent="DebugChangeValues/MAX_FALL_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "MAX_FALL_SPEED:"
+
+[node name="gravity" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 352)
+
+[node name="gravity_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 11.0
+offset_top = 8.0
+offset_right = 68.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "750.0"
+
+[node name="gravity_Label" type="Label" parent="DebugChangeValues/gravity"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "gravity:"
+
+[node name="gravity_fall_modifier" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 402)
+
+[node name="gravity_fall_modifier_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity_fall_modifier"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 86.0
+offset_top = 8.0
+offset_right = 143.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "1.5"
+
+[node name="gravity_fall_modifier_Label" type="Label" parent="DebugChangeValues/gravity_fall_modifier"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "gravity_fall_modifier:"
+
+[node name="coyote_time" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 452)
+
+[node name="coyote_time_TextEdit" type="LineEdit" parent="DebugChangeValues/coyote_time"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 54.0
+offset_top = 8.0
+offset_right = 111.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "0.11"
+
+[node name="coyote_time_Label" type="Label" parent="DebugChangeValues/coyote_time"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "coyote_time:"
+
+[node name="slide_speed" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 497)
+
+[node name="slide_speed_TextEdit" type="LineEdit" parent="DebugChangeValues/slide_speed"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 54.0
+offset_top = 8.0
+offset_right = 111.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "0.11"
+
+[node name="slide_speed_Label" type="Label" parent="DebugChangeValues/slide_speed"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "slide_speed:"
+
+[node name="LADDER_UP_SPEED" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 540)
+
+[node name="LADDER_UP_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_UP_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 81.0
+offset_top = 8.0
+offset_right = 148.063
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "0.11"
+
+[node name="LADDER_UP_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_UP_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "LADDER_UP_SPEED:"
+
+[node name="LADDER_DOWN_SPEED" type="Node2D" parent="DebugChangeValues"]
+position = Vector2(103, 583)
+
+[node name="LADDER_DOWN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_DOWN_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 96.0
+offset_top = 8.0
+offset_right = 163.063
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "0.11"
+
+[node name="LADDER_DOWN_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_DOWN_SPEED"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 56.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "LADDER_DOWN_SPEED:"
+
+[connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
+[connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]
+[connection signal="body_entered" from="Ladder" to="." method="_on_ladder_body_entered"]
+[connection signal="body_exited" from="Ladder" to="." method="_on_ladder_body_exited"]
+[connection signal="text_changed" from="DebugChangeValues/WALK_SPEED/WALK_SPEED_TextEdit" to="DebugChangeValues" method="_on_walk_speed_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/RUN_SPEED/RUN_SPEED_TextEdit" to="DebugChangeValues" method="_on_run_speed_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/FRICTION/FRICTION_TextEdit" to="DebugChangeValues" method="_on_friction_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/AIR_FRICTION/AIR_FRICTION_TextEdit" to="DebugChangeValues" method="_on_air_friction_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/JUMP_VELOCITY/JUMP_VELOCITY_TextEdit" to="DebugChangeValues" method="_on_jump_velocity_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/DOUBLE_JUMP_VELOCITY/DOUBLE_JUMP_VELOCITY_TextEdit" to="DebugChangeValues" method="_on_double_jump_velocity_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/MAX_FALL_SPEED/MAX_FALL_SPEED_TextEdit" to="DebugChangeValues" method="_on_max_fall_speed_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/gravity/gravity_TextEdit" to="DebugChangeValues" method="_on_gravity_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/gravity_fall_modifier/gravity_fall_modifier_TextEdit" to="DebugChangeValues" method="_on_gravity_fall_modifier_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/coyote_time/coyote_time_TextEdit" to="DebugChangeValues" method="_on_coyote_time_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/slide_speed/slide_speed_TextEdit" to="DebugChangeValues" method="_on_slide_speed_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/LADDER_UP_SPEED/LADDER_UP_SPEED_TextEdit" to="DebugChangeValues" method="_on_ladder_up_speed_text_edit_text_changed"]
+[connection signal="text_changed" from="DebugChangeValues/LADDER_DOWN_SPEED/LADDER_DOWN_SPEED_TextEdit" to="DebugChangeValues" method="_on_ladder_down_speed_text_edit_text_changed"]
+
+[editable path="Trixie"]
