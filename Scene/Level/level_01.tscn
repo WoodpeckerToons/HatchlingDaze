@@ -50,7 +50,7 @@ tile_set = SubResource("TileSet_yx1w8")
 rendering_quadrant_size = 32
 
 [node name="Player" parent="." instance=ExtResource("2_f8do3")]
-position = Vector2(223, 539)
+position = Vector2(234, 540)
 
 [node name="ladder_end" parent="." instance=ExtResource("4_5pqnm")]
 position = Vector2(-624, 112)
