@@ -1,2 +1,4 @@
 # Godot 4+ specific ignores
 .godot/
+Sprites/LevelSprites/PlaceHolderLevel/Blocks.aseprite.import
+Sprites/TrixieSprite/Trixie.aseprite.import
