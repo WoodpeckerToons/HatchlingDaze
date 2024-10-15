@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://60igq3prmfyh"]
+
+[ext_resource type="PackedScene" uid="uid://bnffsoeylgt3q" path="res://Sprites/TrixieSprites/Trixie.aseprite" id="1_hsnhw"]
+[ext_resource type="Texture2D" uid="uid://3xskqpui421r" path="res://Sprites/TrixieSprites/Trixie.aseprite.png" id="2_agddx"]
+[ext_resource type="Script" path="res://Scripts/Player/trixie_animation.gd" id="2_oqwpi"]
+
+[node name="Trixie" instance=ExtResource("1_hsnhw")]
+position = Vector2(-39, -77)
+texture = ExtResource("2_agddx")
+offset = Vector2(20, 28)
+region_rect = Rect2(463, 0, 35, 49)
+script = ExtResource("2_oqwpi")
