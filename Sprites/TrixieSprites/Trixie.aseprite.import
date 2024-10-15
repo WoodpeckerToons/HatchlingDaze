@@ -3,11 +3,12 @@
 importer="Aseprite Sprite2D with AnimationPlayer"
 type="PackedScene"
 uid="uid://bnffsoeylgt3q"
-valid=false
+path="res://.godot/imported/Trixie.aseprite-d9adb5596228e6dd5697193e485a6756.scn"
 
 [deps]
 
-source_file="res://Sprites/TrixieSprite/Trixie.aseprite"
+source_file="res://Sprites/TrixieSprites/Trixie.aseprite"
+dest_files=["res://.godot/imported/Trixie.aseprite-d9adb5596228e6dd5697193e485a6756.scn"]
 
 [params]
 

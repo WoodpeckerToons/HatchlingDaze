@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://d2ua5xj7bgnmh"]
 
-[ext_resource type="PackedScene" uid="uid://bnffsoeylgt3q" path="res://Sprites/TrixieSprite/Trixie.aseprite" id="1_hsnhw"]
-[ext_resource type="Script" path="res://Scripts/trixie_animation.gd" id="2_oqwpi"]
+[ext_resource type="PackedScene" uid="uid://bnffsoeylgt3q" path="res://Sprites/TrixieSprites/Trixie.aseprite" id="1_hsnhw"]
+[ext_resource type="Script" path="res://Scripts/Player/trixie_animation.gd" id="2_oqwpi"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p5vn4"]
 load_path = "res://.godot/imported/Trixie.aseprite.png-2aeccda5f3b70881a6f39c3fd46b3a38.ctex"

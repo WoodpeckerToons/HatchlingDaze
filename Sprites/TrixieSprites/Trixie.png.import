@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce7xq2qcqyrts"
-path="res://.godot/imported/Trixie.aseprite.png-2aeccda5f3b70881a6f39c3fd46b3a38.ctex"
+uid="uid://7b4bygtl6vxi"
+path="res://.godot/imported/Trixie.png-d039221f54a0253e23d9acca9ffdf4d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/TrixieSprite/Trixie.aseprite.png"
-dest_files=["res://.godot/imported/Trixie.aseprite.png-2aeccda5f3b70881a6f39c3fd46b3a38.ctex"]
+source_file="res://Sprites/TrixieSprites/Trixie.png"
+dest_files=["res://.godot/imported/Trixie.png-d039221f54a0253e23d9acca9ffdf4d1.ctex"]
 
 [params]
 

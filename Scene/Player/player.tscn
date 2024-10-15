@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="PackedScene" uid="uid://d2ua5xj7bgnmh" path="res://Scene/Player/trixie.tscn" id="1_ltr0s"]
-[ext_resource type="Script" path="res://Scripts/player.gd" id="1_r7ta8"]
-[ext_resource type="Script" path="res://Scripts/Camera2D.gd" id="3_dk5s5"]
-[ext_resource type="Script" path="res://Scripts/DebugChangeValues.gd" id="3_mhd45"]
+[ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_r7ta8"]
+[ext_resource type="Script" path="res://Scripts/Player/Camera2D.gd" id="3_dk5s5"]
+[ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="3_mhd45"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e8t0x"]
 load_path = "res://.godot/imported/Trixie.aseprite.png-2aeccda5f3b70881a6f39c3fd46b3a38.ctex"
