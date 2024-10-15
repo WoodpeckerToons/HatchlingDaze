@@ -3,15 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcmchuxhtmmvu"
-path="res://.godot/imported/Blocks.aseprite-70060fc52c61d0ae33a55cc1b412fb79.ctex"
-metadata={
-"vram_texture": false
-}
+valid=false
 
 [deps]
 
 source_file="res://Sprites/LevelSprites/PlaceHolderLevel/Blocks.aseprite"
-dest_files=["res://.godot/imported/Blocks.aseprite-70060fc52c61d0ae33a55cc1b412fb79.ctex"]
 
 [params]
 
