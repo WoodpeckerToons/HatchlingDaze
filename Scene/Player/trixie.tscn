@@ -1,12 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://bvan8otpgoqik"]
+[gd_scene load_steps=5 format=3 uid="uid://c37ik7w1aobra"]
 
-[ext_resource type="PackedScene" uid="uid://bh3r2x7ys36oh" path="res://Sprites/Trixie.aseprite" id="1_g65lj"]
-[ext_resource type="Texture2D" uid="uid://bsvb8mu4ubbd4" path="res://Sprites/Trixie.aseprite.png" id="2_d6dhl"]
-[ext_resource type="Script" path="res://Scripts/Player/trixie_animation.gd" id="3_fafyf"]
+[ext_resource type="PackedScene" uid="uid://bh3r2x7ys36oh" path="res://Sprites/Trixie.aseprite" id="1_44ueu"]
+[ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Trixie.aseprite.png" id="2_4met3"]
+[ext_resource type="Script" path="res://Scripts/Player/trixie_animation.gd" id="3_fco50"]
 
-[node name="Trixie" instance=ExtResource("1_g65lj")]
-position = Vector2(-39, -77)
-texture = ExtResource("2_d6dhl")
-offset = Vector2(20, 28)
-region_rect = Rect2(463, 0, 35, 49)
-script = ExtResource("3_fafyf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_80uaw"]
+resource_local_to_scene = true
+atlas = ExtResource("2_4met3")
+region = Rect2(0, 0, 70, 76)
+margin = Rect2(8, 2, 8, 2)
+
+[node name="Trixie" instance=ExtResource("1_44ueu")]
+position = Vector2(0, -38)
+texture = SubResource("AtlasTexture_80uaw")
+script = ExtResource("3_fco50")

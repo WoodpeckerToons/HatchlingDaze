@@ -13,7 +13,13 @@ config_version=5
 config/name="HatchlingDaze"
 run/main_scene="res://Scene/Level/level_01.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Tina Icon.png"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="keep_width"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
