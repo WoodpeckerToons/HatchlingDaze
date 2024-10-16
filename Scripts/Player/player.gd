@@ -185,11 +185,13 @@ func movement():
 			
 			if double_tap_timer:
 				if last_diredction > 0 and Input.is_action_just_pressed("walk_right"):
+					if !running:
+						play_sound(startRunSound,false)
 					running = true
-					play_sound(startRunSound,true)
 				elif  last_diredction < 0 and Input.is_action_just_pressed("walk_left"):
+					if !running:
+						play_sound(startRunSound,false)
 					running = true
-					play_sound(startRunSound,true)
 			
 			
 			if Input.is_action_just_pressed("walk_left") or Input.is_action_just_pressed("walk_right"):
@@ -231,7 +233,6 @@ func movement():
 		%Trixie.play_new_animation("Idle")
 		
 	if velocity.x == 0:
-		%PlayerAudioPlayer.stream = null
 		running = false
 	move_and_slide()
 
