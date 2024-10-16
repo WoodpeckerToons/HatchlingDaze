@@ -1,10 +1,15 @@
-[gd_scene load_steps=10 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene load_steps=15 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
 [ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
+[ext_resource type="AudioStream" uid="uid://bcbefvv6cal6w" path="res://SoundEffects/jump.wav" id="2_he7ua"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Trixie.aseprite.png" id="3_1c4fy"]
+[ext_resource type="AudioStream" uid="uid://3wx47xhui4nl" path="res://SoundEffects/jump2.wav" id="3_h64u1"]
 [ext_resource type="Script" path="res://Scripts/Player/Camera2D.gd" id="3_ji3ra"]
+[ext_resource type="AudioStream" uid="uid://dyhhngx1snl0y" path="res://SoundEffects/crinkle.wav" id="4_15qo4"]
 [ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
+[ext_resource type="AudioStream" uid="uid://cmutwwj05vflm" path="res://SoundEffects/ladder bump.wav" id="5_xijti"]
+[ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a6bnh"]
 resource_local_to_scene = true
@@ -28,6 +33,12 @@ slide_on_ceiling = false
 floor_constant_speed = true
 floor_snap_length = 10.0
 script = ExtResource("1_nq67v")
+jumpSound = ExtResource("2_he7ua")
+doubleJumpSound = ExtResource("3_h64u1")
+groundPoundEndSound = ExtResource("4_15qo4")
+sittingSound = ExtResource("4_15qo4")
+ladderEndSound = ExtResource("5_xijti")
+startRunSound = ExtResource("6_clyhv")
 
 [node name="Trixie" parent="." instance=ExtResource("2_dw322")]
 unique_name_in_owner = true
@@ -414,6 +425,13 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "LADDER_DOWN_SPEED:"
 
+[node name="PlayerAudioPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="DoubleTapTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.2
+
 [connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
 [connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]
 [connection signal="body_entered" from="Ladder" to="." method="_on_ladder_body_entered"]
@@ -431,3 +449,4 @@ text = "LADDER_DOWN_SPEED:"
 [connection signal="text_changed" from="DebugChangeValues/slide_speed/slide_speed_TextEdit" to="DebugChangeValues" method="_on_slide_speed_text_edit_text_changed"]
 [connection signal="text_changed" from="DebugChangeValues/LADDER_UP_SPEED/LADDER_UP_SPEED_TextEdit" to="DebugChangeValues" method="_on_ladder_up_speed_text_edit_text_changed"]
 [connection signal="text_changed" from="DebugChangeValues/LADDER_DOWN_SPEED/LADDER_DOWN_SPEED_TextEdit" to="DebugChangeValues" method="_on_ladder_down_speed_text_edit_text_changed"]
+[connection signal="timeout" from="DoubleTapTimer" to="." method="_on_double_tap_timer_timeout"]

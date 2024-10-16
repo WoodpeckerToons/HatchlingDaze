@@ -6,6 +6,9 @@ enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END}
 
 #Basic Movment and Jump variables
 var current_speed: float = 300.0
+var running: bool
+var double_tap_timer: bool
+var last_diredction: int
 @export var WALK_SPEED: float = 300.0
 @export var RUN_SPEED: float = 450.0
 @export var LADDER_UP_SPEED: float = -100.0
@@ -33,6 +36,19 @@ var ladder_pos_correction_y: float
 #GroundPound related variables
 var groundpound_time = 0.0
 var groundpound_end_time = 0.0
+
+#Sounds
+@export var jumpSound: AudioStream;
+@export var springJumpSound: AudioStream;
+@export var doubleJumpSound: AudioStream;
+@export var groundPoundEndSound: AudioStream;
+@export var sittingSound: AudioStream;
+@export var snickerSound: AudioStream;
+@export var guardingSound: AudioStream;
+@export var ladderEndSound: AudioStream;
+@export var startRunSound: AudioStream;
+@export var meteorSound: AudioStream;
+@export var bounceSound: AudioStream;
 
 
 func _physics_process(delta):
@@ -87,6 +103,7 @@ func _physics_process(delta):
 				ladder_top = false
 				current_state = states.LADDER_END
 			if  Input.is_action_just_released("down") and is_on_floor():
+				%PlayerAudioPlayer.stream = null
 				%Trixie.anim.speed_scale = 1
 				current_state = states.GROUND
 			if Input.is_action_just_pressed("jump") and !is_on_floor():
@@ -119,9 +136,10 @@ func _physics_process(delta):
 				current_state = states.SLIDING
 			if !Input.is_action_pressed("down"):
 				%WalkCollision.disabled = false
+				%PlayerAudioPlayer.stream = null
 				current_state = states.GROUND
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
-	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim
+	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running)
 
 func player_gravity(delta):
 	if not is_on_floor():
@@ -140,12 +158,14 @@ func player_jump(delta):
 	
 	if Input.is_action_just_pressed("jump") and current_coyote_time > 0:
 		velocity.y = JUMP_VELOCITY
+		play_sound(jumpSound,false)
 		current_coyote_time = -1
 		return
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		short_jump = true
 	if  Input.is_action_just_pressed("jump") and current_coyote_time <=0 and double_jump && !is_on_floor():
 		velocity.y = DOUBLE_JUMP_VELOCITY
+		play_sound(doubleJumpSound,false)
 		double_jump = false
 
 func movement():
@@ -157,26 +177,62 @@ func movement():
 			if velocity.x < -turing_speed && direction > 0:
 				%Trixie.play_new_animation("Turn")
 				velocity.x = -turing_speed
+				double_tap_timer = false
 			if velocity.x > turing_speed && direction < 0:
 				%Trixie.play_new_animation("Turn")
 				velocity.x = turing_speed
-			velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, FRICTION)
+				double_tap_timer = false
+			
+			if double_tap_timer:
+				if last_diredction > 0 and Input.is_action_just_pressed("walk_right"):
+					running = true
+					play_sound(startRunSound,true)
+				elif  last_diredction < 0 and Input.is_action_just_pressed("walk_left"):
+					running = true
+					play_sound(startRunSound,true)
+			
+			
+			if Input.is_action_just_pressed("walk_left") or Input.is_action_just_pressed("walk_right"):
+				if !double_tap_timer:
+					%DoubleTapTimer.start()
+				double_tap_timer = true
+				if direction != 0:
+					last_diredction = direction
+			
+			
+			if running:
+				velocity.x =  move_toward(velocity.x, RUN_SPEED * direction, FRICTION)
+			else:
+				velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, FRICTION)
 		else:
-			velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, AIR_FRICTION)
+			if running:
+				velocity.x =  move_toward(velocity.x, RUN_SPEED * direction, FRICTION)
+			else:
+				velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, FRICTION)
 			if direction < 0 && current_state != states.SLIDING:
 				%Trixie.flip_h = true
 			elif direction > 0 && current_state != states.SLIDING:
 				%Trixie.flip_h = false
 		#Animation Part
 		if velocity.x > 0 && direction > 0 && is_on_floor():
-			%Trixie.play_new_animation("Walk")
+			if running:
+				%Trixie.play_new_animation("Run")
+			else:
+				%Trixie.play_new_animation("Walk")
 			%Trixie.flip_h = false
 		if velocity.x < 0 && direction < 0 && is_on_floor():
-			%Trixie.play_new_animation("Walk")
+			if running:
+				%Trixie.play_new_animation("Run")
+			else:
+				%Trixie.play_new_animation("Walk")
 			%Trixie.flip_h = true
 	elif direction == 0 && is_on_floor():
 		velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
 		%Trixie.play_new_animation("Idle")
+		
+	if velocity.x == 0:
+		%PlayerAudioPlayer.stream = null
+		running = false
 	move_and_slide()
 
 func groundpound(delta):
@@ -199,20 +255,22 @@ func groundpound(delta):
 		%Trixie.play_new_animation("Land")
 		if groundpound_end_time < groundpound_end:
 			velocity = Vector2.ZERO
+			play_sound(groundPoundEndSound,true)
 			groundpound_end_time += delta
 		else:
 			if !Input.is_action_pressed("down"):
 				groundpound_end_time = 0
 				groundpound_time = 0
 				%WalkCollision.disabled = false
+				%PlayerAudioPlayer.stream = null
 				current_state = states.GROUND
 	move_and_slide()
 
 func  sitting():
 	%Trixie.play_new_animation("Sit Idle")
+	play_sound(sittingSound,true)
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
-	pass
 
 func sliding(delta):
 	if get_floor_normal().x != 0:
@@ -321,8 +379,9 @@ func ladder_climbing():
 		if !is_on_floor():
 			velocity.y = LADDER_DOWN_SPEED
 			%Trixie.play_new_animation("Ladder Down")
-		else:
+		elif is_on_floor() and !ladder_end:
 			%Trixie.play_new_animation("Ladder Floor")
+			play_sound(ladderEndSound,true)
 	elif !is_on_floor() and !Input.is_action_pressed("up") and !Input.is_action_pressed("down"):
 		%Trixie.anim.speed_scale = 0
 		velocity.y= 0
@@ -340,15 +399,21 @@ func ladder_exit():
 		ladder_top = true
 
 func ladder_enter():
-		position.y = ladder_pos_correction_y + 9
-		%Trixie.play_new_animation_backwards("Ladder Top")
-		can_use_ladder = true
-		velocity.y = 0
-		if %Trixie.anim.current_animation != "Ladder Top":
-			current_state = states.LADDER
-			ladder_top = false
+	position.y = ladder_pos_correction_y + 9
+	position.x = ladder_pos_correction
+	%Trixie.play_new_animation_backwards("Ladder Top")
+	can_use_ladder = true
+	velocity.y = 0
+	if %Trixie.anim.current_animation != "Ladder Top":
+		current_state = states.LADDER
+		ladder_top = false
 
-
+func play_sound(sound: AudioStream, noloop: bool):
+	if noloop and %PlayerAudioPlayer.stream == sound:
+		return
+	%PlayerAudioPlayer.stream = sound
+	%PlayerAudioPlayer.play()
+	pass
 
 
 #SIGNALS
@@ -366,3 +431,7 @@ func _on_ladder_area_entered(area):
 func _on_ladder_area_exited(_area):
 	if current_state != states.LADDER_END:
 		ladder_end = false
+
+
+func _on_double_tap_timer_timeout():
+	double_tap_timer = false
