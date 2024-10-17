@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name PlayerScript
 #Variable for the diffiremt player states and current state
 enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END}
 @export var current_state = states.AIR
@@ -261,6 +261,8 @@ func groundpound(delta):
 			current_state = states.SLIDING
 			groundpound_time = 0
 			return
+		if %Trixie.get_node("AnimationPlayer").current_animation != "Land" and %Trixie.get_node("AnimationPlayer").is_playing():
+			dust_particle_spawn(false)
 		%Trixie.play_new_animation("Land")
 		if groundpound_end_time < groundpound_end:
 			velocity = Vector2.ZERO
@@ -395,6 +397,8 @@ func ladder_climbing():
 			velocity.y = LADDER_DOWN_SPEED
 			%Trixie.play_new_animation("Ladder Down")
 		elif is_on_floor() and !ladder_end:
+			if %Trixie.get_node("AnimationPlayer").current_animation != "Ladder Floor" and %Trixie.get_node("AnimationPlayer").is_playing():
+				dust_particle_spawn(true)
 			%Trixie.play_new_animation("Ladder Floor")
 			play_sound(ladderEndSound,true)
 	elif !is_on_floor() and !Input.is_action_pressed("up") and !Input.is_action_pressed("down"):
@@ -430,6 +434,15 @@ func play_sound(sound: AudioStream, noloop: bool):
 	%PlayerAudioPlayer.play()
 	pass
 
+func dust_particle_spawn(ladder:bool):
+	if ladder:
+		var dust_particle: PackedScene = ResourceLoader.load("res://Scene/Player/Particles/DustParticuleLadder.tscn")
+		var new_dust_particle = dust_particle.instantiate()
+		get_parent().add_child(new_dust_particle)
+	else:
+		var dust_particle: PackedScene = ResourceLoader.load("res://Scene/Player/Particles/DustParticule.tscn")
+		var new_dust_particle = dust_particle.instantiate()
+		get_parent().add_child(new_dust_particle)
 
 #SIGNALS
 func _on_ladder_body_entered(body):
@@ -446,7 +459,6 @@ func _on_ladder_area_entered(area):
 func _on_ladder_area_exited(_area):
 	if current_state != states.LADDER_END:
 		ladder_end = false
-
 
 func _on_double_tap_timer_timeout():
 	double_tap_timer = false
