@@ -69,6 +69,7 @@ func _physics_process(delta):
 					%WalkCollision.disabled = true
 					if get_floor_normal().x == 0:
 						current_state = states.SIT
+						play_sound(sittingSound,false)
 					else:
 						current_state = states.SLIDING
 			if !is_on_floor() and current_coyote_time <=0:
@@ -134,6 +135,10 @@ func _physics_process(delta):
 			groundpound(delta)
 		states.SIT:
 			sitting()
+			if Input.is_action_just_pressed("jump"):
+				velocity.y = JUMP_VELOCITY
+				play_sound(jumpSound,false)
+			player_gravity(delta)
 			#STATE CHANGE
 			if get_floor_normal().x != 0:
 				current_state = states.SLIDING
@@ -272,7 +277,6 @@ func groundpound(delta):
 
 func sitting():
 	%Trixie.play_new_animation("Sit Idle")
-	play_sound(sittingSound,true)
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
 
