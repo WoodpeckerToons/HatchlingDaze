@@ -52,6 +52,9 @@ var groundpound_end_time = 0.0
 
 
 func _physics_process(delta):
+	if current_state != states.SLIDING:
+		%SlideAudioPlayer.stop()
+		
 	match current_state:
 		states.GROUND:
 			#FUNCTION
@@ -122,8 +125,8 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("up"):
 				%WalkCollision.disabled = false
 				current_state=states.GROUND
-			if abs(velocity.x) <0.1 and get_floor_normal().x == 0 && is_on_floor():
-				current_state = states.SIT
+			if abs(velocity.x) <0.1 and get_floor_normal().x == 0 && is_on_floor() && !Input.is_action_pressed("down"):
+				current_state=states.GROUND
 			if Input.is_action_just_pressed("down") and !is_on_floor():
 				current_state = states.GROUNDPOUND
 				%WalkCollision.disabled = true
@@ -267,13 +270,20 @@ func groundpound(delta):
 				current_state = states.GROUND
 	move_and_slide()
 
-func  sitting():
+func sitting():
 	%Trixie.play_new_animation("Sit Idle")
 	play_sound(sittingSound,true)
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
 
 func sliding(delta):
+	if is_on_floor():
+		if !%SlideAudioPlayer.playing:
+			%SlideAudioPlayer.play()
+		if abs(velocity.x) <= 301:
+			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(abs(velocity.x)/300))
+	else:
+		%SlideAudioPlayer.stop()
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
 	else:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene load_steps=16 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
 [ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
 [ext_resource type="AudioStream" uid="uid://cmutwwj05vflm" path="res://SoundEffects/ladder bump.wav" id="5_xijti"]
 [ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
+[ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/B01_00_01.WAV" id="11_db5ja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a6bnh"]
 resource_local_to_scene = true
@@ -429,6 +430,11 @@ offset_right = 56.0
 offset_bottom = 36.0
 grow_horizontal = 2
 text = "LADDER_DOWN_SPEED:"
+
+[node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("11_db5ja")
+bus = &"Slide sfx"
 
 [node name="PlayerAudioPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
