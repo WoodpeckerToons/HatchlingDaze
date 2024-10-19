@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name PlayerScript
 #Variable for the diffiremt player states and current state
-enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END}
+enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 @export var current_state = states.AIR
 
 #Basic Movment and Jump variables
@@ -76,7 +76,11 @@ func _physics_process(delta):
 				current_state = states.AIR
 			if Input.is_action_pressed("up") and can_use_ladder:
 				current_state = states.LADDER
+			if Input.is_action_just_pressed("PattyHold"):
+				%Trixie.play_new_animation("Pattycake")
+				current_state = states.PATTY_HOLD
 		states.AIR:
+			#FUNCTION
 			movement()
 			player_gravity(delta)
 			player_jump(delta)
@@ -134,6 +138,7 @@ func _physics_process(delta):
 		states.GROUNDPOUND:
 			groundpound(delta)
 		states.SIT:
+			#Function
 			sitting()
 			if Input.is_action_just_pressed("jump"):
 				velocity.y = JUMP_VELOCITY
@@ -146,8 +151,25 @@ func _physics_process(delta):
 				%WalkCollision.disabled = false
 				%PlayerAudioPlayer.stream = null
 				current_state = states.GROUND
+		states.PATTY_HOLD:
+			#TEMP VARIABLES
+			var back: bool
+			var stuff: bool
+			var ride: bool
+			#FUNCTION
+			if Input.is_action_just_pressed("PattyHold"):
+				%Trixie.reset_current_anim()
+				%Trixie.play_new_animation_backwards("Pattycake")
+				back = true
+			if Input.is_action_just_pressed("down"):
+				%Trixie.play_new_animation("Fox Stuffing")
+			#STATE CHANGE
+			if !%Trixie.get_node("AnimationPlayer").is_playing():
+				if back:
+					current_state = states.GROUND
+					back = false
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
-	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running)
+	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
 
 func player_gravity(delta):
 	if not is_on_floor():
@@ -399,12 +421,13 @@ func ladder_climbing():
 		elif is_on_floor() and !ladder_end:
 			if %Trixie.get_node("AnimationPlayer").current_animation != "Ladder Floor" and %Trixie.get_node("AnimationPlayer").is_playing():
 				dust_particle_spawn(true)
+				play_sound(ladderEndSound,true)
 			%Trixie.play_new_animation("Ladder Floor")
-			play_sound(ladderEndSound,true)
 	elif !is_on_floor() and !Input.is_action_pressed("up") and !Input.is_action_pressed("down"):
 		%Trixie.anim.speed_scale = 0
 		velocity.y= 0
 	if Input.is_action_just_pressed("jump"):
+		play_sound(jumpSound,false)
 		velocity.y = JUMP_VELOCITY
 	move_and_slide()
 
