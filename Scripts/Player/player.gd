@@ -307,7 +307,7 @@ func groundpound(delta):
 
 func sitting():
 	if %Trixie.get_node("AnimationPlayer").current_animation != "Sit":
-		%Trixie.play_new_animation("Sit idle")
+		%Trixie.play_new_animation("Sit Idle")
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
 
