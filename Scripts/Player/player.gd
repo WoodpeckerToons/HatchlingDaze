@@ -8,7 +8,7 @@ enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 var current_speed: float = 300.0
 var running: bool
 var double_tap_timer: bool
-var last_diredction: int
+var last_diredction: float
 @export var WALK_SPEED: float = 300.0
 @export var RUN_SPEED: float = 450.0
 @export var LADDER_UP_SPEED: float = -100.0
@@ -155,8 +155,8 @@ func _physics_process(delta):
 		states.PATTY_HOLD:
 			#TEMP VARIABLES
 			var back: bool
-			var stuff: bool
-			var ride: bool
+			var _stuff: bool
+			var _ride: bool
 			#FUNCTION
 			if Input.is_action_just_pressed("PattyHold"):
 				%Trixie.reset_current_anim()
@@ -232,7 +232,6 @@ func movement():
 				if direction != 0:
 					last_diredction = direction
 			
-			
 			if running:
 				velocity.x =  move_toward(velocity.x, RUN_SPEED * direction, FRICTION)
 			else:
@@ -254,7 +253,8 @@ func movement():
 			else:
 				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
 					%Trixie.play_new_animation("Walk")
-			%Trixie.flip_h = false
+			if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+				%Trixie.flip_h = false
 		if velocity.x < 0 && direction < 0 && is_on_floor():
 			if running:
 				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
@@ -262,7 +262,8 @@ func movement():
 			else:
 				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
 					%Trixie.play_new_animation("Walk")
-			%Trixie.flip_h = true
+			if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+				%Trixie.flip_h = true
 	elif direction == 0 && is_on_floor():
 		velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
 		%Trixie.play_new_animation("Idle")
@@ -305,7 +306,7 @@ func groundpound(delta):
 	move_and_slide()
 
 func sitting():
-	if %Trixie.current_anim != "Sit":
+	if %Trixie.get_node("AnimationPlayer").current_animation != "Sit":
 		%Trixie.play_new_animation("Sit idle")
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
