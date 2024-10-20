@@ -15,6 +15,3 @@ func play_new_animation_backwards(animation: String):
 		
 func reset_current_anim():
 	current_anim = ""
-	
-func get_current_anim(current_animation: String):
-	return anim.current_animation

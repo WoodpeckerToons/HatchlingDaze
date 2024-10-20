@@ -68,6 +68,7 @@ func _physics_process(delta):
 				else:
 					%WalkCollision.disabled = true
 					if get_floor_normal().x == 0:
+						%Trixie.play_new_animation("Sit")
 						current_state = states.SIT
 						play_sound(sittingSound,false)
 					else:
@@ -248,15 +249,19 @@ func movement():
 		#Animation Part
 		if velocity.x > 0 && direction > 0 && is_on_floor():
 			if running:
-				%Trixie.play_new_animation("Run")
+				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+					%Trixie.play_new_animation("Run")
 			else:
-				%Trixie.play_new_animation("Walk")
+				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+					%Trixie.play_new_animation("Walk")
 			%Trixie.flip_h = false
 		if velocity.x < 0 && direction < 0 && is_on_floor():
 			if running:
-				%Trixie.play_new_animation("Run")
+				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+					%Trixie.play_new_animation("Run")
 			else:
-				%Trixie.play_new_animation("Walk")
+				if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
+					%Trixie.play_new_animation("Walk")
 			%Trixie.flip_h = true
 	elif direction == 0 && is_on_floor():
 		velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
@@ -300,7 +305,8 @@ func groundpound(delta):
 	move_and_slide()
 
 func sitting():
-	%Trixie.play_new_animation("Sit Idle")
+	if %Trixie.current_anim != "Sit":
+		%Trixie.play_new_animation("Sit idle")
 	velocity.x = move_toward(velocity.x, 0, FRICTION * 2)
 	move_and_slide()
 
