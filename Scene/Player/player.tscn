@@ -12,10 +12,10 @@
 [ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/B01_00_01.WAV" id="11_db5ja"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a6bnh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gorg"]
 resource_local_to_scene = true
 atlas = ExtResource("3_1c4fy")
-region = Rect2(840, 76, 70, 76)
+region = Rect2(0, 0, 70, 76)
 margin = Rect2(8, 2, 8, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ainc8"]
@@ -50,7 +50,7 @@ startRunSound = ExtResource("6_clyhv")
 
 [node name="Trixie" parent="." instance=ExtResource("2_dw322")]
 unique_name_in_owner = true
-texture = SubResource("AtlasTexture_a6bnh")
+texture = SubResource("AtlasTexture_5gorg")
 
 [node name="Ladder" type="Area2D" parent="."]
 collision_layer = 0
