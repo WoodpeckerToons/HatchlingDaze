@@ -3,6 +3,9 @@ class_name PlayerScript
 #Variable for the diffiremt player states and current state
 enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 @export var current_state = states.AIR
+var back: bool
+var stuff: bool
+var ride: bool
 
 #Basic Movment and Jump variables
 var current_speed: float = 300.0
@@ -153,11 +156,8 @@ func _physics_process(delta):
 				%PlayerAudioPlayer.stream = null
 				current_state = states.GROUND
 		states.PATTY_HOLD:
-			#TEMP VARIABLES
-			var back: bool
-			var _stuff: bool
-			var _ride: bool
 			#FUNCTION
+			velocity = Vector2.ZERO
 			if Input.is_action_just_pressed("PattyHold"):
 				%Trixie.reset_current_anim()
 				%Trixie.play_new_animation_backwards("Pattycake")
@@ -169,6 +169,8 @@ func _physics_process(delta):
 				if back:
 					current_state = states.GROUND
 					back = false
+				if stuff:
+					pass
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
 	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
 
