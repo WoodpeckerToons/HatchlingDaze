@@ -332,6 +332,7 @@ func sliding(delta):
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(abs(velocity.x)/300))
 	else:
 		%SlideAudioPlayer.stop()
+		%SlideDustParticles.emitting = false
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
 	else:
