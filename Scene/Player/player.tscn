@@ -461,11 +461,16 @@ wait_time = 0.2
 [node name="SlideDustParticles" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
 material = SubResource("CanvasItemMaterial_go1o8")
-position = Vector2(-10, -2)
+position = Vector2(-10, 0)
 emitting = false
 amount = 10
 process_material = SubResource("ParticleProcessMaterial_rvh78")
 texture = ExtResource("12_8d8fw")
+
+[node name="DebugVisual" type="Sprite2D" parent="SlideDustParticles"]
+texture = ExtResource("12_8d8fw")
+region_enabled = true
+region_rect = Rect2(18, 3, 3, 3)
 
 [connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
 [connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]

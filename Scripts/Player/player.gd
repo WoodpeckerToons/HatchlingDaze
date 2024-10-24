@@ -369,9 +369,9 @@ func sliding_anim():
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Down")
 			else:
-				if velocity.x > 0:
+				if velocity.x >= 0:
 					%Trixie.play_new_animation("BW Flat Slide")
-				elif velocity.x <0:
+				elif velocity.x <= 0:
 					%Trixie.play_new_animation("Flat Slide")
 		else:
 			if get_floor_normal().x > 0:
@@ -397,9 +397,9 @@ func sliding_anim():
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Down")
 			else:
-				if velocity.x > 0:
+				if velocity.x >= 0:
 					%Trixie.play_new_animation("Flat Slide")
-				elif velocity.x <0:
+				elif velocity.x <= 0:
 					%Trixie.play_new_animation("BW Flat Slide")
 	else:
 		if %Trixie.flip_h:
