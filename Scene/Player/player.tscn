@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/B01_00_01.WAV" id="11_db5ja"]
 [ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5gorg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cibv7"]
 resource_local_to_scene = true
 atlas = ExtResource("3_1c4fy")
 region = Rect2(0, 0, 70, 76)
@@ -63,7 +63,7 @@ startRunSound = ExtResource("6_clyhv")
 
 [node name="Trixie" parent="." instance=ExtResource("2_dw322")]
 unique_name_in_owner = true
-texture = SubResource("AtlasTexture_5gorg")
+texture = SubResource("AtlasTexture_cibv7")
 
 [node name="Ladder" type="Area2D" parent="."]
 collision_layer = 0
@@ -461,7 +461,6 @@ wait_time = 0.2
 [node name="SlideDustParticles" type="GPUParticles2D" parent="."]
 unique_name_in_owner = true
 material = SubResource("CanvasItemMaterial_go1o8")
-position = Vector2(-10, 0)
 emitting = false
 amount = 10
 process_material = SubResource("ParticleProcessMaterial_rvh78")

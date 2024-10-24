@@ -320,10 +320,6 @@ func sliding(delta):
 	if is_on_floor():
 		if velocity.x != 0:
 			%SlideDustParticles.emitting = true
-			if velocity.x < 0:
-				%SlideDustParticles.position.x = 10.0
-			elif velocity.x > 0:
-				%SlideDustParticles.position.x = -10.0
 		else:
 			%SlideDustParticles.emitting = false
 		if !%SlideAudioPlayer.playing:
@@ -350,57 +346,77 @@ func sliding_anim():
 				if velocity.x < 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("Normal Slide Down")
+						%SlideDustParticles.position = Vector2(18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("Steep Slide Down")
+						%SlideDustParticles.position = Vector2(14,-14)
 				elif  velocity.x > 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("BW Normal Slide Up")
+						%SlideDustParticles.position = Vector2(18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Up")
+						%SlideDustParticles.position = Vector2(14,-14)
 			elif  get_floor_normal().x > 0:
 				if velocity.x < 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("Normal Slide Up")
+						%SlideDustParticles.position = Vector2(2,-2)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("Steep Slide Up")
+						%SlideDustParticles.position = Vector2(3,-2)
 				elif  velocity.x > 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("BW Normal Slide Down")
+						%SlideDustParticles.position = Vector2(-18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Down")
+						%SlideDustParticles.position = Vector2(-14,-14)
 			else:
 				if velocity.x >= 0:
 					%Trixie.play_new_animation("BW Flat Slide")
+					%SlideDustParticles.position = Vector2(-10,0)
 				elif velocity.x <= 0:
 					%Trixie.play_new_animation("Flat Slide")
+					%SlideDustParticles.position = Vector2(10,0)
 		else:
 			if get_floor_normal().x > 0:
 				if velocity.x > 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("Normal Slide Down")
+						%SlideDustParticles.position = Vector2(-18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("Steep Slide Down")
+						%SlideDustParticles.position = Vector2(-14,-14)
 				elif  velocity.x < 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("BW Normal Slide Up")
+						%SlideDustParticles.position = Vector2(-18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Up")
+						%SlideDustParticles.position = Vector2(-14,-14)
 			elif  get_floor_normal().x < 0:
 				if velocity.x > 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("Normal Slide Up")
+						%SlideDustParticles.position = Vector2(2,-2)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("Steep Slide Up")
+						%SlideDustParticles.position = Vector2(3,-2)
 				elif  velocity.x < 0:
 					if abs(get_floor_normal().x) <=0.5:
 						%Trixie.play_new_animation("BW Normal Slide Down")
+						%SlideDustParticles.position = Vector2(18,-10)
 					elif abs(get_floor_normal().x) > 0.5:
 						%Trixie.play_new_animation("BW Steep Slide Down")
+						%SlideDustParticles.position = Vector2(14,-14)
 			else:
 				if velocity.x >= 0:
 					%Trixie.play_new_animation("Flat Slide")
+					%SlideDustParticles.position = Vector2(-10,0)
 				elif velocity.x <= 0:
 					%Trixie.play_new_animation("BW Flat Slide")
+					%SlideDustParticles.position = Vector2(10,0)
 	else:
 		if %Trixie.flip_h:
 			if velocity.x < 0:
