@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene load_steps=19 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
 [ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://cmutwwj05vflm" path="res://SoundEffects/ladder bump.wav" id="5_xijti"]
 [ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/B01_00_01.WAV" id="11_db5ja"]
+[ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5gorg"]
 resource_local_to_scene = true
@@ -27,6 +28,18 @@ height = 48.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5cml"]
 size = Vector2(14, 48)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_go1o8"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rvh78"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -52, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -444,6 +457,15 @@ unique_name_in_owner = true
 [node name="DoubleTapTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 wait_time = 0.2
+
+[node name="SlideDustParticles" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_go1o8")
+position = Vector2(-10, -2)
+emitting = false
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_rvh78")
+texture = ExtResource("12_8d8fw")
 
 [connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
 [connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]

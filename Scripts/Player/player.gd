@@ -133,10 +133,13 @@ func _physics_process(delta):
 			#STATE CHANGE
 			if Input.is_action_just_pressed("up"):
 				%WalkCollision.disabled = false
+				%SlideDustParticles.emitting = false
 				current_state=states.GROUND
 			if abs(velocity.x) <0.1 and get_floor_normal().x == 0 && is_on_floor() && !Input.is_action_pressed("down"):
+				%SlideDustParticles.emitting = false
 				current_state=states.GROUND
 			if Input.is_action_just_pressed("down") and !is_on_floor():
+				%SlideDustParticles.emitting = false
 				current_state = states.GROUNDPOUND
 				%WalkCollision.disabled = true
 		states.GROUNDPOUND:
@@ -315,6 +318,14 @@ func sitting():
 
 func sliding(delta):
 	if is_on_floor():
+		if velocity.x != 0:
+			%SlideDustParticles.emitting = true
+			if velocity.x < 0:
+				%SlideDustParticles.position.x = 10.0
+			elif velocity.x > 0:
+				%SlideDustParticles.position.x = -10.0
+		else:
+			%SlideDustParticles.emitting = false
 		if !%SlideAudioPlayer.playing:
 			%SlideAudioPlayer.play()
 		if abs(velocity.x) <= 301:
