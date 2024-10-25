@@ -150,6 +150,7 @@ func _physics_process(delta):
 			sitting()
 			if Input.is_action_just_pressed("jump")  and is_on_floor():
 				velocity.y = JUMP_VELOCITY
+				%Trixie.play_new_animation("Sit Idle")
 				play_sound(jumpSound,false)
 			player_gravity(delta)
 			#STATE CHANGE
@@ -327,6 +328,8 @@ func sliding(delta):
 			%SlideAudioPlayer.play()
 		if abs(velocity.x) <= 301:
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(abs(velocity.x)/300))
+		else:
+			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(1))
 	else:
 		%SlideAudioPlayer.stop()
 		%SlideDustParticles.emitting = false
