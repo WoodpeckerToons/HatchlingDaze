@@ -1,0 +1,189 @@
+[gd_scene load_steps=15 format=3 uid="uid://bwjmwye8nwrts"]
+
+[ext_resource type="Script" path="res://Scripts/Player/patty_cake_spring_board.gd" id="1_qffc8"]
+[ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="2_f8ek7"]
+[ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="3_xd87j"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q4js6"]
+rough = true
+
+[sub_resource type="Animation" id="Animation_11fvf"]
+resource_name = "Fall"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_de5kd"]
+resource_name = "GroundPounded"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.11, 0.62, 0.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 7, 6, 5]
+}
+
+[sub_resource type="Animation" id="Animation_2kxrn"]
+resource_name = "Idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_gpwj1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_02vln"]
+resource_name = "Smoke"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 8, 9, 10, 11, 12, 13]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_xd87j")
+}],
+"times": PackedFloat32Array(0.1)
+}
+tracks/1/use_blend = true
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_sacsm"]
+resource_name = "Stomp"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pattcake:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.48, 0.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 3, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4t72u"]
+_data = {
+"Fall": SubResource("Animation_11fvf"),
+"GroundPounded": SubResource("Animation_de5kd"),
+"Idle": SubResource("Animation_2kxrn"),
+"RESET": SubResource("Animation_gpwj1"),
+"Smoke": SubResource("Animation_02vln"),
+"Stomp": SubResource("Animation_sacsm")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf6jy"]
+size = Vector2(23, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wus1i"]
+size = Vector2(23, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qh0p"]
+size = Vector2(23, 1.25)
+
+[node name="PattyCakeSpringBoard" type="RigidBody2D"]
+collision_layer = 5
+physics_material_override = SubResource("PhysicsMaterial_q4js6")
+lock_rotation = true
+script = ExtResource("1_qffc8")
+
+[node name="Pattcake" type="Sprite2D" parent="."]
+position = Vector2(-7, -30)
+texture = ExtResource("2_f8ek7")
+hframes = 5
+vframes = 3
+frame = 2
+
+[node name="SquishTail" type="Sprite2D" parent="Pattcake"]
+z_index = -1
+position = Vector2(-16, 27)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_4t72u")
+}
+
+[node name="MediumCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_gf6jy")
+debug_color = Color(0.976471, 0, 0.423529, 0.419608)
+
+[node name="GroundPoundCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 8.5)
+shape = SubResource("RectangleShape2D_wus1i")
+
+[node name="PlayerDetect" type="Area2D" parent="."]
+position = Vector2(0, 11)
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
+position = Vector2(0, -36.375)
+shape = SubResource("RectangleShape2D_4qh0p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

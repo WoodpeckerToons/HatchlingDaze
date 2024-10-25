@@ -28,6 +28,7 @@ var last_diredction: float
 var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
+var springJump: bool
 
 #Ladder related variables
 var can_use_ladder: bool
@@ -147,7 +148,7 @@ func _physics_process(delta):
 		states.SIT:
 			#Function
 			sitting()
-			if Input.is_action_just_pressed("jump"):
+			if Input.is_action_just_pressed("jump")  and is_on_floor():
 				velocity.y = JUMP_VELOCITY
 				play_sound(jumpSound,false)
 			player_gravity(delta)
