@@ -138,6 +138,7 @@ func _physics_process(delta):
 			else:
 				ladder_exit()
 		states.SLIDING:
+			%WalkCollision.disabled = true
 			sliding(delta)
 			player_jump(delta)
 			player_gravity(delta)
