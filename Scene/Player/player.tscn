@@ -1,17 +1,22 @@
-[gd_scene load_steps=19 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene load_steps=28 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
 [ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
 [ext_resource type="AudioStream" uid="uid://bcbefvv6cal6w" path="res://SoundEffects/jump.wav" id="2_he7ua"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="3_1c4fy"]
+[ext_resource type="AudioStream" uid="uid://dop4lgjf28kjf" path="res://SoundEffects/spring.wav" id="3_fajjw"]
 [ext_resource type="AudioStream" uid="uid://3wx47xhui4nl" path="res://SoundEffects/jump2.wav" id="3_h64u1"]
 [ext_resource type="Script" path="res://Scripts/Player/Camera2D.gd" id="3_ji3ra"]
 [ext_resource type="AudioStream" uid="uid://dyhhngx1snl0y" path="res://SoundEffects/crinkle.wav" id="4_15qo4"]
 [ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
 [ext_resource type="AudioStream" uid="uid://cmutwwj05vflm" path="res://SoundEffects/ladder bump.wav" id="5_xijti"]
 [ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
+[ext_resource type="AudioStream" uid="uid://cjtw47ijnklse" path="res://SoundEffects/snicker.mp3" id="6_vuqo1"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/B01_00_01.WAV" id="11_db5ja"]
 [ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
+[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattyCakeSpringBoard.tscn" id="13_erapr"]
+[ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="16_get8i"]
+[ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="17_7va34"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cibv7"]
 resource_local_to_scene = true
@@ -41,11 +46,83 @@ gravity = Vector3(0, -52, 0)
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 
+[sub_resource type="Animation" id="Animation_cq2kj"]
+resource_name = "smoke"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SmokeStreamPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("17_7va34")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_4qm01"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [13]
+}
+
+[sub_resource type="Animation" id="Animation_pbqys"]
+resource_name = "none"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tgkuf"]
+_data = {
+"RESET": SubResource("Animation_4qm01"),
+"none": SubResource("Animation_pbqys"),
+"smoke": SubResource("Animation_cq2kj")
+}
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 slide_on_ceiling = false
 floor_constant_speed = true
 floor_snap_length = 15.0
+platform_floor_layers = 4294901760
 script = ExtResource("1_nq67v")
 WALK_SPEED = 200.0
 RUN_SPEED = 360.0
@@ -55,10 +132,13 @@ FRICTION = 12.0
 AIR_FRICTION = 20.0
 JUMP_VELOCITY = -340.0
 DOUBLE_JUMP_VELOCITY = -340.0
+MAX_FALL_SPEED = 750.0
 jumpSound = ExtResource("2_he7ua")
+springJumpSound = ExtResource("3_fajjw")
 doubleJumpSound = ExtResource("3_h64u1")
 groundPoundEndSound = ExtResource("4_15qo4")
 sittingSound = ExtResource("4_15qo4")
+snickerSound = ExtResource("6_vuqo1")
 ladderEndSound = ExtResource("5_xijti")
 startRunSound = ExtResource("6_clyhv")
 
@@ -466,6 +546,27 @@ emitting = false
 amount = 10
 process_material = SubResource("ParticleProcessMaterial_rvh78")
 texture = ExtResource("12_8d8fw")
+
+[node name="PattyCakeSpringBoard" parent="." node_paths=PackedStringArray("playerscript") instance=ExtResource("13_erapr")]
+unique_name_in_owner = true
+top_level = true
+position = Vector2(37, -10)
+playerscript = NodePath("..")
+
+[node name="SmokePattyReturn" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-10, -65)
+texture = ExtResource("16_get8i")
+hframes = 5
+vframes = 3
+frame = 13
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SmokePattyReturn"]
+libraries = {
+"": SubResource("AnimationLibrary_tgkuf")
+}
+
+[node name="SmokeStreamPlayer" type="AudioStreamPlayer" parent="SmokePattyReturn"]
 
 [connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
 [connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]

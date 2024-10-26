@@ -6,6 +6,7 @@ enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 var back: bool
 var stuff: bool
 var ride: bool
+var spawn_pattycake: bool
 
 #Basic Movment and Jump variables
 var current_speed: float = 300.0
@@ -20,6 +21,7 @@ var last_diredction: float
 @export var AIR_FRICTION: float = 12
 @export var JUMP_VELOCITY: float = -400.0
 @export var DOUBLE_JUMP_VELOCITY: float = -300.0
+@export var SPRINGBOARD_JUMP_VELOCITY: float = -700
 @export var MAX_FALL_SPEED: float = 350
 @export var gravity: float = 750
 @export var gravity_fall_modifier: float = 1.5
@@ -29,6 +31,7 @@ var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
 var springJump: bool
+var laugh: bool
 
 #Ladder related variables
 var can_use_ladder: bool
@@ -64,24 +67,31 @@ func _physics_process(delta):
 			#FUNCTION
 			movement()
 			player_jump(delta)
+			laugh = false
 			#STATE CHANGE
 			if Input.is_action_just_pressed("down"):
 				if ladder_end:
 					ladder_top = true
 					current_state = states.LADDER_END
 				else:
-					%WalkCollision.disabled = true
 					if get_floor_normal().x == 0:
 						%Trixie.play_new_animation("Sit")
 						current_state = states.SIT
 						play_sound(sittingSound,false)
 					else:
+						%WalkCollision.disabled = true
 						current_state = states.SLIDING
 			if !is_on_floor() and current_coyote_time <=0:
 				current_state = states.AIR
 			if Input.is_action_pressed("up") and can_use_ladder:
 				current_state = states.LADDER
 			if Input.is_action_just_pressed("PattyHold"):
+				if %PattyCakeSpringBoard.visible:
+					if %PattyCakeSpringBoard.playerOnHead:
+						return
+					%PattyCakeSpringBoard.dispawm_pattycake()
+					current_state = states.GROUND
+					return
 				%Trixie.play_new_animation("Pattycake")
 				current_state = states.PATTY_HOLD
 		states.AIR:
@@ -137,6 +147,7 @@ func _physics_process(delta):
 				%SlideDustParticles.emitting = false
 				current_state=states.GROUND
 			if abs(velocity.x) <0.1 and get_floor_normal().x == 0 && is_on_floor() && !Input.is_action_pressed("down"):
+				%WalkCollision.disabled = false
 				%SlideDustParticles.emitting = false
 				current_state=states.GROUND
 			if Input.is_action_just_pressed("down") and !is_on_floor():
@@ -169,6 +180,9 @@ func _physics_process(delta):
 				back = true
 			if Input.is_action_just_pressed("down"):
 				%Trixie.play_new_animation("Fox Stuffing")
+			if Input.is_action_just_pressed("up"):
+				spawn_pattycake = true
+				%Trixie.play_new_animation("")
 			#STATE CHANGE
 			if !%Trixie.get_node("AnimationPlayer").is_playing():
 				if back:
@@ -176,11 +190,15 @@ func _physics_process(delta):
 					back = false
 				if stuff:
 					pass
+				if spawn_pattycake:
+					%PattyCakeSpringBoard.spawn_pattycake()
+					current_state = states.GROUND
+					spawn_pattycake = false
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
 	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
 
 func player_gravity(delta):
-	if not is_on_floor():
+	if not is_on_floor() and velocity.y <= MAX_FALL_SPEED:
 		if velocity.y > 0 or short_jump:
 			velocity.y += (gravity * gravity_fall_modifier) * delta
 		else:
@@ -289,16 +307,23 @@ func groundpound(delta):
 			groundpound_time += delta
 		else:
 			%Trixie.play_new_animation("Ground Pound Fall")
-			velocity.y += MAX_FALL_SPEED
+			velocity.y = MAX_FALL_SPEED * 1.5
 	else:
 		if get_floor_normal().x != 0:
 			velocity.x = slide_speed/2 * get_floor_normal().x
 			current_state = states.SLIDING
 			groundpound_time = 0
 			return
-		if %Trixie.get_node("AnimationPlayer").current_animation != "Land" and %Trixie.get_node("AnimationPlayer").is_playing():
+		if %Trixie.get_node("AnimationPlayer").current_animation != "Land" and %Trixie.current_anim != "Giggle" and %Trixie.get_node("AnimationPlayer").is_playing():
 			dust_particle_spawn(false)
-		%Trixie.play_new_animation("Land")
+			
+		if  %Trixie.current_anim != "Giggle":
+			%Trixie.play_new_animation("Land")
+		if springJump and %Trixie.current_anim == "Land" and !%Trixie.get_node("AnimationPlayer").is_playing() and !laugh:
+			play_sound(snickerSound,true)
+			%Trixie.play_new_animation("Giggle")
+			laugh = true;
+		
 		if groundpound_end_time < groundpound_end:
 			velocity = Vector2.ZERO
 			play_sound(groundPoundEndSound,true)
@@ -309,7 +334,13 @@ func groundpound(delta):
 				groundpound_time = 0
 				%WalkCollision.disabled = false
 				%PlayerAudioPlayer.stream = null
-				current_state = states.GROUND
+				if springJump:
+					play_sound(springJumpSound,true)
+					current_state = states.AIR
+					velocity.y = SPRINGBOARD_JUMP_VELOCITY
+					springJump = false
+				else:
+					current_state = states.GROUND
 	move_and_slide()
 
 func sitting():
@@ -510,8 +541,9 @@ func dust_particle_spawn(ladder:bool):
 
 #SIGNALS
 func _on_ladder_body_entered(body):
-	ladder_pos_correction = (body.local_to_map(position).x * body.tile_set.tile_size.x) + 16
-	can_use_ladder = true
+	if(body.name == "LevelTiles"):
+		ladder_pos_correction = (body.local_to_map(position).x * body.tile_set.tile_size.x) + 16
+		can_use_ladder = true
 
 func _on_ladder_body_exited(_body):
 	can_use_ladder = false
