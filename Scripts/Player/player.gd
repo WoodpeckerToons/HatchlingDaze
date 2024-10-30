@@ -103,9 +103,9 @@ func _physics_process(delta):
 			if velocity.y < 0:
 				%Trixie.play_new_animation("Jump")
 			else:
-				if double_jump:
+				if double_jump and !Input.is_action_pressed("jump"):
 					%Trixie.play_new_animation("Fall")
-				else:
+				elif !double_jump or Input.is_action_pressed("jump"):
 					%Trixie.play_new_animation("Bounce Attack")
 			#STATE CHANGE
 			if can_use_ladder and Input.is_action_pressed("up"):
