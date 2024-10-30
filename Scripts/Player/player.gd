@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name PlayerScript
 #Variable for the diffiremt player states and current state
-enum states {GROUND,AIR,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
+enum states {GROUND,AIR,BOUNCE_ATTACK,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 @export var current_state = states.AIR
 var back: bool
 var stuff: bool
@@ -103,7 +103,10 @@ func _physics_process(delta):
 			if velocity.y < 0:
 				%Trixie.play_new_animation("Jump")
 			else:
-				%Trixie.play_new_animation("Fall")
+				if double_jump:
+					%Trixie.play_new_animation("Fall")
+				else:
+					%Trixie.play_new_animation("Bounce Attack")
 			#STATE CHANGE
 			if can_use_ladder and Input.is_action_pressed("up"):
 				current_state = states.LADDER
