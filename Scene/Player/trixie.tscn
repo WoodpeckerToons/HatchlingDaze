@@ -7,7 +7,7 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_80uaw"]
 resource_local_to_scene = true
 atlas = ExtResource("2_4met3")
-region = Rect2(210, 228, 70, 76)
+region = Rect2(770, 76, 70, 76)
 margin = Rect2(8, 2, 8, 2)
 
 [node name="Trixie" instance=ExtResource("1_44ueu")]

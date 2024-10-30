@@ -554,6 +554,7 @@ position = Vector2(37, -10)
 playerscript = NodePath("..")
 
 [node name="SmokePattyReturn" type="Sprite2D" parent="."]
+visible = false
 z_index = -1
 position = Vector2(-10, -65)
 texture = ExtResource("16_get8i")
