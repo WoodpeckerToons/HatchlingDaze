@@ -186,7 +186,7 @@ func _physics_process(delta):
 				%Trixie.play_new_animation("Fox Stuffing")
 			if Input.is_action_just_pressed("up"):
 				spawn_pattycake = true
-				%Trixie.play_new_animation("")
+				%Trixie.play_new_animation("Springboard")
 			#STATE CHANGE
 			if !%Trixie.get_node("AnimationPlayer").is_playing():
 				if back:
