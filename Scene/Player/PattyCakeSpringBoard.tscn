@@ -153,10 +153,8 @@ size = Vector2(23, 3)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qh0p"]
 size = Vector2(23, 1.25)
 
-[node name="PattyCakeSpringBoard" type="RigidBody2D" node_paths=PackedStringArray("pattyCakeSprite", "pattyCakeTailSprite", "animPlayer", "audioPlayer")]
-visible = false
+[node name="PattyCakeSpringBoard" type="StaticBody2D" node_paths=PackedStringArray("pattyCakeSprite", "pattyCakeTailSprite", "animPlayer", "audioPlayer")]
 physics_material_override = SubResource("PhysicsMaterial_q4js6")
-lock_rotation = true
 script = ExtResource("1_qffc8")
 pattyCakeSprite = NodePath("Pattcake")
 pattyCakeTailSprite = NodePath("Pattcake/SquishTail")
@@ -212,4 +210,3 @@ shape = SubResource("RectangleShape2D_4qh0p")
 
 [connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]
 [connection signal="body_exited" from="PlayerDetect" to="." method="_on_player_detect_body_exited"]
-[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]

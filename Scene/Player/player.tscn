@@ -168,6 +168,8 @@ shape = SubResource("RectangleShape2D_m5cml")
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -45)
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 script = ExtResource("3_ji3ra")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

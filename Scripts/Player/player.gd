@@ -32,6 +32,7 @@ var short_jump: bool
 var double_jump: bool
 var springJump: bool
 var laugh: bool
+var bounce_attack: bool
 
 #Ladder related variables
 var can_use_ladder: bool
@@ -103,18 +104,21 @@ func _physics_process(delta):
 			if velocity.y < 0:
 				%Trixie.play_new_animation("Jump")
 			else:
-				if double_jump and !Input.is_action_pressed("jump"):
+				if double_jump and !Input.is_action_pressed("jump") and %Trixie.current_anim != "Bounce Attack" and !bounce_attack:
 					%Trixie.play_new_animation("Fall")
-				elif !double_jump or Input.is_action_pressed("jump"):
+				elif !double_jump or Input.is_action_pressed("jump") or bounce_attack:
 					%Trixie.play_new_animation("Bounce Attack")
 			#STATE CHANGE
 			if can_use_ladder and Input.is_action_pressed("up"):
 				current_state = states.LADDER
+				bounce_attack = false
 			if Input.is_action_just_pressed("down"):
 				current_state = states.GROUNDPOUND
+				bounce_attack = false
 				%WalkCollision.disabled = true
 			if is_on_floor():
 				current_state = states.GROUND
+				bounce_attack = false
 		states.LADDER:
 			#NEEDS TO BE CHECKED BEFORE FUNCTION
 			if Input.is_action_pressed("up") and ladder_end:

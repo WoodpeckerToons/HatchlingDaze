@@ -1,4 +1,4 @@
-extends RigidBody2D
+extends StaticBody2D
 class_name Pattycake
 
 
@@ -22,14 +22,16 @@ func _ready():
 	position = playerscript.position
 
 func _process(_delta):
-	if linear_velocity.y > 0:
-		animPlayer.play("Fall")
-	elif  linear_velocity.y == 0 and !playerOnHead and animPlayer.current_animation != "Smoke":
-		animPlayer.play("Idle")
+	pass
+	#if linear_velocity.y > 0:
+	#	animPlayer.play("Fall")
+	#elif  linear_velocity.y == 0 and !playerOnHead and animPlayer.current_animation != "Smoke":
+	#	animPlayer.play("Idle")
 		
 
 func spawn_pattycake():
 	position = playerscript.position
+	position.y -= 10
 	$Pattcake.flip_h = playerscript.get_node("Trixie").flip_h
 	$Pattcake/SquishTail.flip_h = playerscript.get_node("Trixie").flip_h
 	
@@ -39,7 +41,7 @@ func spawn_pattycake():
 	else:
 		$Pattcake.position.x = -7
 		$Pattcake/SquishTail.position.x = -16
-	
+	playerscript.position.x = position.x
 	$MediumCollision.set_deferred("disabled",false)
 	$GroundPoundCollision.set_deferred("disabled",false)
 	$PlayerDetect.set_deferred("monitoring", true)
@@ -60,6 +62,7 @@ func _on_player_detect_body_entered(_body):
 		playerOnHead = true
 		$ResetTimer.stop()
 		%SquishTail.visible = true
+		playerscript.position.x = position.x
 		if playerscript.current_state == playerscript.states.GROUNDPOUND:
 			playerscript.springJump = true
 			$MediumCollision.set_deferred("disabled",true)
