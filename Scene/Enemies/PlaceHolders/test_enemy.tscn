@@ -1,8 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://c57fekessvfvl"]
+[gd_scene load_steps=18 format=3 uid="uid://c57fekessvfvl"]
 
 [ext_resource type="Script" path="res://Scripts/PlaceHolders/test_enemy.gd" id="1_n4xmj"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="1_rjmde"]
 [ext_resource type="Texture2D" uid="uid://c3opaoxa5uwhq" path="res://Sprites/Player/Pattycake Tail.png" id="2_ftuwy"]
+[ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/Honkey_Sound.wav" id="2_yrja1"]
+[ext_resource type="AudioStream" uid="uid://cv8e3kp8q1x0c" path="res://SoundEffects/super-stomp.wav" id="3_xr4h3"]
 [ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="3_xt4aa"]
 
 [sub_resource type="Animation" id="Animation_11fvf"]
@@ -140,15 +142,26 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lg26q"]
-size = Vector2(23, 35)
+size = Vector2(23, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2hlq"]
 size = Vector2(21.5, 2.5)
 
-[node name="TestEnemy" type="StaticBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61ls4"]
+size = Vector2(23, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2roi"]
+size = Vector2(23, 20)
+
+[node name="TestEnemy" type="StaticBody2D" node_paths=PackedStringArray("anim", "time", "audioPlayer")]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_n4xmj")
+anim = NodePath("AnimationPlayer")
+time = NodePath("StompTimer")
+stompSound = ExtResource("2_yrja1")
+groundPoundSound = ExtResource("3_xr4h3")
+audioPlayer = NodePath("AudioStreamPlayer")
 
 [node name="Pattcake" type="Sprite2D" parent="."]
 position = Vector2(-7, -30)
@@ -170,12 +183,13 @@ libraries = {
 }
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, -7.5)
+position = Vector2(0.5, -4)
 shape = SubResource("RectangleShape2D_lg26q")
 
 [node name="HeadColl" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HeadColl"]
 position = Vector2(0.5, -26.75)
@@ -183,5 +197,22 @@ shape = SubResource("RectangleShape2D_l2hlq")
 
 [node name="StompTimer" type="Timer" parent="."]
 
+[node name="GroundPoundedColl" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 9)
+shape = SubResource("RectangleShape2D_61ls4")
+
+[node name="GroundPoundedCooldownReset" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundPoundedCooldownReset"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_y2roi")
+debug_color = Color(0.984308, 0, 0.344809, 0.42)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
 [connection signal="body_entered" from="HeadColl" to="." method="_on_head_coll_body_entered"]
 [connection signal="body_exited" from="HeadColl" to="." method="_on_head_coll_body_exited"]
+[connection signal="timeout" from="StompTimer" to="." method="_on_stomp_timer_timeout"]
+[connection signal="body_exited" from="GroundPoundedCooldownReset" to="." method="_on_ground_pounded_cooldown_reset_body_exited"]

@@ -163,6 +163,8 @@ func _physics_process(delta):
 				current_state = states.GROUNDPOUND
 				%WalkCollision.disabled = true
 		states.GROUNDPOUND:
+			set_collision_mask_value(4,true)
+			set_collision_mask_value(1,false)
 			groundpound(delta)
 		states.SIT:
 			#Function
@@ -344,10 +346,14 @@ func groundpound(delta):
 				%PlayerAudioPlayer.stream = null
 				if springJump:
 					play_sound(springJumpSound,true)
+					set_collision_mask_value(4,false)
+					set_collision_mask_value(1,true)
 					current_state = states.AIR
 					velocity.y = SPRINGBOARD_JUMP_VELOCITY
 					springJump = false
 				else:
+					set_collision_mask_value(4,false)
+					set_collision_mask_value(1,true)
 					current_state = states.GROUND
 	move_and_slide()
 
