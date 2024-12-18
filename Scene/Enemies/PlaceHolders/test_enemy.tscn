@@ -175,7 +175,6 @@ visible = false
 z_index = -1
 position = Vector2(-16, 27)
 texture = ExtResource("2_ftuwy")
-flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

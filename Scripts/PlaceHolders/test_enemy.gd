@@ -6,8 +6,16 @@ extends StaticBody2D
 @export var groundPoundSound : AudioStream
 @export var audioPlayer : AudioStreamPlayer
 
+
+func _ready():
+	
+	if $Pattcake.flip_h:
+		%SquishTail.flip_h = true
+		%SquishTail.position.x = 16
+
 func _on_head_coll_body_entered(body):
 	if body.name == "Player":
+		$"%SquishTail".visible = true
 		if body.get("current_state") != 3:
 			body.set("bounce_attack",true)
 			audioPlayer.stream = stompSound
@@ -30,6 +38,7 @@ func _on_head_coll_body_entered(body):
 
 func _on_stomp_timer_timeout():
 	anim.play("Idle")
+	$"%SquishTail".visible = false
 	get_node("CollisionShape2D").set_deferred("disabled",false)
 	get_node("HeadColl").set_deferred("monitoring",true)
 	time.stop()
