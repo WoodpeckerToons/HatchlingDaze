@@ -154,6 +154,8 @@ size = Vector2(23, 3)
 size = Vector2(23, 1.25)
 
 [node name="PattyCakeSpringBoard" type="StaticBody2D" node_paths=PackedStringArray("pattyCakeSprite", "pattyCakeTailSprite", "animPlayer", "audioPlayer")]
+collision_layer = 9
+collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_q4js6")
 script = ExtResource("1_qffc8")
 pattyCakeSprite = NodePath("Pattcake")
