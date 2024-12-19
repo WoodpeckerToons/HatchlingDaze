@@ -147,11 +147,11 @@ size = Vector2(23, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2hlq"]
 size = Vector2(21.5, 2.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_61ls4"]
-size = Vector2(23, 2)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2roi"]
 size = Vector2(23, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61ls4"]
+size = Vector2(23, 2)
 
 [node name="TestEnemy" type="StaticBody2D" node_paths=PackedStringArray("anim", "time", "audioPlayer")]
 collision_layer = 3
@@ -196,10 +196,6 @@ shape = SubResource("RectangleShape2D_l2hlq")
 
 [node name="StompTimer" type="Timer" parent="."]
 
-[node name="GroundPoundedColl" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, 9)
-shape = SubResource("RectangleShape2D_61ls4")
-
 [node name="GroundPoundedCooldownReset" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
@@ -210,6 +206,13 @@ shape = SubResource("RectangleShape2D_y2roi")
 debug_color = Color(0.984308, 0, 0.344809, 0.42)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 9
+
+[node name="GroundPoundedColl" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.5, 9)
+shape = SubResource("RectangleShape2D_61ls4")
 
 [connection signal="body_entered" from="HeadColl" to="." method="_on_head_coll_body_entered"]
 [connection signal="body_exited" from="HeadColl" to="." method="_on_head_coll_body_exited"]
