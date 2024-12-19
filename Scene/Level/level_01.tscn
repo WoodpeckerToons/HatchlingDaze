@@ -59,4 +59,4 @@ position = Vector2(217, 543)
 position = Vector2(-624, 112)
 
 [node name="TestEnemy" parent="." instance=ExtResource("4_puruw")]
-position = Vector2(576, 375)
+position = Vector2(576, 374)
