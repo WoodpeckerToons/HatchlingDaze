@@ -148,7 +148,7 @@ _data = {
 size = Vector2(23, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wus1i"]
-size = Vector2(23, 3)
+size = Vector2(23, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qh0p"]
 size = Vector2(23, 1.25)
@@ -192,7 +192,7 @@ disabled = true
 debug_color = Color(0.976471, 0, 0.423529, 0.419608)
 
 [node name="GroundPoundCollision" type="CollisionShape2D" parent="."]
-position = Vector2(0, 8.5)
+position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_wus1i")
 disabled = true
 
