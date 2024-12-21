@@ -27,6 +27,8 @@ var last_diredction: float
 @export var gravity_fall_modifier: float = 1.5
 @export var coyote_time: float = 0.08
 @export var slide_speed: float = 750
+@export var slide_friction_Air: float = 3
+@export var slide_friction_Floor: float = 9
 var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
@@ -378,13 +380,14 @@ func sliding(delta):
 	else:
 		%SlideAudioPlayer.stop()
 		%SlideDustParticles.emitting = false
+		
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
 	else:
 		if is_on_floor():
-			velocity.x = move_toward(velocity.x, 0, FRICTION * 0.75)
+			velocity.x = move_toward(velocity.x, 0, slide_friction_Floor)
 		else :
-			velocity.x = move_toward(velocity.x, 0, FRICTION * 0.25)
+			velocity.x = move_toward(velocity.x, 0, slide_friction_Air)
 	move_and_slide()
 	sliding_anim()
 
