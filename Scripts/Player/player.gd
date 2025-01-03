@@ -29,7 +29,8 @@ var last_diredction: float
 @export var slide_speed: float = 750
 @export var slide_friction_Air: float = 3
 @export var slide_friction_Floor: float = 9
-@export var slide_slowdown_speed: float = 5
+@export var slide_airmovment_speed: float = 5
+var current_max_velocity
 var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
@@ -379,13 +380,12 @@ func sliding(delta):
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(abs(velocity.x)/300))
 		else:
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(1))
+		current_max_velocity = velocity.x
 	else:
 		%SlideAudioPlayer.stop()
 		%SlideDustParticles.emitting = false
-		if velocity.x > 0 and direction < 0:
-			velocity.x = move_toward(velocity.x, 0, slide_slowdown_speed)
-		elif  velocity.x < 0 and direction > 0:
-			velocity.x = move_toward(velocity.x, 0, slide_slowdown_speed)
+		if direction !=0:
+			velocity.x = move_toward(velocity.x, abs(current_max_velocity) * direction, slide_airmovment_speed)
 		
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
