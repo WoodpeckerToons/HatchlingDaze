@@ -29,6 +29,7 @@ var last_diredction: float
 @export var slide_speed: float = 750
 @export var slide_friction_Air: float = 3
 @export var slide_friction_Floor: float = 9
+@export var slide_slowdown_speed: float = 5
 var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
@@ -366,6 +367,7 @@ func sitting():
 	move_and_slide()
 
 func sliding(delta):
+	var direction = Input.get_axis("walk_left", "walk_right")
 	if is_on_floor():
 		if velocity.x != 0:
 			%SlideDustParticles.emitting = true
@@ -380,6 +382,10 @@ func sliding(delta):
 	else:
 		%SlideAudioPlayer.stop()
 		%SlideDustParticles.emitting = false
+		if velocity.x > 0 and direction < 0:
+			velocity.x = move_toward(velocity.x, 0, slide_slowdown_speed)
+		elif  velocity.x < 0 and direction > 0:
+			velocity.x = move_toward(velocity.x, 0, slide_slowdown_speed)
 		
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
