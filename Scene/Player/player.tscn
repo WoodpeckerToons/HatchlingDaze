@@ -179,11 +179,11 @@ unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -179.0
-offset_right = -32.0
+offset_left = -153.0
+offset_right = -6.0
 offset_bottom = 49.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
 
 [node name="DebugChangeValues" type="CanvasLayer" parent="."]
 visible = false
