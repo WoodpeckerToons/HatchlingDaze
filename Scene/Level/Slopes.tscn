@@ -11,7 +11,7 @@ tile_map_data = PackedByteArray("AAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAA
 tile_set = ExtResource("1_3r0k7")
 
 [node name="Player" parent="." instance=ExtResource("2_0s1h1")]
-position = Vector2(68, 160)
+position = Vector2(66, 160)
 
 [node name="TestEnemy" parent="." instance=ExtResource("3_m1cas")]
 position = Vector2(1745, 342)
