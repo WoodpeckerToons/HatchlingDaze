@@ -120,7 +120,6 @@ _data = {
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 slide_on_ceiling = false
-floor_constant_speed = true
 floor_snap_length = 15.0
 platform_floor_layers = 4294901760
 script = ExtResource("1_nq67v")
@@ -132,6 +131,8 @@ FRICTION = 12.0
 JUMP_VELOCITY = -340.0
 DOUBLE_JUMP_VELOCITY = -340.0
 MAX_FALL_SPEED = 750.0
+slide_friction_Floor = 5.0
+slide_airmovment_speed = 15.0
 jumpSound = ExtResource("2_he7ua")
 springJumpSound = ExtResource("3_fajjw")
 doubleJumpSound = ExtResource("3_h64u1")

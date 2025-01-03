@@ -17,6 +17,8 @@ config/icon="res://Tina Icon.png"
 
 [display]
 
+window/size/viewport_width=768
+window/size/viewport_height=448
 window/stretch/mode="viewport"
 window/stretch/aspect="keep_width"
 window/stretch/scale_mode="integer"
