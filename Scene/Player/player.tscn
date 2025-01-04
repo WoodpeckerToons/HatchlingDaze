@@ -124,13 +124,14 @@ floor_snap_length = 15.0
 platform_floor_layers = 4294901760
 script = ExtResource("1_nq67v")
 WALK_SPEED = 200.0
-RUN_SPEED = 360.0
+RUN_SPEED = 280.0
 LADDER_UP_SPEED = -160.0
 LADDER_DOWN_SPEED = 400.0
 FRICTION = 12.0
-JUMP_VELOCITY = -340.0
 DOUBLE_JUMP_VELOCITY = -340.0
 MAX_FALL_SPEED = 750.0
+gravity = 1100.0
+gravity_fall_modifier = 1.0
 slide_friction_Air = 2.0
 slide_friction_Floor = 2.0
 slide_airmovment_speed = 14.0
@@ -171,6 +172,8 @@ position = Vector2(0, -45)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 script = ExtResource("3_ji3ra")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
