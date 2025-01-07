@@ -192,19 +192,22 @@ theme_override_font_sizes/font_size = 16
 
 [node name="DebugChangeValues" type="CanvasLayer" parent="."]
 visible = false
+scale = Vector2(0.72, 0.72)
+transform = Transform2D(0.72, 0, 0, 0.72, 0, 0)
 script = ExtResource("4_55c7t")
 
 [node name="Panel" type="Panel" parent="DebugChangeValues"]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -333.0
-offset_right = 270.0
-offset_bottom = 325.0
+offset_left = 4.16667
+offset_top = -233.722
+offset_right = 274.167
+offset_bottom = 424.278
 grow_vertical = 2
 
 [node name="WALK_SPEED" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 23)
+position = Vector2(104.167, 4.16666)
 
 [node name="WALK_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/WALK_SPEED"]
 anchors_preset = 5
@@ -235,7 +238,7 @@ grow_horizontal = 2
 text = "WALK_SPEED:"
 
 [node name="RUN_SPEED" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 73)
+position = Vector2(104.167, 54.1667)
 
 [node name="RUN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/RUN_SPEED"]
 anchors_preset = 5
@@ -260,7 +263,7 @@ grow_horizontal = 2
 text = "RUN_SPEED:"
 
 [node name="FRICTION" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 123)
+position = Vector2(104.167, 104.167)
 
 [node name="FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/FRICTION"]
 anchors_preset = 5
@@ -285,7 +288,7 @@ grow_horizontal = 2
 text = "FRICTION:"
 
 [node name="AIR_FRICTION" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 159)
+position = Vector2(104.167, 140.167)
 
 [node name="AIR_FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/AIR_FRICTION"]
 anchors_preset = 5
@@ -310,7 +313,7 @@ grow_horizontal = 2
 text = "AIR_FRICTION:"
 
 [node name="JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 202)
+position = Vector2(104.167, 183.167)
 
 [node name="JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/JUMP_VELOCITY"]
 anchors_preset = 5
@@ -335,7 +338,7 @@ grow_horizontal = 2
 text = "JUMP_VELOCITY:"
 
 [node name="DOUBLE_JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 252)
+position = Vector2(104.167, 233.167)
 
 [node name="DOUBLE_JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY"]
 anchors_preset = 5
@@ -360,7 +363,7 @@ grow_horizontal = 2
 text = "DOUBLE_JUMP_VELOCITY:"
 
 [node name="MAX_FALL_SPEED" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 302)
+position = Vector2(104.167, 283.167)
 
 [node name="MAX_FALL_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/MAX_FALL_SPEED"]
 anchors_preset = 5
@@ -385,7 +388,7 @@ grow_horizontal = 2
 text = "MAX_FALL_SPEED:"
 
 [node name="gravity" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 352)
+position = Vector2(104.167, 333.167)
 
 [node name="gravity_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity"]
 anchors_preset = 5
@@ -410,7 +413,7 @@ grow_horizontal = 2
 text = "gravity:"
 
 [node name="gravity_fall_modifier" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 402)
+position = Vector2(104.167, 383.167)
 
 [node name="gravity_fall_modifier_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity_fall_modifier"]
 anchors_preset = 5
@@ -435,7 +438,7 @@ grow_horizontal = 2
 text = "gravity_fall_modifier:"
 
 [node name="coyote_time" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 452)
+position = Vector2(104.167, 433.167)
 
 [node name="coyote_time_TextEdit" type="LineEdit" parent="DebugChangeValues/coyote_time"]
 anchors_preset = 5
@@ -460,7 +463,7 @@ grow_horizontal = 2
 text = "coyote_time:"
 
 [node name="slide_speed" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 497)
+position = Vector2(104.167, 478.167)
 
 [node name="slide_speed_TextEdit" type="LineEdit" parent="DebugChangeValues/slide_speed"]
 anchors_preset = 5
@@ -485,7 +488,7 @@ grow_horizontal = 2
 text = "slide_speed:"
 
 [node name="LADDER_UP_SPEED" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 540)
+position = Vector2(104.167, 521.167)
 
 [node name="LADDER_UP_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_UP_SPEED"]
 anchors_preset = 5
@@ -510,7 +513,7 @@ grow_horizontal = 2
 text = "LADDER_UP_SPEED:"
 
 [node name="LADDER_DOWN_SPEED" type="Node2D" parent="DebugChangeValues"]
-position = Vector2(103, 583)
+position = Vector2(104.167, 564.167)
 
 [node name="LADDER_DOWN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_DOWN_SPEED"]
 anchors_preset = 5
