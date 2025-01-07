@@ -192,8 +192,8 @@ func _physics_process(delta):
 				%Trixie.reset_current_anim()
 				%Trixie.play_new_animation_backwards("Pattycake")
 				back = true
-			if Input.is_action_just_pressed("down"):
-				%Trixie.play_new_animation("Fox Stuffing")
+			#if Input.is_action_just_pressed("down"):
+				#%Trixie.play_new_animation("Fox Stuffing")
 			if Input.is_action_just_pressed("up"):
 				spawn_pattycake = true
 				%Trixie.play_new_animation("Springboard")
