@@ -209,7 +209,7 @@ func _physics_process(delta):
 					current_state = states.GROUND
 					spawn_pattycake = false
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
-	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
+	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Direction:" +str(Input.get_axis("walk_left", "walk_right")) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
 
 func player_gravity(delta):
 	if not is_on_floor() and velocity.y <= MAX_FALL_SPEED:
@@ -277,9 +277,10 @@ func movement():
 				velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, FRICTION)
 		else:
 			if running:
-				velocity.x =  move_toward(velocity.x, RUN_SPEED * direction, FRICTION)
+				velocity.x =  move_toward(velocity.x, RUN_SPEED * direction, AIR_FRICTION)
 			else:
-				velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, FRICTION)
+				velocity.x =  move_toward(velocity.x, WALK_SPEED * direction, AIR_FRICTION)
+			
 			if direction < 0 && current_state != states.SLIDING:
 				%Trixie.flip_h = true
 			elif direction > 0 && current_state != states.SLIDING:
@@ -303,10 +304,12 @@ func movement():
 					%Trixie.play_new_animation("Walk")
 			if %Trixie.get_node("AnimationPlayer").current_animation != "Turn":
 				%Trixie.flip_h = true
-	elif direction == 0 && is_on_floor():
-		velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
-		%Trixie.play_new_animation("Idle")
-		
+	elif direction == 0:
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
+			%Trixie.play_new_animation("Idle")
+		else:
+			velocity.x = move_toward(velocity.x, 0, AIR_FRICTION)
 	if velocity.x == 0:
 		running = false
 	move_and_slide()
