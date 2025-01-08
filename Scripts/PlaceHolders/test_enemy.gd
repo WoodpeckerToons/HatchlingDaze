@@ -21,11 +21,11 @@ func _on_head_coll_body_entered(body):
 			audioPlayer.stream = stompSound
 			audioPlayer.play()
 			if Input.is_action_pressed("jump"):
-				body.velocity.y = -350
+				body.velocity.y = -500
 			else:
-				body.velocity.y = -300
+				body.velocity.y = -350
 			anim.play("Stomp")
-			time.wait_time = 0.75
+			time.wait_time = 0.5
 			time.start()
 		else:
 			audioPlayer.stream = groundPoundSound
