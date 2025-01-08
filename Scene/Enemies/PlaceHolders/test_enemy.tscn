@@ -164,6 +164,7 @@ groundPoundSound = ExtResource("3_xr4h3")
 audioPlayer = NodePath("AudioStreamPlayer")
 
 [node name="Pattcake" type="Sprite2D" parent="."]
+z_index = -1
 position = Vector2(-7, -30)
 texture = ExtResource("1_rjmde")
 hframes = 5
