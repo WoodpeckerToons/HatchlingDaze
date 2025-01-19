@@ -1,12 +1,53 @@
 extends Camera2D
 
+@onready var Player:PlayerScript = get_parent();
+# Used for horizontal extend
+var movement_timer:float = 0;
+var movement_extend:bool = false
+# Some values you can mess around with
+@export var movement_ground_lerp:float = 5.0
+@export var movement_air_lerp:float = 5.0
+@export var movement_vertical_offset:float = -32
+@export var movement_horizontal_timer_multiplier:float = 1.0
+@export var movement_horizontal_move_multiplier:float = 2.0
+
 func _ready():
 	set_camera_bound()
 
+func _physics_process(delta:float)->void:
+	if(is_zero_approx(Player.velocity.x)):
+		movement_timer = move_toward(movement_timer,0,delta * movement_horizontal_timer_multiplier)
+		if(movement_timer <= 0): movement_extend = false;
+	else:
+		movement_timer = move_toward(movement_timer,1,delta * movement_horizontal_timer_multiplier)
+		if(movement_timer >= 1): movement_extend = true;
+	# Horizontal Extend Movement
+	if(movement_extend && !is_zero_approx(Player.velocity.x)):
+		drag_horizontal_offset = move_toward(drag_horizontal_offset,sign(Player.velocity.x),delta*movement_horizontal_move_multiplier)
+	if(!movement_extend):
+		drag_horizontal_offset = move_toward(drag_horizontal_offset,0.0,delta * movement_horizontal_move_multiplier)
+	# Vertical Drag movement
+	if(Player.is_on_floor()):
+		position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_ground_lerp,1.0))
+	else:
+		var screen_res = get_viewport_rect().size
+		position.y -= Player.get_position_delta().y
+		position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_air_lerp,1.0))
+		position.y = clamp(position.y,-(screen_res.y * 0.5 * drag_top_margin),screen_res.y * 0.5 * drag_bottom_margin)
+
 func set_camera_bound():
-	var tilemapRect = get_parent().get_parent().get_node("LevelTiles").get_used_rect();
-	var tileMapCellSize = get_parent().get_parent().get_node("LevelTiles").tile_set.tile_size;
-	limit_left =  tilemapRect.position.x * tileMapCellSize.x
-	limit_top = (tilemapRect.position.y + 1 * tileMapCellSize.y + 1)
-	limit_right = tilemapRect.end.x * tileMapCellSize.x
-	limit_bottom = (tilemapRect.end.y * tileMapCellSize.y)
+	# ChrisFurry: Using a control note for camera bounds? ohhh delightfully devilish chris
+	# Note to other programmers: get_tree().current_scene instead of get_parent()
+	# We're using a ReferenceRect because there's nothing quite like it in the Node2D section.
+	var boundRect = get_tree().current_scene.get_node("CameraBounds")
+	if(boundRect is ReferenceRect):
+		limit_left = boundRect.global_position.x
+		limit_top = boundRect.global_position.y
+		limit_right = boundRect.global_position.x + boundRect.size.x
+		limit_bottom = boundRect.global_position.y + boundRect.size.y
+		return
+	# If not found, then reset to the defaults
+	limit_left = -10000000
+	limit_top = -10000000
+	limit_right = 10000000
+	limit_bottom = 10000000
