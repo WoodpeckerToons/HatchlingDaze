@@ -53,6 +53,7 @@ var groundpound_end_time = 0.0
 @export var jumpSound: AudioStream;
 @export var springJumpSound: AudioStream;
 @export var doubleJumpSound: AudioStream;
+@export var groundPoundFall: AudioStream;
 @export var groundPoundEndSound: AudioStream;
 @export var sittingSound: AudioStream;
 @export var snickerSound: AudioStream;
@@ -324,6 +325,7 @@ func groundpound(delta):
 			groundpound_time += delta
 		else:
 			%Trixie.play_new_animation("Ground Pound Fall")
+			play_sound(groundPoundFall,true)
 			velocity.y = MAX_FALL_SPEED * 1.5
 	else:
 		if get_floor_normal().x != 0:
