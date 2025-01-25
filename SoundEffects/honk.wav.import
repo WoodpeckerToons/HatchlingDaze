@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b1ltaxx3qsfd0"
-path="res://.godot/imported/Honkey_Sound.wav-c2f547387e33b778cad1bc6355f165eb.sample"
+path="res://.godot/imported/honk.wav-cb6a590ffc8b8343424ea86e89b9024b.sample"
 
 [deps]
 
-source_file="res://SoundEffects/Honkey_Sound.wav"
-dest_files=["res://.godot/imported/Honkey_Sound.wav-c2f547387e33b778cad1bc6355f165eb.sample"]
+source_file="res://SoundEffects/honk.wav"
+dest_files=["res://.godot/imported/honk.wav-cb6a590ffc8b8343424ea86e89b9024b.sample"]
 
 [params]
 

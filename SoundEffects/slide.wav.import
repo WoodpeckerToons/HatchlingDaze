@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dwlf2gogngspf"
-path="res://.godot/imported/B01_00_01.WAV-d864f606a8da0878c3b7811418e7578b.sample"
+path="res://.godot/imported/slide.wav-749e2d0efb36b101ef634e57d4bbccbf.sample"
 
 [deps]
 
-source_file="res://SoundEffects/B01_00_01.WAV"
-dest_files=["res://.godot/imported/B01_00_01.WAV-d864f606a8da0878c3b7811418e7578b.sample"]
+source_file="res://SoundEffects/slide.wav"
+dest_files=["res://.godot/imported/slide.wav-749e2d0efb36b101ef634e57d4bbccbf.sample"]
 
 [params]
 

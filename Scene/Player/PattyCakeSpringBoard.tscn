@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://bwjmwye8nwrts"]
 
-[ext_resource type="Script" path="res://Scripts/Player/patty_cake_spring_board.gd" id="1_qffc8"]
+[ext_resource type="Script" path="res://Scripts/Player/pattycake_springboard.gd" id="1_qffc8"]
 [ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/Honkey_Sound.wav" id="2_1v5rj"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="2_f8ek7"]
 [ext_resource type="AudioStream" uid="uid://cv8e3kp8q1x0c" path="res://SoundEffects/super-stomp.wav" id="3_tlmah"]
