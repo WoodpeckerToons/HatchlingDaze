@@ -330,6 +330,7 @@ func groundpound(delta):
 	else:
 		if get_floor_normal().x != 0:
 			velocity.x = slide_speed/2 * get_floor_normal().x
+			%PlayerAudioPlayer.stop()
 			current_state = states.SLIDING
 			groundpound_time = 0
 			return
