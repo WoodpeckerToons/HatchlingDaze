@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=4 uid="uid://b4gnl2jjuypsf"]
 
 [ext_resource type="TileSet" uid="uid://dwhmbmd536hjo" path="res://Scene/Level/CuckooClockWoodsTileSet.tres" id="1_objde"]
-[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/Player.tscn" id="2_imw88"]
+[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/player.tscn" id="2_imw88"]
 
 [node name="Node2D" type="Node2D"]
 

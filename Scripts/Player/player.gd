@@ -321,8 +321,9 @@ func groundpound(delta):
 	var groundpound_end = 0.5
 	if !is_on_floor():
 		if groundpound_time < groundpound_hang:
+			if %Trixie.current_anim != "Ground Pound":
+				play_sound(groundPoundStart,false)
 			%Trixie.play_new_animation("Ground Pound")
-			play_sound(groundPoundStart,false)
 			velocity = Vector2.ZERO
 			groundpound_time += delta
 		else:
