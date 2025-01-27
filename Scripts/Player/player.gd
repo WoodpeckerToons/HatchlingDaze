@@ -21,6 +21,7 @@ var last_diredction: float
 @export var AIR_FRICTION: float = 12
 @export var JUMP_VELOCITY: float = -400.0
 @export var DOUBLE_JUMP_VELOCITY: float = -300.0
+@export var GROUND_POUND_CANCEL_VELOCITY: float = -200.0
 @export var SPRINGBOARD_JUMP_VELOCITY: float = -700
 @export var MAX_FALL_SPEED: float = 350
 @export var gravity: float = 750
@@ -34,6 +35,7 @@ var current_max_velocity
 var current_coyote_time: float = 0.0
 var short_jump: bool
 var double_jump: bool
+var ground_pound_cancel: bool
 var springJump: bool
 var laugh: bool
 var bounce_attack: bool
@@ -223,6 +225,7 @@ func player_gravity(delta):
 func player_jump(delta):
 	if is_on_floor():
 		double_jump = true
+		ground_pound_cancel = true
 		current_coyote_time = coyote_time
 		short_jump = false
 	if !is_on_floor() && current_coyote_time > 0:
@@ -326,22 +329,22 @@ func groundpound(delta):
 			%Trixie.play_new_animation("Ground Pound")
 			velocity = Vector2.ZERO
 			groundpound_time += delta
-			if Input.is_action_just_pressed("jump") and double_jump:
+			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
 				groundpound_time = 0
 				current_state = states.AIR
-				velocity.y = DOUBLE_JUMP_VELOCITY
+				velocity.y = GROUND_POUND_CANCEL_VELOCITY
 				play_sound(doubleJumpSound,false)
-				double_jump = false
+				ground_pound_cancel = false
 		else:
 			%Trixie.play_new_animation("Ground Pound Fall")
 			play_sound(groundPoundFall,true)
 			velocity.y = MAX_FALL_SPEED * 1.5
-			if Input.is_action_just_pressed("jump") and double_jump:
+			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
 				groundpound_time = 0
 				current_state = states.AIR
-				velocity.y = DOUBLE_JUMP_VELOCITY
+				velocity.y = GROUND_POUND_CANCEL_VELOCITY
 				play_sound(doubleJumpSound,false)
-				double_jump = false
+				ground_pound_cancel = false
 	else:
 		if get_floor_normal().x != 0:
 			velocity.x = slide_speed/2 * get_floor_normal().x
@@ -524,6 +527,7 @@ func ladder_climbing():
 	velocity.x = 0
 	position.x = ladder_pos_correction
 	double_jump = true
+	ground_pound_cancel = true
 	if Input.is_action_pressed("up"):
 		velocity.y = LADDER_UP_SPEED
 		%Trixie.anim.speed_scale = 1
