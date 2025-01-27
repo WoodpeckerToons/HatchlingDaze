@@ -336,6 +336,12 @@ func groundpound(delta):
 			%Trixie.play_new_animation("Ground Pound Fall")
 			play_sound(groundPoundFall,true)
 			velocity.y = MAX_FALL_SPEED * 1.5
+			if Input.is_action_just_pressed("jump") and double_jump:
+				groundpound_time = 0
+				current_state = states.AIR
+				velocity.y = DOUBLE_JUMP_VELOCITY
+				play_sound(doubleJumpSound,false)
+				double_jump = false
 	else:
 		if get_floor_normal().x != 0:
 			velocity.x = slide_speed/2 * get_floor_normal().x
