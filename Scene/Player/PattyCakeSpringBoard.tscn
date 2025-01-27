@@ -1,11 +1,11 @@
 [gd_scene load_steps=18 format=3 uid="uid://bwjmwye8nwrts"]
 
-[ext_resource type="Script" path="res://Scripts/Player/pattycake_springboard.gd" id="1_qffc8"]
-[ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/honk.wav" id="2_1v5rj"]
-[ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="2_f8ek7"]
-[ext_resource type="AudioStream" uid="uid://cv8e3kp8q1x0c" path="res://SoundEffects/super-stomp.wav" id="3_tlmah"]
-[ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="3_xd87j"]
-[ext_resource type="Texture2D" uid="uid://c3opaoxa5uwhq" path="res://Sprites/Player/Pattycake Tail.png" id="5_bl1eo"]
+[ext_resource type="Script" path="res://Scripts/Player/pattycake_springboard.gd" id="1_2s7gi"]
+[ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/honk.wav" id="2_xmlt0"]
+[ext_resource type="AudioStream" uid="uid://cv8e3kp8q1x0c" path="res://SoundEffects/super-stomp.wav" id="3_biqmm"]
+[ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="4_ipnmy"]
+[ext_resource type="Texture2D" uid="uid://c3opaoxa5uwhq" path="res://Sprites/Player/Pattycake Tail.png" id="5_h4cfc"]
+[ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="6_ef2xi"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q4js6"]
 rough = true
@@ -98,7 +98,7 @@ tracks/1/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_xd87j")
+"stream": ExtResource("6_ef2xi")
 }],
 "times": PackedFloat32Array(0.1)
 }
@@ -171,18 +171,18 @@ size = Vector2(23, 1.25)
 collision_layer = 9
 collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_q4js6")
-script = ExtResource("1_qffc8")
+script = ExtResource("1_2s7gi")
 pattyCakeSprite = NodePath("Pattcake")
 pattyCakeTailSprite = NodePath("Pattcake/SquishTail")
 animPlayer = NodePath("AnimationPlayer")
-stompSound = ExtResource("2_1v5rj")
-groundPoundSound = ExtResource("3_tlmah")
+stompSound = ExtResource("2_xmlt0")
+groundPoundSound = ExtResource("3_biqmm")
 audioPlayer = NodePath("AudioStreamPlayer")
 
 [node name="Pattcake" type="Sprite2D" parent="."]
 z_index = -1
 position = Vector2(-7, -30)
-texture = ExtResource("2_f8ek7")
+texture = ExtResource("4_ipnmy")
 hframes = 5
 vframes = 3
 frame = 2
@@ -192,7 +192,7 @@ unique_name_in_owner = true
 visible = false
 z_index = -1
 position = Vector2(-16, 27)
-texture = ExtResource("5_bl1eo")
+texture = ExtResource("5_h4cfc")
 flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
