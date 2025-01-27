@@ -16,7 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://cjtw47ijnklse" path="res://SoundEffects/snicker.mp3" id="6_vuqo1"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/slide.wav" id="11_db5ja"]
 [ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
-[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattyCakeSpringBoard.tscn" id="13_erapr"]
+[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattycakeSpringboard.tscn" id="13_erapr"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="16_get8i"]
 [ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="17_7va34"]
 

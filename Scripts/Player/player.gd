@@ -317,7 +317,7 @@ func movement():
 	move_and_slide()
 
 func groundpound(delta):
-	var groundpound_hang = 0.7
+	var groundpound_hang = 0.6
 	var groundpound_end = 0.5
 	if !is_on_floor():
 		if groundpound_time < groundpound_hang:
