@@ -4,6 +4,7 @@ class_name PlayerScript
 enum states {GROUND,AIR,BOUNCE_ATTACK,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 @export var current_state = states.AIR
 var back: bool
+var on_springboard: bool
 var stuff: bool
 var ride: bool
 var spawn_pattycake: bool
@@ -312,7 +313,10 @@ func movement():
 	elif direction == 0:
 		if is_on_floor():
 			velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
-			%Trixie.play_new_animation("Idle")
+			if on_springboard:
+				%Trixie.play_new_animation("Springboard Land")
+			else:
+				%Trixie.play_new_animation("Idle")
 		else:
 			velocity.x = move_toward(velocity.x, 0, AIR_FRICTION)
 	if velocity.x == 0:

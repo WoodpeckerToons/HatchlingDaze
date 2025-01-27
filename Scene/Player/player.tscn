@@ -1,7 +1,7 @@
 [gd_scene load_steps=30 format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
-[ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/Trixie.tscn" id="2_dw322"]
+[ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/trixie.tscn" id="2_dw322"]
 [ext_resource type="AudioStream" uid="uid://bcbefvv6cal6w" path="res://SoundEffects/jump.wav" id="2_he7ua"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="3_1c4fy"]
 [ext_resource type="AudioStream" uid="uid://dop4lgjf28kjf" path="res://SoundEffects/spring.wav" id="3_fajjw"]
@@ -16,7 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://cjtw47ijnklse" path="res://SoundEffects/snicker.mp3" id="6_vuqo1"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/slide.wav" id="11_db5ja"]
 [ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
-[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattycakeSpringboard.tscn" id="13_erapr"]
+[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattyCakeSpringBoard.tscn" id="13_erapr"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="16_get8i"]
 [ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="17_7va34"]
 
@@ -569,7 +569,6 @@ position = Vector2(37, -10)
 playerscript = NodePath("..")
 
 [node name="SmokePattyReturn" type="Sprite2D" parent="."]
-visible = false
 z_index = -1
 position = Vector2(-10, -65)
 texture = ExtResource("16_get8i")

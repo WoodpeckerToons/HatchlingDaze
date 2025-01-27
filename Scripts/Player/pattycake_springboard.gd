@@ -57,8 +57,12 @@ func set_invisible():
 	playerscript.get_node("SmokePattyReturn/AnimationPlayer").play("smoke")
 	visible = false
 
-func _on_player_detect_body_entered(_body):
+func stop_player_landanim():
+	get_parent().set("on_springboard",false)
+
+func _on_player_detect_body_entered(body):
 	if playerscript.velocity.y >= 0:
+		body.set("on_springboard",true)
 		playerOnHead = true
 		$ResetTimer.stop()
 		%SquishTail.visible = true
@@ -74,7 +78,8 @@ func _on_player_detect_body_entered(_body):
 			audioPlayer.play()
 			animPlayer.play("Stomp")
 
-func _on_player_detect_body_exited(_body):
+func _on_player_detect_body_exited(body):
+	body.set("on_springboard",false)
 	playerOnHead = false
 	animPlayer.play("Idle")
 	%SquishTail.visible = false
