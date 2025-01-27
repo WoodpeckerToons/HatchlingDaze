@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://c17o1oek1fxvh"]
 
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderTiles.png" id="1_jtv0p"]
-[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/player.tscn" id="2_f8do3"]
+[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/Player.tscn" id="2_f8do3"]
 [ext_resource type="PackedScene" uid="uid://dga2af28vbt1m" path="res://Scene/Level_Obj/ladder_end.tscn" id="4_5pqnm"]
 [ext_resource type="PackedScene" uid="uid://c57fekessvfvl" path="res://Scene/Enemies/PlaceHolders/test_enemy.tscn" id="4_puruw"]
 
