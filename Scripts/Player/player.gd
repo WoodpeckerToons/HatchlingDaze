@@ -72,6 +72,12 @@ func _physics_process(delta):
 	if current_state != states.SLIDING:
 		%SlideAudioPlayer.stop()
 		
+	if Input.is_action_just_pressed("PattyHold"):
+		if %PattyCakeSpringBoard.visible:
+			if %PattyCakeSpringBoard.playerOnHead:
+				return
+			%PattyCakeSpringBoard.dispawm_pattycake()
+		
 	match current_state:
 		states.GROUND:
 			#FUNCTION
@@ -97,10 +103,6 @@ func _physics_process(delta):
 				current_state = states.LADDER
 			if Input.is_action_just_pressed("PattyHold"):
 				if %PattyCakeSpringBoard.visible:
-					if %PattyCakeSpringBoard.playerOnHead:
-						return
-					%PattyCakeSpringBoard.dispawm_pattycake()
-					current_state = states.GROUND
 					return
 				%Trixie.play_new_animation("Pattycake")
 				current_state = states.PATTY_HOLD
@@ -358,7 +360,8 @@ func groundpound(delta):
 			return
 		if %Trixie.get_node("AnimationPlayer").current_animation != "Land" and %Trixie.current_anim != "Giggle" and %Trixie.get_node("AnimationPlayer").is_playing():
 			dust_particle_spawn(false)
-			
+		double_jump = true
+		ground_pound_cancel = true
 		if  %Trixie.current_anim != "Giggle":
 			%Trixie.play_new_animation("Land")
 		if springJump and %Trixie.current_anim == "Land" and !%Trixie.get_node("AnimationPlayer").is_playing() and !laugh:
