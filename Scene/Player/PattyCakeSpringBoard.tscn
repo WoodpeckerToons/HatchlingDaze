@@ -159,7 +159,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gf6jy"]
-size = Vector2(23, 12)
+size = Vector2(23, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wus1i"]
 size = Vector2(23, 2)
@@ -201,7 +201,7 @@ libraries = {
 }
 
 [node name="MediumCollision" type="CollisionShape2D" parent="."]
-position = Vector2(0, 4)
+position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_gf6jy")
 disabled = true
 debug_color = Color(0.976471, 0, 0.423529, 0.419608)
