@@ -39,7 +39,6 @@ var double_jump: bool
 var ground_pound_cancel: bool
 var springJump: bool
 var laugh: bool
-var slide_cancel: bool
 var bounce_attack: bool
 
 #Ladder related variables
@@ -217,7 +216,7 @@ func _physics_process(delta):
 					current_state = states.GROUND
 					spawn_pattycake = false
 	#Debug Stuff TO DELETE LATER!!!!!!!!!
-	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Direction:" +str(Input.get_axis("walk_left", "walk_right")) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing()) + "\n" + "SlideCancel = " + str(slide_cancel)
+	%DebugLabel.text = "Movement speed = " +str(velocity.x).pad_decimals(2) + "\n" + "Direction:" +str(Input.get_axis("walk_left", "walk_right")) + "\n" + "Floor Normal X = " + str(get_floor_normal().x).pad_decimals(2) + "\n" + "Flip = " + str(%Trixie.flip_h) + "\n"  + "Gravity = " + str(velocity.y).pad_decimals(3) + "\n" + "current_coyote_time: " + str(current_coyote_time).pad_decimals(3) + "\n" + "double_jump = " + str(double_jump) + "\n" + "Current State = " + states.keys()[current_state] + "\n" + "Current Anim = " + %Trixie.current_anim + "\n" + "Tap Timer = " + str(double_tap_timer) + "\n" + "Running = " + str(running) + "\n" + "AnimPlaying = " + str(%Trixie.get_node("AnimationPlayer").is_playing())
 
 func player_gravity(delta):
 	if not is_on_floor() and velocity.y <= MAX_FALL_SPEED:
@@ -402,11 +401,6 @@ func sitting():
 func sliding(delta):
 	var direction = Input.get_axis("walk_left", "walk_right")
 	if is_on_floor():
-		if slide_cancel:
-			current_state = states.GROUND
-			slide_cancel = false
-			return
-		
 		if velocity.x != 0:
 			%SlideDustParticles.emitting = true
 		else:
@@ -419,7 +413,6 @@ func sliding(delta):
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(1))
 		current_max_velocity = velocity.x
 	else:
-		slide_cancel = !Input.is_action_pressed("jump")
 		%SlideAudioPlayer.stop()
 		%SlideDustParticles.emitting = false
 		if direction !=0:
