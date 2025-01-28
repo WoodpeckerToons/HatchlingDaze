@@ -79,7 +79,8 @@ func _on_player_detect_body_entered(body):
 			animPlayer.play("Stomp")
 
 func _on_player_detect_body_exited(body):
-	body.set("on_springboard",false)
+	playerscript.on_springboard = false
+	playerscript.springJump = false
 	playerOnHead = false
 	animPlayer.play("Idle")
 	%SquishTail.visible = false
