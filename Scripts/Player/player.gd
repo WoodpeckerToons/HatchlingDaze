@@ -417,7 +417,8 @@ func sliding(delta):
 		%SlideDustParticles.emitting = false
 		if direction !=0:
 			velocity.x = move_toward(velocity.x, abs(current_max_velocity) * direction, slide_airmovment_speed)
-		
+		if Input.is_action_just_released("jump"):
+			current_state = states.AIR
 	if get_floor_normal().x != 0:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
 	else:
