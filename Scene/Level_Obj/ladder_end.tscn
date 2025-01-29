@@ -9,7 +9,6 @@ size = Vector2(32, 3)
 size = Vector2(20, 2)
 
 [node name="ladder_end" type="StaticBody2D"]
-collision_mask = 0
 
 [node name="ladder_sprite" type="Sprite2D" parent="."]
 z_index = -1

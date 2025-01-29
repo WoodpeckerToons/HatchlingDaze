@@ -78,7 +78,7 @@ func _on_player_detect_body_entered(body):
 			audioPlayer.play()
 			animPlayer.play("Stomp")
 
-func _on_player_detect_body_exited(body):
+func _on_player_detect_body_exited(_body):
 	playerscript.on_springboard = false
 	playerscript.springJump = false
 	playerOnHead = false
