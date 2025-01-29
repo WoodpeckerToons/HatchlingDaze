@@ -39,7 +39,9 @@ func set_camera_bound():
 	# ChrisFurry: Using a control note for camera bounds? ohhh delightfully devilish chris
 	# Note to other programmers: get_tree().current_scene instead of get_parent()
 	# We're using a ReferenceRect because there's nothing quite like it in the Node2D section.
-	var boundRect = get_tree().current_scene.get_node("CameraBounds")
+	#var boundRect = get_tree().current_scene.get_node("CameraBounds")
+	#Change back to get_parent due to trying out a game scene set up
+	var boundRect = get_parent().get_parent().get_node("CameraBounds")
 	if(boundRect is ReferenceRect):
 		limit_left = boundRect.global_position.x
 		limit_top = boundRect.global_position.y

@@ -1,0 +1,117 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2rl0q8mr1upf"]
+
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_311fi"]
+[ext_resource type="Script" path="res://Scripts/levelmanager.gd" id="2_8rwbs"]
+[ext_resource type="PackedScene" uid="uid://b0b38ndprshyt" path="res://Scene/Level/Slopes.tscn" id="3_nifke"]
+[ext_resource type="PackedScene" uid="uid://c17o1oek1fxvh" path="res://Scene/Level/level_01.tscn" id="4_tqah7"]
+[ext_resource type="PackedScene" uid="uid://b4gnl2jjuypsf" path="res://Scene/Level/CuckooClockWoods.tscn" id="5_4s7m5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_33men"]
+font_size = 43
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b4pun"]
+font_size = 43
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="main" type="Node"]
+
+[node name="Menus" type="Node" parent="." node_paths=PackedStringArray("level_manager_script", "main_menu", "level_select")]
+script = ExtResource("1_311fi")
+level_manager_script = NodePath("../Level")
+main_menu = NodePath("MainMenu")
+level_select = NodePath("LevelSelect")
+
+[node name="MainMenu" type="Control" parent="Menus"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title Label" type="Label" parent="Menus/MainMenu"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_33men")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level Select Button" type="Button" parent="Menus/MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level Select
+"
+
+[node name="LevelSelect" type="Control" parent="Menus"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Menus/LevelSelect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "Level Select"
+label_settings = SubResource("LabelSettings_b4pun")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Levels button container" type="VBoxContainer" parent="Menus/LevelSelect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -15.5
+offset_right = 47.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slope Level Button" type="Button" parent="Menus/LevelSelect/Levels button container"]
+layout_mode = 2
+text = "Slope Level"
+
+[node name="Test Level Button" type="Button" parent="Menus/LevelSelect/Levels button container"]
+layout_mode = 2
+text = "Test Level"
+
+[node name="Cuckoo Clock Woods Button" type="Button" parent="Menus/LevelSelect/Levels button container"]
+layout_mode = 2
+text = "Cuckoo Clock Woods"
+
+[node name="Player" type="Node" parent="."]
+
+[node name="Level" type="Node" parent="."]
+script = ExtResource("2_8rwbs")
+levels = Array[PackedScene]([ExtResource("3_nifke"), ExtResource("4_tqah7"), ExtResource("5_4s7m5")])
+
+[connection signal="button_down" from="Menus/MainMenu/Level Select Button" to="Menus" method="_on_level_select_button_button_down"]
+[connection signal="button_down" from="Menus/LevelSelect/Levels button container/Slope Level Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/Slopes.tscn"]]
+[connection signal="button_down" from="Menus/LevelSelect/Levels button container/Test Level Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/level_01.tscn"]]
+[connection signal="button_down" from="Menus/LevelSelect/Levels button container/Cuckoo Clock Woods Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/CuckooClockWoods.tscn"]]
