@@ -1,8 +1,9 @@
 extends CharacterBody2D
 class_name PlayerScript
 #Variable for the diffiremt player states and current state
-enum states {GROUND,AIR,BOUNCE_ATTACK,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
+enum states {NONE,GROUND,AIR,BOUNCE_ATTACK,GROUNDPOUND,SLIDING,SIT,LADDER,LADDER_END,PATTY_HOLD}
 @export var current_state = states.AIR
+@onready var level_node : Node = get_tree().current_scene.get_node("Level")
 var back: bool
 var on_springboard: bool
 var stuff: bool
@@ -67,6 +68,13 @@ var groundpound_end_time = 0.0
 @export var meteorSound: AudioStream;
 @export var bounceSound: AudioStream;
 
+func start_level():
+	position = level_node.get_child(0).get_node("Start_Point").position
+	visible = true
+	get_node("Camera2D").enabled = true;
+	%DebugLabel.visible = true
+	current_state = states.GROUND
+
 
 func _physics_process(delta):
 	if current_state != states.SLIDING:
@@ -79,6 +87,11 @@ func _physics_process(delta):
 			%PattyCakeSpringBoard.dispawm_pattycake()
 		
 	match current_state:
+		states.NONE:
+			visible = false
+			get_node("Camera2D").enabled = false
+			%DebugLabel.visible = false
+			pass
 		states.GROUND:
 			#FUNCTION
 			movement()

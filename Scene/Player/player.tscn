@@ -160,6 +160,7 @@ slide_on_ceiling = false
 floor_snap_length = 15.0
 platform_floor_layers = 4294901760
 script = ExtResource("1_nq67v")
+current_state = 0
 WALK_SPEED = 200.0
 RUN_SPEED = 280.0
 LADDER_UP_SPEED = -160.0

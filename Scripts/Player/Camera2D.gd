@@ -1,6 +1,8 @@
 extends Camera2D
+class_name Player_Camera
 
 @onready var Player:PlayerScript = get_parent();
+@onready var level_node : Node = get_tree().current_scene.get_node("Level")
 # Used for horizontal extend
 var movement_timer:float = 0;
 var movement_extend:bool = false
@@ -12,7 +14,8 @@ var movement_extend:bool = false
 @export var movement_horizontal_move_multiplier:float = 2.0
 
 func _ready():
-	set_camera_bound()
+	pass
+	#set_camera_bound()
 
 func _physics_process(delta:float)->void:
 	if(is_zero_approx(Player.velocity.x)):
@@ -40,8 +43,8 @@ func set_camera_bound():
 	# Note to other programmers: get_tree().current_scene instead of get_parent()
 	# We're using a ReferenceRect because there's nothing quite like it in the Node2D section.
 	#var boundRect = get_tree().current_scene.get_node("CameraBounds")
-	#Change back to get_parent due to trying out a game scene set up
-	var boundRect = get_parent().get_parent().get_node("CameraBounds")
+	#Phino: Change it a bit due to trying out a new game scene set up
+	var boundRect = level_node.get_child(0).get_node("CameraBounds")
 	if(boundRect is ReferenceRect):
 		limit_left = boundRect.global_position.x
 		limit_top = boundRect.global_position.y

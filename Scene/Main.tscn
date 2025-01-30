@@ -1,10 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://b2rl0q8mr1upf"]
+[gd_scene load_steps=6 format=3 uid="uid://b2rl0q8mr1upf"]
 
 [ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_311fi"]
 [ext_resource type="Script" path="res://Scripts/levelmanager.gd" id="2_8rwbs"]
-[ext_resource type="PackedScene" uid="uid://b0b38ndprshyt" path="res://Scene/Level/Slopes.tscn" id="3_nifke"]
-[ext_resource type="PackedScene" uid="uid://c17o1oek1fxvh" path="res://Scene/Level/level_01.tscn" id="4_tqah7"]
-[ext_resource type="PackedScene" uid="uid://b4gnl2jjuypsf" path="res://Scene/Level/CuckooClockWoods.tscn" id="5_4s7m5"]
+[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/Player.tscn" id="2_wdqlq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_33men"]
 font_size = 43
@@ -107,9 +105,11 @@ text = "Cuckoo Clock Woods"
 
 [node name="Player" type="Node" parent="."]
 
-[node name="Level" type="Node" parent="."]
+[node name="Player" parent="Player" instance=ExtResource("2_wdqlq")]
+
+[node name="Level" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("2_8rwbs")
-levels = Array[PackedScene]([ExtResource("3_nifke"), ExtResource("4_tqah7"), ExtResource("5_4s7m5")])
+player = NodePath("../Player/Player")
 
 [connection signal="button_down" from="Menus/MainMenu/Level Select Button" to="Menus" method="_on_level_select_button_button_down"]
 [connection signal="button_down" from="Menus/LevelSelect/Levels button container/Slope Level Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/Slopes.tscn"]]
