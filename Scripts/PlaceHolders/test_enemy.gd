@@ -16,7 +16,7 @@ func _ready():
 func _on_head_coll_body_entered(body):
 	if body.name == "Player":
 		$"%SquishTail".visible = true
-		if body.get("current_state") != 3:
+		if body.get("current_state") != 4:
 			body.set("bounce_attack",true)
 			audioPlayer.stream = stompSound
 			audioPlayer.play()
