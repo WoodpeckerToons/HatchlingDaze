@@ -57,6 +57,12 @@ func set_invisible():
 	playerscript.get_node("SmokePattyReturn/AnimationPlayer").play("smoke")
 	visible = false
 
+func force_dispawn():
+	$PlayerDetect.set_deferred("monitoring", false)
+	$MediumCollision.set_deferred("disabled",true)
+	$GroundPoundCollision.set_deferred("disabled",true)
+	visible = false
+
 func stop_player_landanim():
 	get_parent().set("on_springboard",false)
 

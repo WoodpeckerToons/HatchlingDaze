@@ -100,9 +100,15 @@ func _physics_process(delta):
 			%PlayerAudioPlayer.stop()
 			%SlideDustParticles.emitting = false
 			%Trixie.anim.speed_scale = 1
+			set_collision_mask_value(4,false)
+			set_collision_mask_value(1,true)
+			groundpound_time = 0
+			groundpound_end_time = 0
 			if velocity != Vector2.ZERO:
 				velocity = Vector2.ZERO
 				move_and_slide()
+			if %PattyCakeSpringBoard.visible:
+				%PattyCakeSpringBoard.call("force_dispawn")
 			pass
 		states.GROUND:
 			#FUNCTION
