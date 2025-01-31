@@ -183,6 +183,9 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("jump") and !is_on_floor():
 				%Trixie.anim.speed_scale = 1
 				current_state = states.AIR
+			if !is_on_floor() and !can_use_ladder:
+				%Trixie.anim.speed_scale = 1
+				current_state = states.AIR
 		states.LADDER_END:
 			if ladder_top:
 				ladder_enter()
