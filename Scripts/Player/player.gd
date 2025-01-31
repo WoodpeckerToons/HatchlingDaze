@@ -74,6 +74,12 @@ func start_level():
 	get_node("Camera2D").enabled = true;
 	%DebugLabel.visible = true
 	current_state = states.GROUND
+	
+func leave_level():
+	visible = false
+	get_node("Camera2D").enabled = false;
+	%DebugLabel.visible = false
+	current_state = states.NONE
 
 
 func _physics_process(delta):
@@ -91,6 +97,12 @@ func _physics_process(delta):
 			visible = false
 			get_node("Camera2D").enabled = false
 			%DebugLabel.visible = false
+			%PlayerAudioPlayer.stop()
+			%SlideDustParticles.emitting = false
+			%Trixie.anim.speed_scale = 1
+			if velocity != Vector2.ZERO:
+				velocity = Vector2.ZERO
+				move_and_slide()
 			pass
 		states.GROUND:
 			#FUNCTION
