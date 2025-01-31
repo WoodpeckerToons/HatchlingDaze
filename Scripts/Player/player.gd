@@ -368,6 +368,8 @@ func groundpound(delta):
 			groundpound_time += delta
 			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
 				groundpound_time = 0
+				set_collision_mask_value(4,false)
+				set_collision_mask_value(1,true)
 				current_state = states.AIR
 				velocity.y = GROUND_POUND_CANCEL_VELOCITY
 				play_sound(doubleJumpSound,false)
