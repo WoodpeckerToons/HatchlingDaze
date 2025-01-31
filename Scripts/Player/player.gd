@@ -155,6 +155,8 @@ func _physics_process(delta):
 				current_state = states.LADDER
 				bounce_attack = false
 			if Input.is_action_just_pressed("down"):
+				set_collision_mask_value(4,true)
+				set_collision_mask_value(1,false)
 				current_state = states.GROUNDPOUND
 				bounce_attack = false
 				%WalkCollision.disabled = true
@@ -205,8 +207,6 @@ func _physics_process(delta):
 				current_state = states.GROUNDPOUND
 				%WalkCollision.disabled = true
 		states.GROUNDPOUND:
-			set_collision_mask_value(4,true)
-			set_collision_mask_value(1,false)
 			groundpound(delta)
 		states.SIT:
 			#Function
@@ -380,6 +380,8 @@ func groundpound(delta):
 			velocity.y = MAX_FALL_SPEED * 1.5
 			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
 				groundpound_time = 0
+				set_collision_mask_value(4,false)
+				set_collision_mask_value(1,true)
 				current_state = states.AIR
 				velocity.y = GROUND_POUND_CANCEL_VELOCITY
 				play_sound(doubleJumpSound,false)
