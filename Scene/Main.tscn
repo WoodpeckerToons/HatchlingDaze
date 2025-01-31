@@ -103,6 +103,8 @@ text = "Test Level"
 layout_mode = 2
 text = "Cuckoo Clock Woods"
 
+[node name="Pause Menu" type="Node" parent="."]
+
 [node name="Player" type="Node" parent="."]
 
 [node name="Player" parent="Player" instance=ExtResource("2_wdqlq")]

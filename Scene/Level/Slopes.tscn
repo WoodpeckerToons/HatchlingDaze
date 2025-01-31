@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=4 uid="uid://b0b38ndprshyt"]
+[gd_scene load_steps=7 format=4 uid="uid://b0b38ndprshyt"]
 
 [ext_resource type="TileSet" uid="uid://mcaug1tik4se" path="res://Scene/Level/levelTilest.tres" id="1_3r0k7"]
+[ext_resource type="PackedScene" uid="uid://crlnhe2pd446n" path="res://Scene/Level_Obj/start_point.tscn" id="1_pyoip"]
 [ext_resource type="PackedScene" uid="uid://c57fekessvfvl" path="res://Scene/Enemies/PlaceHolders/test_enemy.tscn" id="3_m1cas"]
 [ext_resource type="Texture2D" uid="uid://rdsi50r64iax" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderBackground.png" id="4_c88j6"]
 
@@ -15,8 +16,8 @@ sources/0 = SubResource("TileSetAtlasSource_pdfd6")
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Start_Point" type="Node2D" parent="."]
-position = Vector2(66, 160)
+[node name="Start_Point" parent="." instance=ExtResource("1_pyoip")]
+position = Vector2(44, 158)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_right = 2208.0

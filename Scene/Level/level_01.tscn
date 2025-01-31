@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=4 uid="uid://c17o1oek1fxvh"]
+[gd_scene load_steps=7 format=4 uid="uid://c17o1oek1fxvh"]
 
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderTiles.png" id="1_jtv0p"]
+[ext_resource type="PackedScene" uid="uid://crlnhe2pd446n" path="res://Scene/Level_Obj/start_point.tscn" id="1_ruxna"]
 [ext_resource type="PackedScene" uid="uid://dga2af28vbt1m" path="res://Scene/Level_Obj/ladder_end.tscn" id="4_5pqnm"]
 [ext_resource type="PackedScene" uid="uid://c57fekessvfvl" path="res://Scene/Enemies/PlaceHolders/test_enemy.tscn" id="4_puruw"]
 
@@ -44,8 +45,8 @@ sources/1 = SubResource("TileSetAtlasSource_83n3o")
 
 [node name="Level01" type="Node2D"]
 
-[node name="Start_Point" type="Node2D" parent="."]
-position = Vector2(-496, 543)
+[node name="Start_Point" parent="." instance=ExtResource("1_ruxna")]
+position = Vector2(-129, 543)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_left = -736.0

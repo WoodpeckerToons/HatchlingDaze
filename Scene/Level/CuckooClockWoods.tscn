@@ -1,11 +1,12 @@
-[gd_scene load_steps=2 format=4 uid="uid://b4gnl2jjuypsf"]
+[gd_scene load_steps=3 format=4 uid="uid://b4gnl2jjuypsf"]
 
 [ext_resource type="TileSet" uid="uid://dwhmbmd536hjo" path="res://Scene/Level/CuckooClockWoodsTileSet.tres" id="1_objde"]
+[ext_resource type="PackedScene" uid="uid://crlnhe2pd446n" path="res://Scene/Level_Obj/start_point.tscn" id="2_8aeir"]
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Start_Point" type="Node2D" parent="."]
-position = Vector2(-159, 0)
+[node name="Start_Point" parent="." instance=ExtResource("2_8aeir")]
+position = Vector2(-173, -2)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_left = -224.0
