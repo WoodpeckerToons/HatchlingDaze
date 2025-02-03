@@ -10,8 +10,8 @@ position = Vector2(-173, -2)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_left = -224.0
-offset_top = -192.0
-offset_right = 5792.0
+offset_top = -1312.0
+offset_right = 10752.0
 offset_bottom = 640.0
 
 [node name="LevelTiles" type="TileMapLayer" parent="."]
