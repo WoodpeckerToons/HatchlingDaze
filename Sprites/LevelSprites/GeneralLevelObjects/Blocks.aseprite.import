@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwt07dp6smqxs"
-path="res://.godot/imported/Blocks.png-049e032e4d4f66082d0b15d3eefabb38.ctex"
+uid="uid://bcmchuxhtmmvu"
+path="res://.godot/imported/Blocks.aseprite-a1ef05c99048fbf3e65cbe5f735d3dc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/LevelSprites/PlaceHolderLevel/Blocks.png"
-dest_files=["res://.godot/imported/Blocks.png-049e032e4d4f66082d0b15d3eefabb38.ctex"]
+source_file="res://Sprites/LevelSprites/GeneralLevelObjects/Blocks.aseprite"
+dest_files=["res://.godot/imported/Blocks.aseprite-a1ef05c99048fbf3e65cbe5f735d3dc9.ctex"]
 
 [params]
 
