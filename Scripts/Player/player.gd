@@ -455,7 +455,7 @@ func sliding(delta):
 		%SlideDustParticles.emitting = false
 		if direction !=0:
 			velocity.x = move_toward(velocity.x, abs(current_max_velocity) * direction, slide_airmovment_speed)
-	if get_floor_normal().x != 0:
+	if get_floor_normal().x != 0 and abs(velocity.x) < 800:
 		velocity.x += (slide_speed * get_floor_normal().x) * delta
 	else:
 		if is_on_floor():
