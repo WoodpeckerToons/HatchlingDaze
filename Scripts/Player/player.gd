@@ -568,6 +568,8 @@ func sliding_anim():
 					%Trixie.play_new_animation("FW Fall")#FW
 
 func ladder_climbing():
+	set_collision_mask_value(4,false)
+	set_collision_mask_value(1,true)
 	velocity.x = 0
 	position.x = ladder_pos_correction
 	double_jump = true
