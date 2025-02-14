@@ -161,8 +161,11 @@ func _physics_process(delta):
 				bounce_attack = false
 				%WalkCollision.disabled = true
 			if is_on_floor():
-				current_state = states.GROUND
-				bounce_attack = false
+				if Input.is_action_pressed("jump"):
+					current_state = states.SIT
+				else:
+					current_state = states.GROUND
+					bounce_attack = false
 		states.LADDER:
 			#NEEDS TO BE CHECKED BEFORE FUNCTION
 			if Input.is_action_pressed("up") and ladder_end:
@@ -214,7 +217,7 @@ func _physics_process(delta):
 		states.SIT:
 			#Function
 			sitting()
-			if Input.is_action_just_pressed("jump")  and is_on_floor():
+			if Input.is_action_just_pressed("jump") and is_on_floor():
 				velocity.y = JUMP_VELOCITY
 				%Trixie.play_new_animation("Sit Idle")
 				play_sound(jumpSound,false)
@@ -222,7 +225,7 @@ func _physics_process(delta):
 			#STATE CHANGE
 			if get_floor_normal().x != 0:
 				current_state = states.SLIDING
-			if !Input.is_action_pressed("down"):
+			if !Input.is_action_pressed("down") and !Input.is_action_pressed("jump"):
 				%WalkCollision.disabled = false
 				%PlayerAudioPlayer.stream = null
 				current_state = states.GROUND
