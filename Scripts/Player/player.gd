@@ -200,7 +200,7 @@ func _physics_process(delta):
 			player_jump(delta)
 			player_gravity(delta)
 			#STATE CHANGE
-			if Input.is_action_just_pressed("up"):
+			if Input.is_action_just_pressed("up") and is_on_floor():
 				%WalkCollision.disabled = false
 				%SlideDustParticles.emitting = false
 				current_state=states.GROUND
@@ -648,6 +648,7 @@ func _on_ladder_body_exited(_body):
 func _on_ladder_area_entered(area):
 	ladder_end = true
 	ladder_pos_correction_y = area.get_parent().position.y
+	ladder_pos_correction = area.get_parent().position.x
 
 func _on_ladder_area_exited(_area):
 	if current_state != states.LADDER_END:
