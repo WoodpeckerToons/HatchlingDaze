@@ -7,7 +7,7 @@
 [node name="Node2D" type="Node2D"]
 
 [node name="Start_Point" parent="." instance=ExtResource("2_8aeir")]
-position = Vector2(-173, -2)
+position = Vector2(-159, -1)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_left = -224.0

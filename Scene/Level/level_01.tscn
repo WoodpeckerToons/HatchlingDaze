@@ -46,7 +46,7 @@ sources/1 = SubResource("TileSetAtlasSource_83n3o")
 [node name="Level01" type="Node2D"]
 
 [node name="Start_Point" parent="." instance=ExtResource("1_ruxna")]
-position = Vector2(-129, 543)
+position = Vector2(-128, 543)
 
 [node name="CameraBounds" type="ReferenceRect" parent="."]
 offset_left = -736.0
