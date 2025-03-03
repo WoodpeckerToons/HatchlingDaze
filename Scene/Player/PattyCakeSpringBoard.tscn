@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://bwjmwye8nwrts"]
 
-[ext_resource type="Script" path="res://Scripts/Player/pattycake_springboard.gd" id="1_dq28g"]
+[ext_resource type="Script" uid="uid://chx007um2gsaj" path="res://Scripts/Player/pattycake_springboard.gd" id="1_dq28g"]
 [ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/honk.wav" id="2_1hcqd"]
 [ext_resource type="AudioStream" uid="uid://cv8e3kp8q1x0c" path="res://SoundEffects/super-stomp.wav" id="3_meww7"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="4_mocvm"]
@@ -150,12 +150,12 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4t72u"]
 _data = {
-"Fall": SubResource("Animation_11fvf"),
-"GroundPounded": SubResource("Animation_de5kd"),
-"Idle": SubResource("Animation_2kxrn"),
-"RESET": SubResource("Animation_gpwj1"),
-"Smoke": SubResource("Animation_02vln"),
-"Stomp": SubResource("Animation_sacsm")
+&"Fall": SubResource("Animation_11fvf"),
+&"GroundPounded": SubResource("Animation_de5kd"),
+&"Idle": SubResource("Animation_2kxrn"),
+&"RESET": SubResource("Animation_gpwj1"),
+&"Smoke": SubResource("Animation_02vln"),
+&"Stomp": SubResource("Animation_sacsm")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gf6jy"]

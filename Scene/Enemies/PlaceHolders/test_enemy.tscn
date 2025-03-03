@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://c57fekessvfvl"]
 
-[ext_resource type="Script" path="res://Scripts/PlaceHolders/test_enemy.gd" id="1_n4xmj"]
+[ext_resource type="Script" uid="uid://cdw4rj7e7ndgo" path="res://Scripts/PlaceHolders/test_enemy.gd" id="1_n4xmj"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="1_rjmde"]
 [ext_resource type="Texture2D" uid="uid://c3opaoxa5uwhq" path="res://Sprites/Player/Pattycake Tail.png" id="2_ftuwy"]
 [ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/honk.wav" id="2_yrja1"]
@@ -133,12 +133,12 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4t72u"]
 _data = {
-"Fall": SubResource("Animation_11fvf"),
-"GroundPounded": SubResource("Animation_de5kd"),
-"Idle": SubResource("Animation_2kxrn"),
-"RESET": SubResource("Animation_gpwj1"),
-"Smoke": SubResource("Animation_02vln"),
-"Stomp": SubResource("Animation_sacsm")
+&"Fall": SubResource("Animation_11fvf"),
+&"GroundPounded": SubResource("Animation_de5kd"),
+&"Idle": SubResource("Animation_2kxrn"),
+&"RESET": SubResource("Animation_gpwj1"),
+&"Smoke": SubResource("Animation_02vln"),
+&"Stomp": SubResource("Animation_sacsm")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lg26q"]

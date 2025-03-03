@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://daj3rmp7eoppo"]
 
-[ext_resource type="Script" path="res://Scripts/Player/dust_particule.gd" id="1_313im"]
+[ext_resource type="Script" uid="uid://cc51si7jpyppr" path="res://Scripts/Player/dust_particule.gd" id="1_313im"]
 [ext_resource type="Texture2D" uid="uid://co5pd13l2t5yg" path="res://Sprites/Particles/Ladder Dust.png" id="2_bly5c"]
 
 [sub_resource type="Animation" id="Animation_1vqkc"]
@@ -50,8 +50,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pnky5"]
 _data = {
-"Dust": SubResource("Animation_1vqkc"),
-"RESET": SubResource("Animation_yfyu0")
+&"Dust": SubResource("Animation_1vqkc"),
+&"RESET": SubResource("Animation_yfyu0")
 }
 
 [node name="DustParticule" type="Node2D"]

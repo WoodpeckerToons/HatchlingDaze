@@ -1,14 +1,14 @@
 [gd_scene load_steps=29 format=3 uid="uid://dmduw6mma2i4m"]
 
-[ext_resource type="Script" path="res://Scripts/Player/player.gd" id="1_nq67v"]
+[ext_resource type="Script" uid="uid://c3h0njcbeaqwv" path="res://Scripts/Player/player.gd" id="1_nq67v"]
 [ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/Trixie.tscn" id="2_dw322"]
 [ext_resource type="AudioStream" uid="uid://bcbefvv6cal6w" path="res://SoundEffects/jump.wav" id="2_he7ua"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="3_1c4fy"]
 [ext_resource type="AudioStream" uid="uid://dop4lgjf28kjf" path="res://SoundEffects/spring.wav" id="3_fajjw"]
 [ext_resource type="AudioStream" uid="uid://3wx47xhui4nl" path="res://SoundEffects/jump2.wav" id="3_h64u1"]
-[ext_resource type="Script" path="res://Scripts/Player/Camera2D.gd" id="3_ji3ra"]
+[ext_resource type="Script" uid="uid://b5llx1ihkcexb" path="res://Scripts/Player/Camera2D.gd" id="3_ji3ra"]
 [ext_resource type="AudioStream" uid="uid://dyhhngx1snl0y" path="res://SoundEffects/crinkle.wav" id="4_15qo4"]
-[ext_resource type="Script" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
+[ext_resource type="Script" uid="uid://bb131sqnqpgoj" path="res://Scripts/Player/DebugChangeValues.gd" id="4_55c7t"]
 [ext_resource type="AudioStream" uid="uid://c2mmlp5mjgbq5" path="res://SoundEffects/ground_pound.wav" id="5_c3vd0"]
 [ext_resource type="AudioStream" uid="uid://cmutwwj05vflm" path="res://SoundEffects/ladder bump.wav" id="5_xijti"]
 [ext_resource type="AudioStream" uid="uid://bbkiak7npwpby" path="res://SoundEffects/start_run.wav" id="6_clyhv"]
@@ -149,9 +149,9 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tgkuf"]
 _data = {
-"RESET": SubResource("Animation_4qm01"),
-"none": SubResource("Animation_pbqys"),
-"smoke": SubResource("Animation_cq2kj")
+&"RESET": SubResource("Animation_4qm01"),
+&"none": SubResource("Animation_pbqys"),
+&"smoke": SubResource("Animation_cq2kj")
 }
 
 [node name="Player" type="CharacterBody2D"]

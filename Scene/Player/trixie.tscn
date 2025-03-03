@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bh3r2x7ys36oh" path="res://Sprites/Player/Trixie.aseprite" id="1_f3l02"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="2_hvb3e"]
-[ext_resource type="Script" path="res://Scripts/Player/trixie_animation.gd" id="3_beuvc"]
+[ext_resource type="Script" uid="uid://cr1el5ug0m6oo" path="res://Scripts/Player/trixie_animation.gd" id="3_beuvc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80uaw"]
 resource_local_to_scene = true

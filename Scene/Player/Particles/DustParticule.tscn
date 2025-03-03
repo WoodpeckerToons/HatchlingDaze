@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://btahmlo64y42w"]
 
 [ext_resource type="Texture2D" uid="uid://bxf0xtowvf4u" path="res://Sprites/Particles/Dust.png" id="1_6yjf7"]
-[ext_resource type="Script" path="res://Scripts/Player/dust_particule.gd" id="1_dtrlw"]
+[ext_resource type="Script" uid="uid://cc51si7jpyppr" path="res://Scripts/Player/dust_particule.gd" id="1_dtrlw"]
 
 [sub_resource type="Animation" id="Animation_1vqkc"]
 resource_name = "Dust"
@@ -49,8 +49,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pnky5"]
 _data = {
-"Dust": SubResource("Animation_1vqkc"),
-"RESET": SubResource("Animation_yfyu0")
+&"Dust": SubResource("Animation_1vqkc"),
+&"RESET": SubResource("Animation_yfyu0")
 }
 
 [node name="DustParticule" type="Node2D"]

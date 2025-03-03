@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://crlnhe2pd446n"]
 
-[ext_resource type="Script" path="res://Scene/Level/start_point.gd" id="1_eul34"]
+[ext_resource type="Script" uid="uid://bi5pib2effe83" path="res://Scene/Level/start_point.gd" id="1_eul34"]
 [ext_resource type="Texture2D" uid="uid://f6ebl0c36ll6" path="res://Sprites/Editor/Start_Point.png" id="2_t6me1"]
 
 [node name="Start_Point" type="Node2D"]
