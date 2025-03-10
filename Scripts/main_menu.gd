@@ -1,5 +1,4 @@
-extends Node
-class_name Main_Menu
+class_name Main_Menu; extends CanvasLayer
 
 @export var level_manager_script : level_manager
 

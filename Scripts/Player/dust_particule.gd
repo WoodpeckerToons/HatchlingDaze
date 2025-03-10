@@ -13,7 +13,7 @@ func _ready():
 	var player_sprite: Sprite2D
 	player_script = player
 	player_sprite = player.get_node("Trixie")
-	if player_sprite.flip_h and player_script.current_state == player_script.states.GROUNDPOUND:
+	if player_sprite.flip_h and player_script.state == "GroundPound":
 		player_pos.x -= pos_offset
 	
 	position = player_pos

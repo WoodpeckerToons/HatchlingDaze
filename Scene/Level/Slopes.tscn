@@ -1,9 +1,15 @@
-[gd_scene load_steps=7 format=4 uid="uid://b0b38ndprshyt"]
+[gd_scene load_steps=8 format=4 uid="uid://b0b38ndprshyt"]
 
 [ext_resource type="TileSet" uid="uid://mcaug1tik4se" path="res://Scene/Level/levelTilest.tres" id="1_3r0k7"]
 [ext_resource type="PackedScene" uid="uid://crlnhe2pd446n" path="res://Scene/Level_Obj/start_point.tscn" id="1_pyoip"]
 [ext_resource type="PackedScene" uid="uid://c57fekessvfvl" path="res://Scene/Enemies/PlaceHolders/test_enemy.tscn" id="3_m1cas"]
 [ext_resource type="Texture2D" uid="uid://rdsi50r64iax" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderBackground.png" id="4_c88j6"]
+
+[sub_resource type="Curve2D" id="Curve2D_ld6m7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 120, -115.717, -0.564474, 115.717, 0.564474, 64, 120, -108.789, 1.02632, 108.789, -1.02632, 320, 288, -73.8896, 0.620921, 73.8896, -0.620921, 432, 264, -73.2687, 3.72553, 73.2687, -3.72553, 528, 328, -77.6152, -0.620921, 77.6152, 0.620921, 624, 288, -99.3474, 0, 99.3474, 0, 808, 328, -106.696, 0.819927, 106.696, -0.819927, 1024, 288, -112.988, 2.2401, 112.988, -2.2401, 1216, 168, -105.805, 2.67617, 105.805, -2.67617, 1424, 304, -66.7242, -1.37224, 66.7242, 1.37224, 1584, 272, -62.3591, -1.50263, 62.3591, 1.50263, 1744, 304, -78.888, 2.25394, 78.888, -2.25394, 1952, 304, 0, 0, 0, 0, 2208, 192)
+}
+point_count = 14
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pdfd6"]
 texture = ExtResource("4_c88j6")
@@ -15,6 +21,9 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_pdfd6")
 
 [node name="Node2D" type="Node2D"]
+
+[node name="CameraTrack" type="Path2D" parent="."]
+curve = SubResource("Curve2D_ld6m7")
 
 [node name="Start_Point" parent="." instance=ExtResource("1_pyoip")]
 position = Vector2(64, 159)

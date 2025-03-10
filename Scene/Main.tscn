@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqr2bbsp11fja" path="res://Scripts/main_menu.gd" id="1_311fi"]
 [ext_resource type="Texture2D" uid="uid://bmkptc8qom43e" path="res://Sprites/UI/Pause.png" id="2_2pxeb"]
 [ext_resource type="Script" uid="uid://cjw4puati5l4a" path="res://Scripts/levelmanager.gd" id="2_8rwbs"]
-[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/Player.tscn" id="2_wdqlq"]
+[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/player.tscn" id="2_wdqlq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_33men"]
 font_size = 43
@@ -17,7 +17,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="main" type="Node"]
 
-[node name="Menus" type="Node" parent="." node_paths=PackedStringArray("level_manager_script", "main_menu", "level_select", "pause_canvas")]
+[node name="Menus" type="CanvasLayer" parent="." node_paths=PackedStringArray("level_manager_script", "main_menu", "level_select", "pause_canvas")]
 process_mode = 3
 script = ExtResource("1_311fi")
 level_manager_script = NodePath("../Level")
@@ -162,10 +162,9 @@ text = "Exit to Main Menu"
 
 [node name="Player" parent="Player" instance=ExtResource("2_wdqlq")]
 
-[node name="Level" type="Node" parent="." node_paths=PackedStringArray("player", "main_menu")]
+[node name="Level" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("2_8rwbs")
 player = NodePath("../Player/Player")
-main_menu = NodePath("../Menus")
 
 [connection signal="button_down" from="Menus/MainMenu/Level Select Button" to="Menus" method="_on_level_select_button_button_down"]
 [connection signal="button_down" from="Menus/LevelSelect/Levels button container/Slope Level Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/Slopes.tscn"]]

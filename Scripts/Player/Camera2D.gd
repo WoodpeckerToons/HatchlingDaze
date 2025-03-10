@@ -12,6 +12,8 @@ var movement_extend:bool = false
 @export var movement_vertical_offset:float = -32
 @export var movement_horizontal_timer_multiplier:float = 1.0
 @export var movement_horizontal_move_multiplier:float = 2.0
+# Path-following
+var Track:Path2D
 
 func _ready():
 	pass
@@ -29,14 +31,17 @@ func _physics_process(delta:float)->void:
 		drag_horizontal_offset = move_toward(drag_horizontal_offset,sign(Player.velocity.x),delta*movement_horizontal_move_multiplier)
 	if(!movement_extend):
 		drag_horizontal_offset = move_toward(drag_horizontal_offset,0.0,delta * movement_horizontal_move_multiplier)
-	# Vertical Drag movement
-	if(Player.is_on_floor()):
-		position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_ground_lerp,1.0))
-	else:
-		var screen_res = get_viewport_rect().size
-		position.y -= Player.get_position_delta().y
-		position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_air_lerp,1.0))
-		position.y = clamp(position.y,-(screen_res.y * 0.5 * drag_top_margin),screen_res.y * 0.5 * drag_bottom_margin)
+	if(Track == null || !is_instance_valid(Track)):
+		# Vertical Drag movement
+		if(Player.is_on_floor()):
+			position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_ground_lerp,1.0))
+		else:
+			var screen_res = get_viewport_rect().size
+			position.y -= Player.get_position_delta().y
+			position.y = lerpf(position.y,movement_vertical_offset,min(delta * movement_air_lerp,1.0))
+			position.y = clamp(position.y,-(screen_res.y * 0.5 * drag_top_margin),screen_res.y * 0.5 * drag_bottom_margin)
+	else: # Simple path-following behavior.
+		global_position.y = Track.curve.get_closest_point(global_position + Vector2(lerp(-drag_left_margin * get_viewport_rect().size.x,drag_right_margin * get_viewport_rect().size.x,(drag_horizontal_offset+1)/2.0),0)).y
 
 func set_camera_bound():
 	# ChrisFurry: Using a control note for camera bounds? ohhh delightfully devilish chris
