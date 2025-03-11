@@ -109,6 +109,7 @@ func _setup_states()->void:
 		new_state.set_script(load(STATES_DIRECTORY + name_state));
 		new_state.Player = self
 		new_state.process_mode = PROCESS_MODE_DISABLED;
+		new_state.process_physics_priority = 20;
 		States.add_child(new_state);
 	state = state;
 
@@ -254,77 +255,6 @@ func movement():
 			velocity.x = move_toward(velocity.x, 0, AIR_FRICTION)
 	if velocity.x == 0:
 		running = false
-	move_and_slide()
-
-func groundpound(delta):
-	var groundpound_hang = 0.6
-	var groundpound_end = 0.5
-	if !is_on_floor():
-		if groundpound_time < groundpound_hang:
-			if %Trixie.current_anim != "Ground Pound":
-				play_sound(groundPoundStart,false)
-			%Trixie.play_new_animation("Ground Pound")
-			velocity = Vector2.ZERO
-			groundpound_time += delta
-			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
-				groundpound_time = 0
-				set_collision_mask_value(4,false)
-				set_collision_mask_value(1,true)
-				state = "Air"
-				velocity.y = GROUND_POUND_CANCEL_VELOCITY
-				play_sound(doubleJumpSound,false)
-				ground_pound_cancel = false
-		else:
-			%Trixie.play_new_animation("Ground Pound Fall")
-			play_sound(groundPoundFall,true)
-			velocity.y = MAX_FALL_SPEED * 1.5
-			if Input.is_action_just_pressed("jump") and ground_pound_cancel:
-				groundpound_time = 0
-				set_collision_mask_value(4,false)
-				set_collision_mask_value(1,true)
-				state = "Air"
-				velocity.y = GROUND_POUND_CANCEL_VELOCITY
-				play_sound(doubleJumpSound,false)
-				ground_pound_cancel = false
-	else:
-		if get_floor_normal().x != 0:
-			velocity.x = slide_speed/2 * get_floor_normal().x
-			%PlayerAudioPlayer.stop()
-			state = "Sliding"
-			groundpound_time = 0
-			return
-		if %Trixie.get_node("AnimationPlayer").current_animation != "Land" and %Trixie.current_anim != "Giggle" and %Trixie.get_node("AnimationPlayer").is_playing():
-			dust_particle_spawn(false)
-		double_jump = true
-		ground_pound_cancel = true
-		if  %Trixie.current_anim != "Giggle":
-			%Trixie.play_new_animation("Land")
-		if springJump and %Trixie.current_anim == "Land" and !%Trixie.get_node("AnimationPlayer").is_playing() and !laugh:
-			play_sound(snickerSound,true)
-			%Trixie.play_new_animation("Giggle")
-			laugh = true;
-		
-		if groundpound_end_time < groundpound_end:
-			velocity = Vector2.ZERO
-			play_sound(groundPoundEndSound,true)
-			groundpound_end_time += delta
-		else:
-			if !Input.is_action_pressed("down"):
-				groundpound_end_time = 0
-				groundpound_time = 0
-				%WalkCollision.disabled = false
-				%PlayerAudioPlayer.stream = null
-				if springJump:
-					play_sound(springJumpSound,true)
-					set_collision_mask_value(4,false)
-					set_collision_mask_value(1,true)
-					state = "Air"
-					velocity.y = SPRINGBOARD_JUMP_VELOCITY
-					springJump = false
-				else:
-					set_collision_mask_value(4,false)
-					set_collision_mask_value(1,true)
-					state = "Ground"
 	move_and_slide()
 
 func sitting():

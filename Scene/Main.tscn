@@ -162,9 +162,10 @@ text = "Exit to Main Menu"
 
 [node name="Player" parent="Player" instance=ExtResource("2_wdqlq")]
 
-[node name="Level" type="Node" parent="." node_paths=PackedStringArray("player")]
+[node name="Level" type="Node" parent="." node_paths=PackedStringArray("player", "main_menu")]
 script = ExtResource("2_8rwbs")
 player = NodePath("../Player/Player")
+main_menu = NodePath("../Menus")
 
 [connection signal="button_down" from="Menus/MainMenu/Level Select Button" to="Menus" method="_on_level_select_button_button_down"]
 [connection signal="button_down" from="Menus/LevelSelect/Levels button container/Slope Level Button" to="Menus" method="_on_level_button_down" binds= ["res://Scene/Level/Slopes.tscn"]]

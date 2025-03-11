@@ -22,10 +22,10 @@ func _physics_process(delta:float)->void:
 		Player.set_collision_mask_value(1,false)
 		Player.state = "GroundPound"
 		Player.bounce_attack = false
-		Player.Collision_Walk.disabled = true
+		Player.Collision_Walk.disabled = false
 	if(Player.is_on_floor()):
-		if(Input.is_action_pressed("jump")):
-			Player.state = "Sit"
-		else:
-			Player.state = "Ground"
-			Player.bounce_attack = false
+		#if(Input.is_action_pressed("jump")):
+			#Player.state = "Sit"
+		#else:
+		Player.state = "Ground"
+		Player.bounce_attack = false

@@ -2,7 +2,7 @@ extends PlayerState
 
 func _physics_process(_delta:float)->void:
 	Player.visible = false
-	get_node("Camera2D").enabled = false
+	Player.get_node("Camera2D").enabled = false
 	Player.DebugLabel.visible = false
 	Player.Sound.stop()
 	Player.DustEmitter.emitting = false

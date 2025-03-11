@@ -17,4 +17,4 @@ func _physics_process(delta:float)->void:
 	if(Input.is_action_just_pressed("down") and !Player.is_on_floor()):
 		Player.DustEmitter.emitting = false
 		Player.state = "GroundPound"
-		Player.Collision_Walk.disabled = true
+		Player.Collision_Walk.disabled = false

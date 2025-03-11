@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7pftcs8s3e7g"]
+
+[ext_resource type="Script" uid="uid://ctcs4j3gk6vum" path="res://Scripts/Level_Obj/camera_track_trigger.gd" id="1_5nhdp"]
+
+[node name="CameraTrackTrigger" type="Area2D"]
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_5nhdp")

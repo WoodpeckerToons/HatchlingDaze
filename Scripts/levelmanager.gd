@@ -9,7 +9,7 @@ func _ready():
 	cameraScript = player.get_node("Camera2D")
 
 func change_level(scene):
-	#main_menu.in_level = true
+	main_menu.in_level = true
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
