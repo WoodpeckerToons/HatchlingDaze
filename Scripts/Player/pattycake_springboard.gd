@@ -73,7 +73,7 @@ func _on_player_detect_body_entered(body):
 		$ResetTimer.stop()
 		%SquishTail.visible = true
 		playerscript.position.x = position.x
-		if playerscript.current_state == playerscript.states.GROUNDPOUND:
+		if playerscript.state == "GroundPound":
 			playerscript.springJump = true
 			$MediumCollision.set_deferred("disabled",true)
 			audioPlayer.stream = groundPoundSound

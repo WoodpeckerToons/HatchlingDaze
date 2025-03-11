@@ -1,14 +1,17 @@
 extends PlayerState
 
+var wait:bool = true;
+
 func _physics_process(_delta:float)->void:
 	#FUNCTION
 	Player.velocity = Vector2.ZERO
-	if(Input.is_action_just_pressed("PattyHold")):
+	if(Input.is_action_just_pressed("PattyHold") && !wait):
 		Player.Animator.reset_current_anim()
 		Player.Animator.play_new_animation_backwards("Pattycake")
 		Player.back = true
+	wait = false
 	#if(Input.is_action_just_pressed("down")):
-		#%"Trixie".play_new_animation("Fox Stuffing")
+		#Player.Animator.play_new_animation("Fox Stuffing")
 	if(Input.is_action_just_pressed("up")):
 		Player.spawn_pattycake = true
 		Player.Animator.play_new_animation("Springboard")
@@ -23,3 +26,6 @@ func _physics_process(_delta:float)->void:
 			Player.SpringBoard.spawn_pattycake()
 			Player.state = "Ground"
 			Player.spawn_pattycake = false
+
+func _enter(previous:PlayerState)->void:
+	wait = true;
