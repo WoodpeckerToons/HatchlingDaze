@@ -14,10 +14,11 @@ func _ready():
 		%SquishTail.position.x = 16
 
 func _on_head_coll_body_entered(body):
-	if body.name == "Player":
+	# You can have an easier time writing this if you check for classname instead.
+	if(body is PlayerScript):
 		$"%SquishTail".visible = true
-		if body.get("current_state") != 4:
-			body.set("bounce_attack",true)
+		if(body.state != "GroundPound"):
+			body.bounce_attack = true
 			audioPlayer.stream = stompSound
 			audioPlayer.play()
 			if Input.is_action_pressed("jump"):
@@ -33,8 +34,6 @@ func _on_head_coll_body_entered(body):
 			get_node("CollisionShape2D").set_deferred("disabled",true)
 			get_node("HeadColl").set_deferred("monitoring",false)
 			anim.play("GroundPounded")
-	pass
-
 
 func _on_stomp_timer_timeout():
 	anim.play("Idle")
