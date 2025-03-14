@@ -197,7 +197,7 @@ flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_4t72u")
+&"": SubResource("AnimationLibrary_4t72u")
 }
 
 [node name="MediumCollision" type="CollisionShape2D" parent="."]

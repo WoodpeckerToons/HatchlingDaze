@@ -7,6 +7,8 @@ func _physics_process(delta:float)->void:
 	var groundpound_end = 0.5
 	if !Player.is_on_floor():
 		if Player.groundpound_time < groundpound_hang:
+			Player.set_collision_mask_value(4,true)
+			Player.set_collision_mask_value(1,false)
 			if Player.Animator.current_anim != "Ground Pound":
 				Player.play_sound(Player.groundPoundStart,false)
 			Player.Animator.play_new_animation("Ground Pound")
@@ -49,6 +51,10 @@ func _physics_process(delta:float)->void:
 			Player.play_sound(Player.snickerSound,true)
 			Player.Animator.play_new_animation("Giggle")
 			Player.laugh = true;
+		elif Player.laugh_no_jump and Player.Animator.current_anim == "Land" and !Player.Animator.get_node("AnimationPlayer").is_playing() and !Player.laugh:
+			Player.play_sound(Player.snickerSound,true)
+			Player.Animator.play_new_animation("Giggle")
+			Player.laugh = true;
 		
 		if Player.groundpound_end_time < groundpound_end:
 			Player.velocity = Vector2.ZERO
@@ -60,6 +66,7 @@ func _physics_process(delta:float)->void:
 				Player.groundpound_time = 0
 				Player.Collision_Walk.disabled = false
 				Player.Sound.stream = null
+				Player.laugh_no_jump = false
 				if Player.springJump:
 					Player.play_sound(Player.springJumpSound,true)
 					Player.set_collision_mask_value(4,false)

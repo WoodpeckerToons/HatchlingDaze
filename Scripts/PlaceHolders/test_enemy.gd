@@ -34,6 +34,7 @@ func _on_head_coll_body_entered(body):
 			get_node("CollisionShape2D").set_deferred("disabled",true)
 			get_node("HeadColl").set_deferred("monitoring",false)
 			anim.play("GroundPounded")
+			body.set("laugh_no_jump",true)
 
 func _on_stomp_timer_timeout():
 	anim.play("Idle")

@@ -38,6 +38,7 @@ var short_jump: bool
 var double_jump: bool
 var ground_pound_cancel: bool
 var springJump: bool
+var laugh_no_jump: bool
 var laugh: bool
 var bounce_attack: bool
 
@@ -69,7 +70,7 @@ var groundpound_end_time = 0.0
 
 # State-related
 var States:Node = Node.new()
-var state				:= "Normal":
+var state				:= "None":
 	set(value):
 		var old_state = States.get_node_or_null(state);
 		var new_state = States.get_node_or_null(value);
