@@ -18,7 +18,10 @@ func _on_head_coll_body_entered(body):
 	if(body is PlayerScript):
 		$"%SquishTail".visible = true
 		if(body.state != "GroundPound"):
+			body.bounce_attack = false
 			body.bounce_attack = true
+			get_node("Bounce Dust").visible = true
+			get_node("Bounce Dust").get_node("AnimationPlayer").play("default")
 			audioPlayer.stream = stompSound
 			audioPlayer.play()
 			if Input.is_action_pressed("jump"):
@@ -38,6 +41,8 @@ func _on_head_coll_body_entered(body):
 
 func _on_stomp_timer_timeout():
 	anim.play("Idle")
+	get_node("Bounce Dust").visible = false
+	get_node("Bounce Dust").get_node("AnimationPlayer").stop
 	$"%SquishTail".visible = false
 	get_node("CollisionShape2D").set_deferred("disabled",false)
 	get_node("HeadColl").set_deferred("monitoring",true)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://jcw7e3wq7prg"]
+
+[ext_resource type="PackedScene" uid="uid://bqv111x5obifs" path="res://Sprites/Particles/Bounce Dust.aseprite" id="1_a1cev"]
+[ext_resource type="Texture2D" uid="uid://qajukit36wva" path="res://Sprites/Particles/Bounce Dust.aseprite.png" id="2_q14m3"]
+
+[node name="Bounce Dust" instance=ExtResource("1_a1cev")]
+texture = ExtResource("2_q14m3")
+offset = Vector2(3, 5)
+region_rect = Rect2(0, 0, 8, 11)
