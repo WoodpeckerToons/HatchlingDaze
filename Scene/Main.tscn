@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqr2bbsp11fja" path="res://Scripts/main_menu.gd" id="1_311fi"]
 [ext_resource type="Texture2D" uid="uid://bmkptc8qom43e" path="res://Sprites/UI/Pause.png" id="2_2pxeb"]
 [ext_resource type="Script" uid="uid://cjw4puati5l4a" path="res://Scripts/levelmanager.gd" id="2_8rwbs"]
-[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/player.tscn" id="2_wdqlq"]
+[ext_resource type="PackedScene" uid="uid://dmduw6mma2i4m" path="res://Scene/Player/Player.tscn" id="2_wdqlq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_33men"]
 font_size = 43

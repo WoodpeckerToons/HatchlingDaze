@@ -21,7 +21,7 @@ func _on_head_coll_body_entered(body):
 			body.bounce_attack = false
 			body.bounce_attack = true
 			get_node("Bounce Dust").visible = true
-			get_node("Bounce Dust").get_node("AnimationPlayer").play("default")
+			get_node("Bounce Dust").get_node("AnimationPlayer").play("Bounce Dust")
 			audioPlayer.stream = stompSound
 			audioPlayer.play()
 			if Input.is_action_pressed("jump"):

@@ -12,11 +12,8 @@ func _physics_process(delta:float)->void:
 		else:
 			Player.Animator.play_new_animation("Jump")
 	else:
-		if(Player.double_jump and !Input.is_action_pressed("jump") and Player.Animator.current_anim != "Bounce Attack" and !Player.bounce_attack):
+		if(Player.Animator.current_anim != "Bounce Attack" and !Player.bounce_attack):
 			Player.Animator.play_new_animation("Fall")
-		elif(!Player.double_jump or Input.is_action_pressed("jump") or Player.bounce_attack):
-			pass
-			#Player.Animator.play_new_animation("Bounce Attack")
 	#STATE CHANGE
 	if(Player.can_use_ladder and Input.is_action_pressed("up")):
 		Player.state = "Ladder"
