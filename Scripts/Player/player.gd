@@ -267,6 +267,8 @@ func sitting():
 func sliding(delta):
 	var direction = Input.get_axis("walk_left", "walk_right")
 	if is_on_floor():
+		if bounce_attack:
+			bounce_attack = false
 		if velocity.x != 0:
 			%SlideDustParticles.emitting = true
 		else:
@@ -375,25 +377,37 @@ func sliding_anim():
 		if %Trixie.flip_h:
 			if velocity.x < 0:
 				if velocity.y <= 0:
-					%Trixie.play_new_animation("FW Jump")#FW
+					if bounce_attack:
+						%Trixie.play_new_animation("Bounce")
+					else:
+						%Trixie.play_new_animation("FW Jump")
 				else:
-					%Trixie.play_new_animation("FW Fall")#FW
+					%Trixie.play_new_animation("FW Fall")
 			elif velocity.x > 0:
 				if velocity.y <= 0:
-					%Trixie.play_new_animation("BW Jump")
+					if bounce_attack:
+						%Trixie.play_new_animation("Bounce")
+					else:
+						%Trixie.play_new_animation("BW Jump")
 				else:
 					%Trixie.play_new_animation("BW Fall")
 		else:
 			if velocity.x < 0:
 				if velocity.y <= 0:
-					%Trixie.play_new_animation("BW Jump")
+					if bounce_attack:
+						%Trixie.play_new_animation("Bounce")
+					else:
+						%Trixie.play_new_animation("BW Jump")
 				else:
 					%Trixie.play_new_animation("BW Fall")
 			elif velocity.x > 0:
 				if velocity.y <= 0:
-					%Trixie.play_new_animation("FW Jump")#FW
+					if bounce_attack:
+						%Trixie.play_new_animation("Bounce")
+					else:
+						%Trixie.play_new_animation("FW Jump")
 				else:
-					%Trixie.play_new_animation("FW Fall")#FW
+					%Trixie.play_new_animation("FW Fall")
 
 func ladder_climbing():
 	set_collision_mask_value(4,false)
