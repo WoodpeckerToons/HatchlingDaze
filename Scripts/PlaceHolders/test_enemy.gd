@@ -18,7 +18,6 @@ func _on_head_coll_body_entered(body):
 	if(body is PlayerScript):
 		$"%SquishTail".visible = true
 		if(body.state != "GroundPound"):
-			body.bounce_attack = false
 			body.bounce_attack = true
 			get_node("Bounce Dust").visible = true
 			get_node("Bounce Dust").get_node("AnimationPlayer").play("Bounce Dust")

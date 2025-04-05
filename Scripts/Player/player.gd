@@ -269,12 +269,13 @@ func sliding(delta):
 	if is_on_floor():
 		if bounce_attack:
 			bounce_attack = false
-		if velocity.x != 0:
+		if velocity.x != 0 and !bounce_attack:
 			%SlideDustParticles.emitting = true
 		else:
 			%SlideDustParticles.emitting = false
 		if !%SlideAudioPlayer.playing:
-			%SlideAudioPlayer.play()
+			if !bounce_attack:
+				%SlideAudioPlayer.play()
 		if abs(velocity.x) <= 301:
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Slide sfx"),linear_to_db(abs(velocity.x)/300))
 		else:
