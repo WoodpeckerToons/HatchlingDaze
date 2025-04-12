@@ -267,7 +267,7 @@ func sitting():
 func sliding(delta):
 	var direction = Input.get_axis("walk_left", "walk_right")
 	if is_on_floor():
-		if bounce_attack:
+		if bounce_attack and get_last_slide_collision().get_collider().name != "TestEnemy":
 			bounce_attack = false
 		if velocity.x != 0 and !bounce_attack:
 			%SlideDustParticles.emitting = true
@@ -297,6 +297,9 @@ func sliding(delta):
 	sliding_anim()
 
 func sliding_anim():
+	if bounce_attack:
+		%Trixie.play_new_animation("Bounce")
+		return
 	if is_on_floor():
 		if %Trixie.flip_h:
 			if get_floor_normal().x < 0:
