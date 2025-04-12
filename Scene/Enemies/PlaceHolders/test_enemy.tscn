@@ -220,7 +220,7 @@ shape = SubResource("RectangleShape2D_61ls4")
 
 [node name="Bounce Dust" parent="." instance=ExtResource("7_crhr2")]
 visible = false
-position = Vector2(-7, -18)
+position = Vector2(-17, -16)
 
 [connection signal="body_entered" from="HeadColl" to="." method="_on_head_coll_body_entered"]
 [connection signal="body_exited" from="HeadColl" to="." method="_on_head_coll_body_exited"]

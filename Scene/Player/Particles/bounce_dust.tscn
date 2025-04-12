@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://qajukit36wva" path="res://Sprites/Particles/Bounce Dust.aseprite.png" id="2_q14m3"]
 
 [node name="Bounce Dust" instance=ExtResource("1_a1cev")]
+position = Vector2(-16, 0)
 texture = ExtResource("2_q14m3")
-offset = Vector2(3, 5)
-region_rect = Rect2(0, 0, 8, 11)
+offset = Vector2(0, 2)
+region_rect = Rect2(0, 0, 32, 12)
