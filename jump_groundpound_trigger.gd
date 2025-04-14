@@ -12,5 +12,4 @@ func _on_body_entered(body):
 			player.current_coyote_time = -1
 		elif player.velocity.x < 0:
 			player.state = "GroundPound"
-		print(body.get("velocity"))
 		pass
