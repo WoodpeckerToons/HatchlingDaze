@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=4 uid="uid://b0b38ndprshyt"]
+[gd_scene load_steps=11 format=4 uid="uid://b0b38ndprshyt"]
 
 [ext_resource type="TileSet" uid="uid://mcaug1tik4se" path="res://Scene/Level/levelTilest.tres" id="1_3r0k7"]
 [ext_resource type="PackedScene" uid="uid://crlnhe2pd446n" path="res://Scene/Level_Obj/start_point.tscn" id="1_pyoip"]
 [ext_resource type="PackedScene" uid="uid://c57fekessvfvl" path="res://Scene/Enemies/PlaceHolders/test_enemy.tscn" id="3_m1cas"]
 [ext_resource type="Texture2D" uid="uid://rdsi50r64iax" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderBackground.png" id="4_c88j6"]
 [ext_resource type="PackedScene" uid="uid://b7pftcs8s3e7g" path="res://Scene/Level_Obj/camera_track_trigger.tscn" id="5_i3vcg"]
+[ext_resource type="PackedScene" uid="uid://c7l3ikqr2uhyt" path="res://Scene/Level/Debug/jump_groundpound_trigger.tscn" id="6_cb2gi"]
 
 [sub_resource type="Curve2D" id="Curve2D_ld6m7"]
 _data = {
@@ -57,3 +58,10 @@ TrackRight = NodePath("../PostCameraTrack")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraTrackTrigger"]
 position = Vector2(0, -224)
 shape = SubResource("SegmentShape2D_cb2gi")
+
+[node name="JumpGroundpoundTrigger" parent="." instance=ExtResource("6_cb2gi")]
+position = Vector2(1777, 297)
+
+[node name="JumpGroundpoundTrigger2" parent="." instance=ExtResource("6_cb2gi")]
+position = Vector2(1468, 295)
+jump = true
