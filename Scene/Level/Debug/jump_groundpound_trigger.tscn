@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://3rgjkpns7j06" path="res://jump_groundpound_trigger.gd" id="1_re5u5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3xe8"]
-size = Vector2(2, 49.5)
+size = Vector2(1, 64)
 
 [node name="JumpGroundpoundTrigger" type="Area2D"]
 collision_layer = 0
