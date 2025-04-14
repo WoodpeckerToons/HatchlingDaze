@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var jump : bool
+@export var slide : bool
 
 
 func _on_body_entered(body):
@@ -12,4 +13,6 @@ func _on_body_entered(body):
 			player.current_coyote_time = -1
 		elif player.velocity.x < 0:
 			player.state = "GroundPound"
+		elif slide:
+			player.state = "Sliding"
 		pass

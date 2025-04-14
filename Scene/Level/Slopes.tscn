@@ -65,3 +65,7 @@ position = Vector2(1777, 297)
 [node name="JumpGroundpoundTrigger2" parent="." instance=ExtResource("6_cb2gi")]
 position = Vector2(1468, 295)
 jump = true
+
+[node name="JumpGroundpoundTrigger3" parent="." instance=ExtResource("6_cb2gi")]
+position = Vector2(1259, 176)
+slide = true
