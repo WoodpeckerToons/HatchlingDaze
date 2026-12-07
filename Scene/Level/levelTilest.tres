@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://mcaug1tik4se"]
+[gd_resource type="TileSet" format=3 uid="uid://mcaug1tik4se"]
 
 [ext_resource type="Texture2D" uid="uid://b6xj5jk5uwblj" path="res://Sprites/LevelSprites/PlaceHolderLevel/PlaceHolderTiles.png" id="1_qhrbi"]
 
