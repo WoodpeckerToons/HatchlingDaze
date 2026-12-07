@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c37ik7w1aobra"]
+[gd_scene format=3 uid="uid://ddu4rq2w4vixh"]
 
 [ext_resource type="PackedScene" uid="uid://bh3r2x7ys36oh" path="res://Sprites/Player/Trixie.aseprite" id="1_f3l02"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="2_hvb3e"]

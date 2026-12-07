@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bwjmwye8nwrts"]
+[gd_scene format=3 uid="uid://bv8o6w8wgmqpi"]
 
 [ext_resource type="Script" uid="uid://chx007um2gsaj" path="res://Scripts/Player/pattycake_springboard.gd" id="1_dq28g"]
 [ext_resource type="AudioStream" uid="uid://b1ltaxx3qsfd0" path="res://SoundEffects/honk.wav" id="2_1hcqd"]
