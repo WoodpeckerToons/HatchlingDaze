@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpb1os1h3ioof"
-valid=false
+path="res://.godot/imported/Old Meteor Ground Pound.aseprite-78afd5b4b9fd06dc06291737f73abcc0.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://Sprites/WIP/Old Meteor Ground Pound.aseprite"
+dest_files=["res://.godot/imported/Old Meteor Ground Pound.aseprite-78afd5b4b9fd06dc06291737f73abcc0.ctex"]
 
 [params]
 
