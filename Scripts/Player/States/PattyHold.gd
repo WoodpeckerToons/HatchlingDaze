@@ -14,6 +14,7 @@ func _physics_process(_delta:float)->void:
 		#Player.Animator.play_new_animation("Fox Stuffing")
 	if(Input.is_action_just_pressed("up")):
 		Player.spawn_pattycake = true
+		Player.patty_stand = true
 		Player.Animator.play_new_animation("Springboard")
 	#STATE CHANGE
 	if(!Player.Animator.get_node("AnimationPlayer").is_playing()):

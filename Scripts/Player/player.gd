@@ -8,6 +8,7 @@ var on_springboard: bool
 var stuff: bool
 var ride: bool
 var spawn_pattycake: bool
+var patty_stand : bool
 
 #Basic Movment and Jump variables
 var current_speed: float = 300.0
@@ -249,7 +250,11 @@ func movement():
 		if is_on_floor():
 			velocity.x = move_toward(velocity.x, 0, FRICTION * 3.5)
 			if on_springboard:
-				%Trixie.play_new_animation("Springboard Land")
+				if patty_stand:
+					%Trixie.play_new_animation("Springboard Start")
+					patty_stand = false
+				elif !patty_stand and %Trixie.current_anim != "Springboard Start":
+					%Trixie.play_new_animation("Springboard Land")
 			else:
 				%Trixie.play_new_animation("Idle")
 		else:

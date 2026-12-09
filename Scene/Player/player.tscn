@@ -1,7 +1,7 @@
-[gd_scene load_steps=29 format=3 uid="uid://dmduw6mma2i4m"]
+[gd_scene format=3 uid="uid://dmduw6mma2i4m"]
 
 [ext_resource type="Script" uid="uid://c3h0njcbeaqwv" path="res://Scripts/Player/player.gd" id="1_nq67v"]
-[ext_resource type="PackedScene" uid="uid://c37ik7w1aobra" path="res://Scene/Player/Trixie.tscn" id="2_dw322"]
+[ext_resource type="PackedScene" uid="uid://ddu4rq2w4vixh" path="res://Scene/Player/Trixie.tscn" id="2_dw322"]
 [ext_resource type="AudioStream" uid="uid://bcbefvv6cal6w" path="res://SoundEffects/jump.wav" id="2_he7ua"]
 [ext_resource type="Texture2D" uid="uid://drdj173lxa3ti" path="res://Sprites/Player/Trixie.aseprite.png" id="3_1c4fy"]
 [ext_resource type="AudioStream" uid="uid://dop4lgjf28kjf" path="res://SoundEffects/spring.wav" id="3_fajjw"]
@@ -15,11 +15,11 @@
 [ext_resource type="AudioStream" uid="uid://cjtw47ijnklse" path="res://SoundEffects/snicker.mp3" id="6_vuqo1"]
 [ext_resource type="AudioStream" uid="uid://dwlf2gogngspf" path="res://SoundEffects/slide.wav" id="11_db5ja"]
 [ext_resource type="Texture2D" uid="uid://bsk2brv27yeq5" path="res://Sprites/Particles/Slide_Dust.png" id="12_8d8fw"]
-[ext_resource type="PackedScene" uid="uid://bwjmwye8nwrts" path="res://Scene/Player/PattycakeSpringboard.tscn" id="13_erapr"]
+[ext_resource type="PackedScene" uid="uid://bv8o6w8wgmqpi" path="res://Scene/Player/PattycakeSpringboard.tscn" id="13_erapr"]
 [ext_resource type="Texture2D" uid="uid://d0mlr42771u86" path="res://Sprites/Player/Pattycake.png" id="16_get8i"]
 [ext_resource type="AudioStream" uid="uid://byrcggu23xqil" path="res://SoundEffects/smoke.wav" id="17_7va34"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cibv7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfwal"]
 resource_local_to_scene = true
 atlas = ExtResource("3_1c4fy")
 region = Rect2(0, 0, 70, 76)
@@ -154,7 +154,7 @@ _data = {
 &"smoke": SubResource("Animation_cq2kj")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=520228166]
 collision_layer = 2
 slide_on_ceiling = false
 floor_snap_length = 15.0
@@ -183,30 +183,30 @@ snickerSound = ExtResource("6_vuqo1")
 ladderEndSound = ExtResource("5_xijti")
 startRunSound = ExtResource("6_clyhv")
 
-[node name="Trixie" parent="." instance=ExtResource("2_dw322")]
+[node name="Trixie" parent="." unique_id=1542871968 instance=ExtResource("2_dw322")]
 unique_name_in_owner = true
-texture = SubResource("AtlasTexture_cibv7")
+texture = SubResource("AtlasTexture_gfwal")
 
-[node name="Ladder" type="Area2D" parent="."]
+[node name="Ladder" type="Area2D" parent="." unique_id=1377550065]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder" unique_id=1268868612]
 position = Vector2(0, -12.5)
 shape = SubResource("RectangleShape2D_ainc8")
 debug_color = Color(0.849769, 0.00089735, 0.900544, 0.42)
 
-[node name="SlideCollision" type="CollisionShape2D" parent="."]
+[node name="SlideCollision" type="CollisionShape2D" parent="." unique_id=1585323185]
 unique_name_in_owner = true
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_2py0k")
 
-[node name="WalkCollision" type="CollisionShape2D" parent="."]
+[node name="WalkCollision" type="CollisionShape2D" parent="." unique_id=1718882219]
 unique_name_in_owner = true
 position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_m5cml")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=560562676]
 process_priority = 10
 process_physics_priority = 10
 position = Vector2(0, -32)
@@ -216,9 +216,9 @@ drag_left_margin = 0.1
 drag_right_margin = 0.1
 script = ExtResource("3_ji3ra")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=385125208]
 
-[node name="DebugLabel" type="Label" parent="CanvasLayer"]
+[node name="DebugLabel" type="Label" parent="CanvasLayer" unique_id=1452232009]
 unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
@@ -229,13 +229,13 @@ offset_bottom = 49.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 16
 
-[node name="DebugChangeValues" type="CanvasLayer" parent="."]
+[node name="DebugChangeValues" type="CanvasLayer" parent="." unique_id=1349714551]
 visible = false
 scale = Vector2(0.72, 0.72)
 transform = Transform2D(0.72, 0, 0, 0.72, 0, 0)
 script = ExtResource("4_55c7t")
 
-[node name="Panel" type="Panel" parent="DebugChangeValues"]
+[node name="Panel" type="Panel" parent="DebugChangeValues" unique_id=1443981802]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -245,10 +245,10 @@ offset_right = 274.167
 offset_bottom = 424.278
 grow_vertical = 2
 
-[node name="WALK_SPEED" type="Node2D" parent="DebugChangeValues"]
+[node name="WALK_SPEED" type="Node2D" parent="DebugChangeValues" unique_id=207645950]
 position = Vector2(104.167, 4.16666)
 
-[node name="WALK_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/WALK_SPEED"]
+[node name="WALK_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/WALK_SPEED" unique_id=466849563]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -259,13 +259,13 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "300.0"
 context_menu_enabled = false
-virtual_keyboard_enabled = false
 shortcut_keys_enabled = false
 middle_mouse_paste_enabled = false
 selecting_enabled = false
 drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
 
-[node name="WALK_SPEED_Label" type="Label" parent="DebugChangeValues/WALK_SPEED"]
+[node name="WALK_SPEED_Label" type="Label" parent="DebugChangeValues/WALK_SPEED" unique_id=1429895311]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -276,10 +276,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "WALK_SPEED:"
 
-[node name="RUN_SPEED" type="Node2D" parent="DebugChangeValues"]
+[node name="RUN_SPEED" type="Node2D" parent="DebugChangeValues" unique_id=1426811174]
 position = Vector2(104.167, 54.1667)
 
-[node name="RUN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/RUN_SPEED"]
+[node name="RUN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/RUN_SPEED" unique_id=1226390072]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -290,7 +290,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "450.0"
 
-[node name="RUN_SPEED_Label" type="Label" parent="DebugChangeValues/RUN_SPEED"]
+[node name="RUN_SPEED_Label" type="Label" parent="DebugChangeValues/RUN_SPEED" unique_id=805664803]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -301,10 +301,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "RUN_SPEED:"
 
-[node name="FRICTION" type="Node2D" parent="DebugChangeValues"]
+[node name="FRICTION" type="Node2D" parent="DebugChangeValues" unique_id=1550667449]
 position = Vector2(104.167, 104.167)
 
-[node name="FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/FRICTION"]
+[node name="FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/FRICTION" unique_id=302096754]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -315,7 +315,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "7.0"
 
-[node name="FRICTION_Label" type="Label" parent="DebugChangeValues/FRICTION"]
+[node name="FRICTION_Label" type="Label" parent="DebugChangeValues/FRICTION" unique_id=429946605]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -326,10 +326,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "FRICTION:"
 
-[node name="AIR_FRICTION" type="Node2D" parent="DebugChangeValues"]
+[node name="AIR_FRICTION" type="Node2D" parent="DebugChangeValues" unique_id=753643392]
 position = Vector2(104.167, 140.167)
 
-[node name="AIR_FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/AIR_FRICTION"]
+[node name="AIR_FRICTION_TextEdit" type="LineEdit" parent="DebugChangeValues/AIR_FRICTION" unique_id=1341723760]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -340,7 +340,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "7.0"
 
-[node name="AIR_FRICTION_Label" type="Label" parent="DebugChangeValues/AIR_FRICTION"]
+[node name="AIR_FRICTION_Label" type="Label" parent="DebugChangeValues/AIR_FRICTION" unique_id=496031850]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -351,10 +351,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "AIR_FRICTION:"
 
-[node name="JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
+[node name="JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues" unique_id=195888883]
 position = Vector2(104.167, 183.167)
 
-[node name="JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/JUMP_VELOCITY"]
+[node name="JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/JUMP_VELOCITY" unique_id=1761530669]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -365,7 +365,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "-400.0"
 
-[node name="JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/JUMP_VELOCITY"]
+[node name="JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/JUMP_VELOCITY" unique_id=1695788426]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -376,10 +376,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "JUMP_VELOCITY:"
 
-[node name="DOUBLE_JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues"]
+[node name="DOUBLE_JUMP_VELOCITY" type="Node2D" parent="DebugChangeValues" unique_id=2082699519]
 position = Vector2(104.167, 233.167)
 
-[node name="DOUBLE_JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY"]
+[node name="DOUBLE_JUMP_VELOCITY_TextEdit" type="LineEdit" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY" unique_id=542893315]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -390,7 +390,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "-300.0"
 
-[node name="DOUBLE_JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY"]
+[node name="DOUBLE_JUMP_VELOCITY_Label" type="Label" parent="DebugChangeValues/DOUBLE_JUMP_VELOCITY" unique_id=1524203361]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -401,10 +401,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "DOUBLE_JUMP_VELOCITY:"
 
-[node name="MAX_FALL_SPEED" type="Node2D" parent="DebugChangeValues"]
+[node name="MAX_FALL_SPEED" type="Node2D" parent="DebugChangeValues" unique_id=992165791]
 position = Vector2(104.167, 283.167)
 
-[node name="MAX_FALL_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/MAX_FALL_SPEED"]
+[node name="MAX_FALL_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/MAX_FALL_SPEED" unique_id=1923343077]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -415,7 +415,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "350.0"
 
-[node name="MAX_FALL_SPEED_Label" type="Label" parent="DebugChangeValues/MAX_FALL_SPEED"]
+[node name="MAX_FALL_SPEED_Label" type="Label" parent="DebugChangeValues/MAX_FALL_SPEED" unique_id=728395303]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -426,10 +426,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "MAX_FALL_SPEED:"
 
-[node name="gravity" type="Node2D" parent="DebugChangeValues"]
+[node name="gravity" type="Node2D" parent="DebugChangeValues" unique_id=2128650921]
 position = Vector2(104.167, 333.167)
 
-[node name="gravity_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity"]
+[node name="gravity_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity" unique_id=406313384]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -440,7 +440,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "750.0"
 
-[node name="gravity_Label" type="Label" parent="DebugChangeValues/gravity"]
+[node name="gravity_Label" type="Label" parent="DebugChangeValues/gravity" unique_id=1174726748]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -451,10 +451,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "gravity:"
 
-[node name="gravity_fall_modifier" type="Node2D" parent="DebugChangeValues"]
+[node name="gravity_fall_modifier" type="Node2D" parent="DebugChangeValues" unique_id=620817042]
 position = Vector2(104.167, 383.167)
 
-[node name="gravity_fall_modifier_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity_fall_modifier"]
+[node name="gravity_fall_modifier_TextEdit" type="LineEdit" parent="DebugChangeValues/gravity_fall_modifier" unique_id=907081790]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -465,7 +465,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "1.5"
 
-[node name="gravity_fall_modifier_Label" type="Label" parent="DebugChangeValues/gravity_fall_modifier"]
+[node name="gravity_fall_modifier_Label" type="Label" parent="DebugChangeValues/gravity_fall_modifier" unique_id=767595332]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -476,10 +476,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "gravity_fall_modifier:"
 
-[node name="coyote_time" type="Node2D" parent="DebugChangeValues"]
+[node name="coyote_time" type="Node2D" parent="DebugChangeValues" unique_id=572403512]
 position = Vector2(104.167, 433.167)
 
-[node name="coyote_time_TextEdit" type="LineEdit" parent="DebugChangeValues/coyote_time"]
+[node name="coyote_time_TextEdit" type="LineEdit" parent="DebugChangeValues/coyote_time" unique_id=1294078779]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -490,7 +490,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "0.11"
 
-[node name="coyote_time_Label" type="Label" parent="DebugChangeValues/coyote_time"]
+[node name="coyote_time_Label" type="Label" parent="DebugChangeValues/coyote_time" unique_id=1925374524]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -501,10 +501,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "coyote_time:"
 
-[node name="slide_speed" type="Node2D" parent="DebugChangeValues"]
+[node name="slide_speed" type="Node2D" parent="DebugChangeValues" unique_id=1338262897]
 position = Vector2(104.167, 478.167)
 
-[node name="slide_speed_TextEdit" type="LineEdit" parent="DebugChangeValues/slide_speed"]
+[node name="slide_speed_TextEdit" type="LineEdit" parent="DebugChangeValues/slide_speed" unique_id=576912689]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -515,7 +515,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "0.11"
 
-[node name="slide_speed_Label" type="Label" parent="DebugChangeValues/slide_speed"]
+[node name="slide_speed_Label" type="Label" parent="DebugChangeValues/slide_speed" unique_id=34272492]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -526,10 +526,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "slide_speed:"
 
-[node name="LADDER_UP_SPEED" type="Node2D" parent="DebugChangeValues"]
+[node name="LADDER_UP_SPEED" type="Node2D" parent="DebugChangeValues" unique_id=1236031671]
 position = Vector2(104.167, 521.167)
 
-[node name="LADDER_UP_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_UP_SPEED"]
+[node name="LADDER_UP_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_UP_SPEED" unique_id=1000626500]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -540,7 +540,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "0.11"
 
-[node name="LADDER_UP_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_UP_SPEED"]
+[node name="LADDER_UP_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_UP_SPEED" unique_id=193652827]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -551,10 +551,10 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "LADDER_UP_SPEED:"
 
-[node name="LADDER_DOWN_SPEED" type="Node2D" parent="DebugChangeValues"]
+[node name="LADDER_DOWN_SPEED" type="Node2D" parent="DebugChangeValues" unique_id=826771372]
 position = Vector2(104.167, 564.167)
 
-[node name="LADDER_DOWN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_DOWN_SPEED"]
+[node name="LADDER_DOWN_SPEED_TextEdit" type="LineEdit" parent="DebugChangeValues/LADDER_DOWN_SPEED" unique_id=2099283276]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -565,7 +565,7 @@ offset_bottom = 43.0
 grow_horizontal = 2
 text = "0.11"
 
-[node name="LADDER_DOWN_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_DOWN_SPEED"]
+[node name="LADDER_DOWN_SPEED_Label" type="Label" parent="DebugChangeValues/LADDER_DOWN_SPEED" unique_id=268251524]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -576,19 +576,19 @@ offset_bottom = 36.0
 grow_horizontal = 2
 text = "LADDER_DOWN_SPEED:"
 
-[node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="."]
+[node name="SlideAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1768224498]
 unique_name_in_owner = true
 stream = ExtResource("11_db5ja")
 bus = &"Slide sfx"
 
-[node name="PlayerAudioPlayer" type="AudioStreamPlayer" parent="."]
+[node name="PlayerAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1766405097]
 unique_name_in_owner = true
 
-[node name="DoubleTapTimer" type="Timer" parent="."]
+[node name="DoubleTapTimer" type="Timer" parent="." unique_id=785871645]
 unique_name_in_owner = true
 wait_time = 0.2
 
-[node name="SlideDustParticles" type="GPUParticles2D" parent="."]
+[node name="SlideDustParticles" type="GPUParticles2D" parent="." unique_id=857392696]
 unique_name_in_owner = true
 material = SubResource("CanvasItemMaterial_go1o8")
 emitting = false
@@ -596,13 +596,13 @@ amount = 10
 texture = ExtResource("12_8d8fw")
 process_material = SubResource("ParticleProcessMaterial_rvh78")
 
-[node name="PattyCakeSpringBoard" parent="." node_paths=PackedStringArray("playerscript") instance=ExtResource("13_erapr")]
+[node name="PattyCakeSpringBoard" parent="." unique_id=1188707240 node_paths=PackedStringArray("playerscript") instance=ExtResource("13_erapr")]
 unique_name_in_owner = true
 top_level = true
 position = Vector2(37, -10)
 playerscript = NodePath("..")
 
-[node name="SmokePattyReturn" type="Sprite2D" parent="."]
+[node name="SmokePattyReturn" type="Sprite2D" parent="." unique_id=449815642]
 visible = false
 z_index = -1
 position = Vector2(-10, -65)
@@ -611,12 +611,10 @@ hframes = 5
 vframes = 3
 frame = 13
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SmokePattyReturn"]
-libraries = {
-&"": SubResource("AnimationLibrary_tgkuf")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SmokePattyReturn" unique_id=710598597]
+libraries/ = SubResource("AnimationLibrary_tgkuf")
 
-[node name="SmokeStreamPlayer" type="AudioStreamPlayer" parent="SmokePattyReturn"]
+[node name="SmokeStreamPlayer" type="AudioStreamPlayer" parent="SmokePattyReturn" unique_id=192523799]
 
 [connection signal="area_entered" from="Ladder" to="." method="_on_ladder_area_entered"]
 [connection signal="area_exited" from="Ladder" to="." method="_on_ladder_area_exited"]
