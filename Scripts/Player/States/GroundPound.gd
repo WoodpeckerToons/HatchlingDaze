@@ -35,7 +35,7 @@ func _physics_process(delta:float)->void:
 				Player.play_sound(Player.doubleJumpSound,false)
 				Player.ground_pound_cancel = false
 	else:
-		if Player.get_floor_normal().x != 0:
+		if abs(Player.get_floor_normal().x) >= 0.1:
 			Player.velocity.x = Player.slide_speed/2 * Player.get_floor_normal().x
 			Player.Sound.stop()
 			Player.state = "Sliding"
