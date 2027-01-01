@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dwhmbmd536hjo"]
+[gd_resource type="TileSet" format=3 uid="uid://dwhmbmd536hjo"]
 
 [ext_resource type="Texture2D" uid="uid://ddpp1ps0frmb4" path="res://Sprites/LevelSprites/CuckooClockWoods/CuckooClockWoods.png" id="1_3uof4"]
 

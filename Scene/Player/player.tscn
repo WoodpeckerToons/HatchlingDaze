@@ -217,6 +217,7 @@ drag_right_margin = 0.1
 script = ExtResource("3_ji3ra")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=385125208]
+visible = false
 
 [node name="DebugLabel" type="Label" parent="CanvasLayer" unique_id=1452232009]
 unique_name_in_owner = true
